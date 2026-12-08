@@ -1,0 +1,81 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import TodoNote from "../components/TodoNote.astro";
+import { GITHUB_URL, LOCATION, RESUME_PDF_URL, SITE_NAME } from "../data/site";
+
+const jobs = (await getCollection("experience")).sort((a, b) => a.data.order - b.data.order);
+const rendered = [];
+for (const job of jobs) { const { Content } = await render(job); rendered.push({ job, Content }); }
+const pages = await getCollection("pages");
+const skillsEntry = pages.find((e) => e.id === "skills" || e.id === "skills.md");
+const educationEntry = pages.find((e) => e.id === "education" || e.id === "education.md");
+const SkillsContent = skillsEntry ? (await render(skillsEntry)).Content : null;
+const EducationContent = educationEntry ? (await render(educationEntry)).Content : null;
+---
+<Base title="Resume" description="Resume of Shashank Shandilya, Senior Tech Lead at Anton Intelligence and software engineer in the Phoenix area.">
+  <div class="container resume">
+    <PageHeader title="Resume" lede="Software engineer in the Phoenix area, Arizona." />
+    <section class="nb-card bg-yellow header-card" aria-labelledby="resume-name">
+      <h2 id="resume-name">{SITE_NAME}</h2>
+      <p>{LOCATION}</p>
+      <p><a href={GITHUB_URL} rel="noopener noreferrer">GitHub: github.com/banavasi</a></p>
+      <TodoNote><p>TODO: add contact email</p></TodoNote>
+      <p class="no-print hint">Use your browser&rsquo;s Print (Save as PDF)</p>
+      {RESUME_PDF_URL ? (
+        <p class="no-print"><a class="nb-btn" href={RESUME_PDF_URL} rel="noopener noreferrer">Download PDF</a></p>
+      ) : (
+        <>
+          <p class="no-print"><span class="nb-btn disabled" aria-disabled="true">PDF coming soon</span></p>
+          <TodoNote><p>TODO: add resume PDF and set RESUME_PDF_URL</p></TodoNote>
+        </>
+      )}
+    </section>
+
+    <section class="resume-section" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Summary</h2>
+      <TodoNote><p>TODO: add professional summary</p></TodoNote>
+    </section>
+
+    <section class="resume-section" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Experience</h2>
+      {rendered.map(({ job, Content }) => (
+        <article class="nb-card job">
+          <h3>{job.data.role} &middot; {job.data.company}</h3>
+          <p class="dates">{job.data.start} &ndash; {job.data.end}</p>
+          {job.data.location && <p>{job.data.location}</p>}
+          <div class="prose"><Content /></div>
+        </article>
+      ))}
+    </section>
+
+    <section class="resume-section" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills</h2>
+      {SkillsContent ? <div class="prose"><SkillsContent /></div> : <TodoNote><p>TODO: add skills list</p></TodoNote>}
+    </section>
+
+    <section class="resume-section" aria-labelledby="education-heading">
+      <h2 id="education-heading">Education</h2>
+      {EducationContent ? <div class="prose"><EducationContent /></div> : <TodoNote><p>TODO: add education details</p></TodoNote>}
+    </section>
+  </div>
+</Base>
+<style>
+.header-card,.job{margin-bottom:var(--space-6)}
+.header-card>*+*{margin-top:var(--space-3)}
+.resume-section{margin-bottom:var(--space-7)}
+.resume-section>h2{margin-bottom:var(--space-5)}
+.dates{font-family:var(--font-mono);font-weight:700}
+.disabled{opacity:.65;cursor:not-allowed}
+.job .prose{margin-top:var(--space-3)}
+@media print{
+  .resume{font-size:11pt}
+  header,nav,footer,.no-print,.site-header,.site-footer{display:none}
+  body{background:#fff;color:#000}
+  .nb-card,.nb-btn,.todo{box-shadow:none;background:#fff;color:#000}
+  .job{break-inside:avoid;page-break-inside:avoid;border:none}
+  a{color:#000}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;overflow-wrap:anywhere}
+}
+</style>

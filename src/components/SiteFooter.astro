@@ -1,0 +1,79 @@
+---
+import { GITHUB_URL, SITE_NAME } from "../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer no-print">
+  <div class="container footer-inner">
+    <p class="footer-name">{SITE_NAME}</p>
+    <nav aria-label="Footer">
+      <ul class="footer-list">
+        <li>
+          <a href={GITHUB_URL} rel="noopener noreferrer">GitHub</a>
+        </li>
+        <li>
+          <a href="/apps/intermission/privacy/">Privacy</a>
+        </li>
+      </ul>
+    </nav>
+    <p class="footer-meta">
+      &copy; {year} {SITE_NAME} &middot; Built with Astro
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: var(--border-thick);
+    background: var(--color-ink);
+    color: var(--color-cream);
+    margin-top: var(--space-8);
+    padding-block: var(--space-6);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+    justify-content: space-between;
+  }
+
+  .footer-name {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: var(--font-size-lg);
+  }
+
+  .footer-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    list-style: none;
+    padding: 0;
+  }
+
+  .footer-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-yellow);
+    font-weight: 700;
+  }
+
+  .footer-list a:hover {
+    color: var(--color-cream);
+  }
+
+  .footer-meta {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+  }
+
+  @media print {
+    .site-footer {
+      display: none;
+    }
+  }
+</style>

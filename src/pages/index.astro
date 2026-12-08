@@ -1,0 +1,64 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Badge from "../components/Badge.astro";
+import { GITHUB_URL, SITE_NAME } from "../data/site";
+
+const apps = (await getCollection("apps")).sort((a, b) => a.data.order - b.data.order);
+const featured = apps.find((a) => a.id === "intermission") ?? apps[0];
+---
+<Base title={SITE_NAME} description="Shashank Shandilya - Software engineer in the Phoenix area. Senior Tech Lead at Anton Intelligence. Apps including Intermission.">
+  <div class="container">
+    <section class="hero nb-card bg-yellow">
+      <Badge color="pink">Hello</Badge>
+      <h1 class="hero-title">{SITE_NAME}</h1>
+      <p class="hero-role">Software engineer in the Phoenix area</p>
+      <p class="hero-tagline">Senior Tech Lead at Anton Intelligence, leading 5 engineers on an AI model in the pharma sector.</p>
+      <p class="hero-copy">Shashank Shandilya is a software engineer based in the Phoenix area, Arizona. He is a Senior Tech Lead at Anton Intelligence, leading 5 engineers on an AI model in the pharma sector, after working as a software engineer at OneOrigin from June 2017 to about August 2026.</p>
+      <p class="hero-actions">
+        <a class="nb-btn" href="/apps/">Apps</a>
+        <a class="nb-btn alt" href="/resume/">Resume</a>
+        <a class="nb-btn alt" href="/about/">About</a>
+        <a class="nb-btn alt" href={GITHUB_URL} rel="noopener noreferrer">GitHub</a>
+      </p>
+    </section>
+
+    {featured && (
+    <section class="section" aria-labelledby="featured-heading">
+      <h2 id="featured-heading">Featured app</h2>
+      <article class="nb-card bg-blue featured">
+        {featured.data.status.startsWith("TODO:") ? <div class="todo"><p>{featured.data.status}</p></div> : <Badge color="white">{featured.data.status}</Badge>}
+        <h3 class="card-h"><a href={featured.data.pagePath ?? "/apps/"}>{featured.data.title}</a></h3>
+        <p>{featured.data.tagline}</p>
+        <p>{featured.data.description}</p>
+        <p class="row">
+          {featured.data.pagePath && <a class="nb-btn" href={featured.data.pagePath}>View app</a>}
+          {featured.data.repoUrl && <a class="nb-btn alt" href={featured.data.repoUrl} rel="noopener noreferrer">GitHub repo</a>}
+        </p>
+      </article>
+    </section>
+    )}
+
+    <section class="section" aria-labelledby="currently-heading">
+      <h2 id="currently-heading">Currently</h2>
+      <article class="nb-card bg-green">
+        <h3 class="card-h">Senior Tech Lead at Anton Intelligence</h3>
+        <p>Leading 5 engineers on an AI model in the pharma sector since about August 2026.</p>
+        <p><a href="/resume/">See resume &rarr;</a></p>
+      </article>
+    </section>
+  </div>
+</Base>
+<style>
+.hero{margin-bottom:var(--space-7)}
+.hero-title{font-size:var(--font-size-hero);margin-block:var(--space-4)}
+.hero-role{font-size:var(--font-size-lg);font-weight:700;margin-bottom:var(--space-3)}
+.hero-tagline{font-size:var(--font-size-lg);margin-bottom:var(--space-4)}
+.hero-copy{max-width:60ch;margin-bottom:var(--space-6)}
+.hero-actions,.row{display:flex;flex-wrap:wrap;gap:var(--space-4)}
+.alt{background:var(--color-white)}
+.section{margin-bottom:var(--space-7)}
+.section>h2{margin-bottom:var(--space-5)}
+.card-h{margin-block:var(--space-3)}
+.featured p{margin-bottom:var(--space-3)}
+</style>

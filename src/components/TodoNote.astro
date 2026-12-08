@@ -1,0 +1,19 @@
+---
+interface Props {
+  label?: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div class="todo" role="note">
+  {label && <p class="todo-label">{label}</p>}
+  <slot>TODO: add content here</slot>
+</div>
+
+<style>
+  .todo-label {
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+  }
+</style>
