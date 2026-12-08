@@ -80,10 +80,9 @@ are visible in the browser, not just in the source.
 
 The owner connects this GitHub repository in the Cloudflare dashboard.
 There is no deploy workflow, no GitHub Pages, and no wrangler config in
-this repo. Cloudflare Pages runs the build itself. An optional build-only
+this repo. Cloudflare Pages runs the build itself. A build-only
 GitHub Actions workflow (build and `astro check`, no deploy, no secrets) is
-kept at `docs/ci.yml.example`; copy it to `.github/workflows/ci.yml` to enable
-it (pushing workflow files needs a token with the `workflow` scope).
+at `.github/workflows/ci.yml`, with a copy kept at `docs/ci.yml.example`.
 
 Use these exact settings in Cloudflare Pages:
 
