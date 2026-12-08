@@ -156,14 +156,6 @@ a:hover { color: var(--color-ink); }
   .container { padding-inline: var(--space-6); }
 }
 
-.bg-yellow { background: var(--color-yellow); }
-.bg-pink { background: var(--color-pink); }
-.bg-blue { background: var(--color-blue); }
-.bg-green { background: var(--color-green); }
-.bg-orange { background: var(--color-orange); }
-.bg-cream { background: var(--color-cream); }
-.bg-white { background: var(--color-white); }
-
 .nb-card {
   background: var(--color-white);
   color: var(--color-ink);
@@ -227,6 +219,14 @@ a:hover { color: var(--color-ink); }
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
+
+.bg-yellow { background: var(--color-yellow); }
+.bg-pink { background: var(--color-pink); }
+.bg-blue { background: var(--color-blue); }
+.bg-green { background: var(--color-green); }
+.bg-orange { background: var(--color-orange); }
+.bg-cream { background: var(--color-cream); }
+.bg-white { background: var(--color-white); }
 
 .nb-grid {
   display: grid;
