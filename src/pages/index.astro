@@ -1,104 +1,64 @@
 ---
+import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Badge from "../components/Badge.astro";
-import Card from "../components/Card.astro";
-import TodoNote from "../components/TodoNote.astro";
-import {
-  GITHUB_URL,
-  LOCATION,
-  SITE_NAME,
-  TAGLINE,
-} from "../data/site";
----
+import { GITHUB_URL, SITE_NAME } from "../data/site";
 
-<Base
-  title={SITE_NAME}
-  description={`${SITE_NAME} - ${TAGLINE}. ${LOCATION}.`}
->
+const apps = (await getCollection("apps")).sort((a, b) => a.data.order - b.data.order);
+const featured = apps.find((a) => a.id === "intermission") ?? apps[0];
+---
+<Base title={SITE_NAME} description="Shashank Shandilya - Software engineer in the Phoenix area. Senior Tech Lead at Anton Intelligence. Apps including Intermission.">
   <div class="container">
     <section class="hero nb-card bg-yellow">
       <Badge color="pink">Hello</Badge>
       <h1 class="hero-title">{SITE_NAME}</h1>
-      <p class="hero-lede">{TAGLINE} &middot; {LOCATION}</p>
-      <p class="hero-copy">
-        Personal website of {SITE_NAME}. More detail is coming soon &mdash;
-        in the meantime, browse the apps or say hello on GitHub.
-      </p>
+      <p class="hero-role">Software engineer in the Phoenix area</p>
+      <p class="hero-tagline">Building software and apps, now leading an AI team in pharma.</p>
+      <p class="hero-copy">Shashank Shandilya is a software engineer based in the Phoenix area, Arizona. He is a Senior Tech Lead at Anton Intelligence, leading 5 engineers on an AI model in the pharma sector, after working as a software engineer at OneOrigin from June 2017 to about August 2026.</p>
       <p class="hero-actions">
-        <a class="nb-btn" href="/apps/">Browse Apps</a>
-        <a class="nb-btn hero-btn-white" href="/about/">About</a>
-        <a
-          class="nb-btn hero-btn-white"
-          href={GITHUB_URL}
-          rel="noopener noreferrer">GitHub</a
-        >
+        <a class="nb-btn" href="/apps/">Apps</a>
+        <a class="nb-btn alt" href="/resume/">Resume</a>
+        <a class="nb-btn alt" href="/about/">About</a>
+        <a class="nb-btn alt" href={GITHUB_URL} rel="noopener noreferrer">GitHub</a>
       </p>
     </section>
 
-    <section class="home-section" aria-labelledby="explore-heading">
-      <h2 id="explore-heading">Explore</h2>
-      <div class="nb-grid">
-        <Card title="About" href="/about/" color="pink">
-          <p>Background, location and what I do.</p>
-        </Card>
-        <Card title="Resume" href="/resume/" color="blue">
-          <p>Experience and work history.</p>
-        </Card>
-        <Card title="Apps" href="/apps/" color="green">
-          <p>Projects and apps, including Intermission.</p>
-        </Card>
-      </div>
+    {featured && (
+    <section class="section" aria-labelledby="featured-heading">
+      <h2 id="featured-heading">Featured app</h2>
+      <article class="nb-card bg-blue featured">
+        <Badge color="white">{featured.data.status}</Badge>
+        <h3 class="card-h"><a href={featured.data.pagePath ?? "/apps/"}>{featured.data.title}</a></h3>
+        <p>{featured.data.tagline}</p>
+        <p>{featured.data.description}</p>
+        <p class="row">
+          {featured.data.pagePath && <a class="nb-btn" href={featured.data.pagePath}>View app</a>}
+          {featured.data.repoUrl && <a class="nb-btn alt" href={featured.data.repoUrl} rel="noopener noreferrer">GitHub repo</a>}
+        </p>
+      </article>
     </section>
+    )}
 
-    <section class="home-section" aria-labelledby="todo-heading">
-      <h2 id="todo-heading" class="visually-hidden">Coming soon</h2>
-      <TodoNote>
-        <p>TODO: add home page intro and featured project highlights.</p>
-      </TodoNote>
+    <section class="section" aria-labelledby="currently-heading">
+      <h2 id="currently-heading">Currently</h2>
+      <article class="nb-card bg-green">
+        <h3 class="card-h">Senior Tech Lead at Anton Intelligence</h3>
+        <p>Leading 5 engineers on an AI model in the pharma sector since about August 2026.</p>
+        <p><a href="/resume/">See resume &rarr;</a></p>
+      </article>
     </section>
   </div>
 </Base>
-
 <style>
-  .hero {
-    margin-bottom: var(--space-7);
-  }
-
-  .hero-title {
-    font-size: var(--font-size-hero);
-    margin-block: var(--space-4);
-  }
-
-  .hero-lede {
-    font-size: var(--font-size-lg);
-    line-height: 1.45;
-    font-weight: 700;
-    max-width: 55ch;
-    margin-bottom: var(--space-4);
-  }
-
-  .hero-copy {
-    font-size: var(--font-size-base);
-    line-height: 1.6;
-    max-width: 60ch;
-    margin-bottom: var(--space-6);
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-4);
-  }
-
-  .hero-btn-white {
-    background: var(--color-white);
-  }
-
-  .home-section {
-    margin-bottom: var(--space-7);
-  }
-
-  .home-section > h2 {
-    margin-bottom: var(--space-5);
-  }
+.hero{margin-bottom:var(--space-7)}
+.hero-title{font-size:var(--font-size-hero);margin-block:var(--space-4)}
+.hero-role{font-size:var(--font-size-lg);font-weight:700;margin-bottom:var(--space-3)}
+.hero-tagline{font-size:var(--font-size-lg);margin-bottom:var(--space-4)}
+.hero-copy{max-width:60ch;margin-bottom:var(--space-6)}
+.hero-actions,.row{display:flex;flex-wrap:wrap;gap:var(--space-4)}
+.alt{background:var(--color-white)}
+.section{margin-bottom:var(--space-7)}
+.section>h2{margin-bottom:var(--space-5)}
+.card-h{margin-block:var(--space-3)}
+.featured p{margin-bottom:var(--space-3)}
 </style>

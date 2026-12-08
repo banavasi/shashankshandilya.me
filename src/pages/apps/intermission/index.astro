@@ -1,0 +1,67 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Badge from "../../../components/Badge.astro";
+import TodoNote from "../../../components/TodoNote.astro";
+const features = [
+  { title: "Track movies & series", body: "Keep a library, watchlist and watched list for movies and series." },
+  { title: "Trailers feed", body: "Swipe through short trailer clips to find what to watch next." },
+  { title: "Upcoming", body: "See next episode dates for series you follow. Ended shows drop off." },
+  { title: "Episode progress", body: "Mark individual episodes watched and see what is up next." },
+  { title: "Watch-history import", body: "Import from Netflix, Letterboxd and IMDb exports, or paste a list." },
+];
+---
+<Base title="Intermission" description="Intermission is an iPhone app to track movies and series, with trailers, upcoming episodes and episode progress.">
+  <div class="container">
+    <section class="hero nb-card bg-yellow">
+      <Badge color="pink">iPhone &middot; iOS 17+</Badge>
+      <h1 class="hero-title">Intermission</h1>
+      <p class="pitch">Track movies and series, follow upcoming episodes, and keep episode progress in one place.</p>
+      <p><span class="store-badge" aria-label="Coming to the App Store">Coming to the App Store</span></p>
+      <TodoNote><p>TODO: add App Store URL</p></TodoNote>
+      <p class="row">
+        <a class="nb-btn" href="/apps/intermission/support/">Support</a>
+        <a class="nb-btn alt" href="/apps/intermission/privacy/">Privacy policy</a>
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="features-heading">
+      <h2 id="features-heading">Features</h2>
+      <div class="nb-grid">
+        {features.map((f, i) => (
+          <article class:list={["nb-card", i % 3 === 0 ? "bg-pink" : i % 3 === 1 ? "bg-blue" : "bg-green"]}>
+            <h3>{f.title}</h3><p>{f.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section nb-card bg-white" aria-labelledby="req-heading">
+      <h2 id="req-heading">Requirements</h2>
+      <p>Intermission needs an iPhone with iOS 17 or later.</p>
+    </section>
+
+    <section class="section" aria-labelledby="shots-heading">
+      <h2 id="shots-heading">Screenshots</h2>
+      <TodoNote><p>TODO: add screenshots</p></TodoNote>
+    </section>
+
+    <section class="section nb-card bg-orange" aria-labelledby="help-heading">
+      <h2 id="help-heading">Help and privacy</h2>
+      <p><a href="/apps/intermission/support/">Support and FAQ &rarr;</a></p>
+      <p><a href="/apps/intermission/privacy/">Privacy policy &rarr;</a></p>
+    </section>
+
+    <p class="attribution">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  </div>
+</Base>
+<style>
+.hero{margin-bottom:var(--space-7)}
+.hero-title{font-size:var(--font-size-hero);margin-block:var(--space-4)}
+.pitch{font-size:var(--font-size-lg);font-weight:600;max-width:55ch;margin-bottom:var(--space-5)}
+.store-badge{display:inline-flex;align-items:center;min-height:44px;padding:var(--space-3) var(--space-5);background:var(--color-ink);color:var(--color-cream);border:var(--border-thick);box-shadow:var(--shadow-small);font-family:var(--font-mono);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:var(--space-4)}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-4);margin-top:var(--space-5)}
+.alt{background:var(--color-white)}
+.section{margin-bottom:var(--space-7)}
+.section>h2{margin-bottom:var(--space-5)}
+.attribution{font-family:var(--font-mono);font-size:var(--font-size-sm)}
+</style>

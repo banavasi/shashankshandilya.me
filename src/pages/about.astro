@@ -1,0 +1,15 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+const entries = await getCollection("pages");
+const entry = entries.find((e) => e.id === "about" || e.id === "about.md");
+if (!entry) throw new Error("Missing about page content");
+const { Content } = await render(entry);
+---
+<Base title="About" description="About Shashank Shandilya, software engineer in the Phoenix area, Arizona.">
+  <div class="container">
+    <PageHeader title="About" lede="Software engineer in the Phoenix area, Arizona." />
+    <div class="prose"><Content /></div>
+  </div>
+</Base>
