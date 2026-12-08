@@ -3,11 +3,11 @@ import Base from "../../../layouts/Base.astro";
 import Badge from "../../../components/Badge.astro";
 import TodoNote from "../../../components/TodoNote.astro";
 const features = [
-  { title: "Track movies and series", body: "Track movies and series." },
-  { title: "Trailers feed", body: "A trailers feed." },
-  { title: "Upcoming episodes", body: "Upcoming episodes." },
-  { title: "Per-episode watch progress", body: "Per-episode watch progress." },
-  { title: "Watch-history import", body: "Watch-history import." },
+  { title: "Track movies and series" },
+  { title: "Trailers feed" },
+  { title: "Upcoming episodes" },
+  { title: "Per-episode watch progress" },
+  { title: "Watch-history import" },
 ];
 ---
 <Base title="Intermission" description="Intermission is an iPhone app to track movies and series, with trailers, upcoming episodes and episode progress.">
@@ -28,7 +28,7 @@ const features = [
       <div class="nb-grid">
         {features.map((f, i) => (
           <article class:list={["nb-card", i % 3 === 0 ? "bg-pink" : i % 3 === 1 ? "bg-blue" : "bg-green"]}>
-            <h3>{f.title}</h3><p>{f.body}</p>
+            <h3>{f.title}</h3>
           </article>
         ))}
       </div>
@@ -50,7 +50,7 @@ const features = [
       <p><a href="/apps/intermission/privacy/">Privacy policy &rarr;</a></p>
     </section>
 
-    <TodoNote><p>TODO: confirm third-party attributions and add them here</p></TodoNote>
+    <p class="attribution">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
   </div>
 </Base>
 <style>
@@ -61,4 +61,5 @@ const features = [
 .alt{background:var(--color-white)}
 .section{margin-bottom:var(--space-7)}
 .section>h2{margin-bottom:var(--space-5)}
+.attribution{font-size:var(--font-size-sm,0.875rem);margin-bottom:var(--space-7)}
 </style>
