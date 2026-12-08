@@ -1,0 +1,36 @@
+---
+interface Props {
+  title: string;
+  href?: string;
+  color?: "yellow" | "pink" | "blue" | "green" | "orange" | "white" | "cream";
+}
+
+const { title, href, color = "white" } = Astro.props;
+const colorClass =
+  color === "white" ? "bg-white" : color === "cream" ? "bg-cream" : `bg-${color}`;
+---
+
+<article class:list={["nb-card", colorClass]}>
+  <h3 class="card-title">
+    {
+      href ? (
+        <a href={href}>{title}</a>
+      ) : (
+        title
+      )
+    }
+  </h3>
+  <div class="card-body">
+    <slot />
+  </div>
+</article>
+
+<style>
+  .card-title {
+    margin-bottom: var(--space-3);
+  }
+
+  .card-body > :global(* + *) {
+    margin-top: var(--space-3);
+  }
+</style>
