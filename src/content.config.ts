@@ -9,7 +9,7 @@ const apps = defineCollection({
     tagline: z.string(),
     description: z.string(),
     status: z.enum(["live", "in-progress", "coming-soon", "private"]),
-    repoUrl: z.string().url().optional(),
+    repoUrl: z.url().optional(),
     pagePath: z.string().optional(),
     order: z.number(),
     color: z.enum(["yellow", "pink", "blue", "green", "orange"]),

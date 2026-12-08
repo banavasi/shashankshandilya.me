@@ -81,6 +81,7 @@ function isCurrent(href: string): boolean {
     color: var(--color-ink);
     text-decoration: none;
     min-height: 44px;
+    min-width: 0;
   }
 
   .brand:hover {
@@ -107,6 +108,8 @@ function isCurrent(href: string): boolean {
     font-weight: 900;
     font-size: var(--font-size-lg);
     line-height: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
   }
 
   .nav-list {

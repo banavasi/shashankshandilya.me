@@ -172,12 +172,13 @@ a:hover { color: var(--color-ink); }
   padding: var(--space-5);
 }
 
-.nb-card a { color: var(--color-link); }
-.nb-card.bg-yellow a,
-.nb-card.bg-pink a,
-.nb-card.bg-blue a,
-.nb-card.bg-green a,
-.nb-card.bg-orange a { color: #0000aa; }
+.nb-card a:not(.nb-btn) { color: var(--color-link); }
+.nb-card.bg-yellow a:not(.nb-btn),
+.nb-card.bg-pink a:not(.nb-btn),
+.nb-card.bg-blue a:not(.nb-btn),
+.nb-card.bg-green a:not(.nb-btn),
+.nb-card.bg-orange a:not(.nb-btn) { color: var(--color-ink); }
+.nb-card .nb-btn { color: var(--color-ink); }
 
 .nb-btn {
   display: inline-flex;
