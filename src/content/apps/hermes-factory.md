@@ -2,7 +2,7 @@
 title: "Hermes-factory"
 tagline: "TODO: one-line description"
 description: "TODO: one-line description"
-status: "in-progress"
+status: "TODO: status"
 repoUrl: "https://github.com/banavasi/Hermes-factory"
 order: 6
 color: "yellow"

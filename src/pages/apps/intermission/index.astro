@@ -3,11 +3,11 @@ import Base from "../../../layouts/Base.astro";
 import Badge from "../../../components/Badge.astro";
 import TodoNote from "../../../components/TodoNote.astro";
 const features = [
-  { title: "Track movies & series", body: "Keep a library, watchlist and watched list for movies and series." },
-  { title: "Trailers feed", body: "Swipe through short trailer clips to find what to watch next." },
-  { title: "Upcoming", body: "See next episode dates for series you follow. Ended shows drop off." },
-  { title: "Episode progress", body: "Mark individual episodes watched and see what is up next." },
-  { title: "Watch-history import", body: "Import from Netflix, Letterboxd and IMDb exports, or paste a list." },
+  { title: "Track movies and series", body: "Track movies and series." },
+  { title: "Trailers feed", body: "A trailers feed." },
+  { title: "Upcoming episodes", body: "Upcoming episodes." },
+  { title: "Per-episode watch progress", body: "Per-episode watch progress." },
+  { title: "Watch-history import", body: "Watch-history import." },
 ];
 ---
 <Base title="Intermission" description="Intermission is an iPhone app to track movies and series, with trailers, upcoming episodes and episode progress.">
@@ -16,8 +16,7 @@ const features = [
       <Badge color="pink">iPhone &middot; iOS 17+</Badge>
       <h1 class="hero-title">Intermission</h1>
       <p class="pitch">Track movies and series, follow upcoming episodes, and keep episode progress in one place.</p>
-      <p><span class="store-badge" aria-label="Coming to the App Store">Coming to the App Store</span></p>
-      <TodoNote><p>TODO: add App Store URL</p></TodoNote>
+      <TodoNote><p>TODO: confirm App Store status and add App Store URL</p></TodoNote>
       <p class="row">
         <a class="nb-btn" href="/apps/intermission/support/">Support</a>
         <a class="nb-btn alt" href="/apps/intermission/privacy/">Privacy policy</a>
@@ -51,17 +50,15 @@ const features = [
       <p><a href="/apps/intermission/privacy/">Privacy policy &rarr;</a></p>
     </section>
 
-    <p class="attribution">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    <TodoNote><p>TODO: confirm third-party attributions and add them here</p></TodoNote>
   </div>
 </Base>
 <style>
 .hero{margin-bottom:var(--space-7)}
 .hero-title{font-size:var(--font-size-hero);margin-block:var(--space-4)}
 .pitch{font-size:var(--font-size-lg);font-weight:600;max-width:55ch;margin-bottom:var(--space-5)}
-.store-badge{display:inline-flex;align-items:center;min-height:44px;padding:var(--space-3) var(--space-5);background:var(--color-ink);color:var(--color-cream);border:var(--border-thick);box-shadow:var(--shadow-small);font-family:var(--font-mono);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:var(--space-4)}
 .row{display:flex;flex-wrap:wrap;gap:var(--space-4);margin-top:var(--space-5)}
 .alt{background:var(--color-white)}
 .section{margin-bottom:var(--space-7)}
 .section>h2{margin-bottom:var(--space-5)}
-.attribution{font-family:var(--font-mono);font-size:var(--font-size-sm)}
 </style>

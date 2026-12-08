@@ -27,7 +27,7 @@ const featured = apps.find((a) => a.id === "intermission") ?? apps[0];
     <section class="section" aria-labelledby="featured-heading">
       <h2 id="featured-heading">Featured app</h2>
       <article class="nb-card bg-blue featured">
-        <Badge color="white">{featured.data.status}</Badge>
+        {featured.data.status.startsWith("TODO:") ? <div class="todo"><p>{featured.data.status}</p></div> : <Badge color="white">{featured.data.status}</Badge>}
         <h3 class="card-h"><a href={featured.data.pagePath ?? "/apps/"}>{featured.data.title}</a></h3>
         <p>{featured.data.tagline}</p>
         <p>{featured.data.description}</p>

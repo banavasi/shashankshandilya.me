@@ -4,7 +4,7 @@ import Base from "../../layouts/Base.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import Badge from "../../components/Badge.astro";
 const apps = (await getCollection("apps")).sort((a, b) => a.data.order - b.data.order);
-const statusLabel: Record<string,string> = { "live":"Live", "in-progress":"In progress", "coming-soon":"Coming soon", "private":"Private" };
+const statusText = (s: string) => s;
 ---
 <Base title="Apps" description="Apps and projects by Shashank Shandilya, including Intermission for iPhone.">
   <div class="container">
@@ -12,7 +12,7 @@ const statusLabel: Record<string,string> = { "live":"Live", "in-progress":"In pr
     <div class="nb-grid">
       {apps.map((app) => (
         <article class:list={["nb-card", `bg-${app.data.color}`]}>
-          <p><Badge color="white">{statusLabel[app.data.status] ?? app.data.status}</Badge></p>
+          {app.data.status.startsWith("TODO:") ? <div class="todo"><p>{app.data.status}</p></div> : <p><Badge color="white">{statusText(app.data.status)}</Badge></p>}
           <h2 class="card-title">{app.data.pagePath ? <a href={app.data.pagePath}>{app.data.title}</a> : app.data.title}</h2>
           {app.data.tagline.startsWith("TODO:") ? <div class="todo"><p>{app.data.tagline}</p></div> : <p class="tagline">{app.data.tagline}</p>}
           {app.data.description !== app.data.tagline && (app.data.description.startsWith("TODO:") ? <div class="todo"><p>{app.data.description}</p></div> : <p>{app.data.description}</p>)}

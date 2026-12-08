@@ -2,7 +2,7 @@
 title: "ferret"
 tagline: "TODO: one-line description"
 description: "TODO: one-line description"
-status: "in-progress"
+status: "TODO: status"
 repoUrl: "https://github.com/banavasi/ferret"
 order: 3
 color: "blue"

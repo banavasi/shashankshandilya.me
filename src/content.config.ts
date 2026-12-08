@@ -8,7 +8,7 @@ const apps = defineCollection({
     title: z.string(),
     tagline: z.string(),
     description: z.string(),
-    status: z.enum(["live", "in-progress", "coming-soon", "private"]),
+    status: z.string(),
     repoUrl: z.url().optional(),
     pagePath: z.string().optional(),
     order: z.number(),

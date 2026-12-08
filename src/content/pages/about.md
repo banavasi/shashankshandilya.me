@@ -41,4 +41,4 @@ TODO: add contact email
 
 </div>
 
-You can also find him on [GitHub](https://github.com/banavasi).
+You can also find him on <a href="https://github.com/banavasi" rel="noopener noreferrer">GitHub</a>.

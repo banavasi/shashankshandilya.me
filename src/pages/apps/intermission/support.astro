@@ -5,10 +5,10 @@ import TodoNote from "../../../components/TodoNote.astro";
 type Faq = { q: string; a?: string; todo?: string };
 const faqs: Faq[] = [
   { q: "How do I sign in / continue as guest?", todo: "TODO: add sign-in and guest steps and what happens to guest data" },
-  { q: "How do I import my watch history?", a: "Use the import option in the app and choose a Netflix, Letterboxd or IMDb export file, or paste a list of titles. Intermission matches those titles to movies and series." },
+  { q: "How do I import my watch history?", todo: "TODO: add import sources and steps" },
   { q: "Why was a title not matched?", todo: "TODO: add reasons a title may not match and what to try next" },
   { q: "How do I mark episodes watched?", todo: "TODO: add steps to mark individual episodes watched" },
-  { q: "How do I delete my account?", a: "In the app, go to Account, then Delete account. This removes your account and synced data from the server." },
+  { q: "How do I delete my account?", todo: "TODO: add account and data deletion steps" },
   { q: "Which devices are supported?", a: "Intermission needs an iPhone with iOS 17 or later." },
 ];
 ---
