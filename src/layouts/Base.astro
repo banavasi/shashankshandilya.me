@@ -9,11 +9,11 @@ interface Props {
   description: string;
   image?: string;
   pageType?: string;
-  kolam?: boolean;
+  artClear?: string;
   preview?: boolean;
 }
 
-const { title, description, image = "/og.png", pageType = "website", kolam = false, preview = false } = Astro.props;
+const { title, description, image = "/og.png", pageType = "website", artClear, preview = false } = Astro.props;
 const site = Astro.site ?? new URL(SITE_URL);
 const canonical = new URL(Astro.url.pathname, site);
 const ogImage = new URL(image, site);
@@ -54,12 +54,13 @@ const ogImageAlt = `${SITE_NAME} - ${TAGLINE}`;
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <canvas class="kolam" aria-hidden="true" data-clear={artClear}></canvas>
     <SiteHeader />
     <main id="main" class="wrap">
       <slot />
     </main>
     <SiteFooter />
-    {kolam ? <script is:inline src="/js/kolam.js" defer></script> : null}
+    <script is:inline src="/js/kolam.js" defer></script>
     {preview ? <script is:inline src="/js/preview.js" defer></script> : null}
   </body>
 </html>

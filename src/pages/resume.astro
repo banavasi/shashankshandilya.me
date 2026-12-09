@@ -1,87 +1,81 @@
 ---
 import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, LOCATION, RESUME_PDF_URL, SITE_NAME } from "../data/site";
 import { EXPERIENCE } from "../data/experience";
 import { SKILLS, SPOKEN_LANGUAGES } from "../data/skills";
 import { CERTIFICATIONS, EDUCATION } from "../data/education";
-const anton = EXPERIENCE.filter((job) => job.company === "Anton Intelligence");
-const oneOrigin = EXPERIENCE.filter((job) => job.company === "OneOrigin");
-const cityon = EXPERIENCE.filter((job) => job.company === "cityon.net");
+import { SELECTED, projectBySlug } from "../data/projects";
+import type { Project } from "../data/projects";
+import "../styles/resume.css";
+
+const MONTHS: Record<string, string> = { Jan: "01", Feb: "02", Mar: "03", Apr: "04", May: "05", Jun: "06", Jul: "07", Aug: "08", Sep: "09", Oct: "10", Nov: "11", Dec: "12" };
+function ym(s: string): string | null {
+  if (/present/i.test(s)) return null;
+  const m = s.trim().match(/^(?:([A-Za-z]{3})[a-z]*\s+)?(\d{4})$/);
+  if (!m) return null;
+  return m[1] ? m[2] + "-" + MONTHS[m[1]] : m[2];
+}
+// Figures and dates carried over from the previous site that the owner has not verified yet (CONCEPT 16).
+const METRIC = /\d[\d.,]*\s*[KMB]?\s*([+%]|\bx\b)|\d\s*x\b/;
+const anton = EXPERIENCE.filter((j) => j.company === "Anton Intelligence");
+const oneOrigin = EXPERIENCE.filter((j) => j.company === "OneOrigin");
+const others = EXPERIENCE.filter((j) => j.company !== "Anton Intelligence" && j.company !== "OneOrigin");
+const progression = [...oneOrigin].reverse().map((j) => j.role).join(" \u2192 ");
+const selected = SELECTED.map((slug) => projectBySlug(slug)).filter((p): p is Project => p !== undefined);
+const shortName = (p: Project) => (p.slug === "airr" ? "AIRR" : p.name);
+const stackFor = (p: Project) => (p.slug === "intermission" ? "SwiftUI" : p.stack.slice(0, p.slug === "agentic-ai-platform" || p.slug === "gatekeeper" ? 5 : 1).join(" \u00B7 "));
+const blurb = (p: Project) => p.oneLiner.replace(/, built at a higher-ed SaaS company\.$/, ".");
+const linkedinLabel = LINKEDIN_URL.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+const githubLabel = GITHUB_URL.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 ---
-<Base title="Resume" description="Resume of Shashank Shandilya, Senior Tech Lead at Anton Intelligence and software engineer in the Phoenix area.">
-  <header class="page-h">
-    <p class="meta up">Resume</p>
-    <h1>Resume</h1>
-    <p class="lede">Senior Tech Lead at Anton Intelligence. Before that, about nine years at OneOrigin.</p>
-  </header>
-  <section aria-label="Contact">
-    <p><strong>{SITE_NAME}</strong></p>
-    <p>{LOCATION}</p>
-    <p><a href={GITHUB_URL} rel="noopener noreferrer">GitHub</a> &middot; <a href={LINKEDIN_URL} rel="noopener noreferrer">LinkedIn</a> &middot; <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-    {RESUME_PDF_URL ? (
-      <p class="no-print"><a class="btn" href={RESUME_PDF_URL} rel="noopener noreferrer">Download PDF</a></p>
-    ) : (
-      <p class="no-print muted">A PDF version is coming soon. For now use your browser&rsquo;s Print / Save as PDF.</p>
-    )}
-  </section>
-  <section class="sec" aria-labelledby="summary-heading">
-    <div class="sec-h"><h2 id="summary-heading">Summary</h2></div>
-    <p class="copy">Full-stack and agentic-systems engineer and team lead. Senior Tech Lead at Anton Intelligence, leading 5 engineers on an AI model in the pharma sector; before that about nine years at OneOrigin building enterprise platforms and agentic AI solutions.</p>
-  </section>
-  <div class="resume-grid">
-  <section class="sec" aria-labelledby="experience-heading">
-    <div class="sec-h"><h2 id="experience-heading">Experience</h2></div>
-    <div class="rows">
-      {anton.map((job) => (
-        <article class="rrow">
-          <p class="meta">{job.start} &ndash; {job.end}</p>
-          <div><h3>{job.role}, {job.company}</h3>{job.summary && <p>{job.summary}</p>}{job.highlights && <ul>{job.highlights.map((item) => <li>{item}</li>)}</ul>}</div>
-        </article>
-      ))}
-    </div>
-    <article>
-      <h3>OneOrigin, June 2017 &ndash; August 2026</h3>
-      <div class="rows oo-thread">
-        {oneOrigin.map((job) => (
-          <div class="rrow">
-            <p class="meta">{job.start} &ndash; {job.end}</p>
-            <div><h4>{job.role}</h4>{job.summary && <p>{job.summary}</p>}{job.highlights && <ul>{job.highlights.map((item) => <li>{item}</li>)}</ul>}</div>
-          </div>
-        ))}
-      </div>
-    </article>
-    <div class="rows">
-      {cityon.map((job) => (
-        <article class="rrow">
-          <p class="meta">{job.start} &ndash; {job.end}</p>
-          <div><h3>{job.role}, {job.company}</h3>{job.summary && <p>{job.summary}</p>}{job.highlights && <ul>{job.highlights.map((item) => <li>{item}</li>)}</ul>}</div>
-        </article>
-      ))}
-    </div>
-  </section>
-  <div class="resume-side">
-  <section class="sec" aria-labelledby="skills-heading">
-    <div class="sec-h"><h2 id="skills-heading">Skills</h2></div>
-    {SKILLS.map((group) => (
-      <div class="skill-row"><h3>{group.group}</h3><p>{group.items.join(", ")}</p></div>
-    ))}
-    <div class="skill-row"><h3>Spoken languages</h3><p>{SPOKEN_LANGUAGES.join(", ")}</p></div>
-  </section>
-  <section class="sec" aria-labelledby="education-heading">
-    <div class="sec-h"><h2 id="education-heading">Education and Certifications</h2></div>
-    <h3>Education</h3>
-    <ul class="rows">
-      {EDUCATION.map((item) => (
-        <li class="rrow"><p class="meta">{item.period}</p><div><h4>{item.title}</h4><p>{item.place}</p></div></li>
-      ))}
-    </ul>
-    <h3>Certifications</h3>
-    <ul class="rows">
-      {CERTIFICATIONS.map((item) => (
-        <li class="rrow"><p class="meta">{item.period}</p><div><h4>{item.title}</h4><p>{item.issuer}</p></div></li>
-      ))}
-    </ul>
-  </section>
-  </div>
-  </div>
+<Base title="Resume" description="Resume of Shashank Shandilya, Senior Tech Lead at Anton Intelligence and software engineer in the Phoenix area." artClear=".sheet">
+<p class="draft"><b>DRAFT</b> &middot; Entries tagged <span class="tc">to confirm</span> carry figures or dates carried over from the previous site (for example 10K+, 3x, 40%, 60%, 50K+, 99.9%, and the Red Hat date). They are unverified: confirm or delete each, then remove the tag. Remove this note before launch.</p>
+<div class="rtools"><span class="meta up">R&eacute;sum&eacute; &middot; Letter &middot; prints to 2 pages</span><span class="actions">
+  {RESUME_PDF_URL ? (
+    <a class="btn primary" href={RESUME_PDF_URL} rel="noopener noreferrer"><Icon name="download" size={18} />Download PDF</a>
+  ) : (
+    <button class="btn primary" type="button" data-print><Icon name="download" size={18} />Download PDF</button>
+  )}
+  <button class="btn" type="button" data-print>Print</button>
+</span></div>
+<article class="sheet" aria-labelledby="rname">
+<header class="head"><h1 id="rname">{SITE_NAME}</h1><p class="role">Senior Tech Lead &middot; full-stack products and agentic systems</p><p class="contact"><span>{LOCATION}</span><span><a href={"mailto:" + CONTACT_EMAIL}>{CONTACT_EMAIL}</a></span><span><a href={LINKEDIN_URL} rel="noopener noreferrer">{linkedinLabel}</a></span><span><a href={GITHUB_URL} rel="noopener noreferrer">{githubLabel}</a></span></p></header>
+<section aria-labelledby="r-sum"><h2 id="r-sum">Summary</h2><p class="sum">Full-stack and agentic-systems engineer and team lead. Senior Tech Lead at Anton Intelligence, leading 5 engineers on an AI model in the pharma sector; before that about nine years at OneOrigin building enterprise platforms and agentic AI solutions.</p></section>
+<div class="tl-zone"><i class="track"></i><i class="rail"></i>
+<section aria-labelledby="r-exp"><h2 id="r-exp">Experience</h2><ol class="tl">
+{anton.map((job) => (
+  <li class="co live"><div class="eh"><span><b>{job.company}</b><span class="nowtag"><i></i>Now</span></span><span class="dt">{job.start} &ndash; {job.end}<span class="dur" data-from={ym(job.start)}>4 mo</span></span></div><div class="er"><span>{job.role}</span></div>{job.summary && <p>{job.summary}</p>}</li>
+))}
+<li class="co"><div class="eh"><b>OneOrigin</b><span class="dt">Jun 2017 &ndash; Aug 2026<span class="dur" data-from="2017-06" data-to="2026-08" data-approx="1">&asymp; 9 yr 2 mo</span></span></div><p class="prog">{progression}</p></li>
+{oneOrigin.map((job) => (
+  <li class="sub"><div class="er"><span>{job.role}</span><span class="dt">{job.start} &ndash; {job.end}<span class="dur" data-from={ym(job.start)} data-to={ym(job.end)} data-approx="1"></span></span></div>
+    {job.highlights && <ul>{job.highlights.map((h) => <li>{h}{METRIC.test(h) || /\b8-engineer\b/.test(h) ? <span class="tc" title="Carried over from the previous site; not verified. Confirm or remove.">to confirm</span> : null}</li>)}</ul>}
+    {job.summary && <p>{job.summary}{METRIC.test(job.summary) ? <span class="tc" title="Carried over from the previous site; not verified. Confirm or remove.">to confirm</span> : null}</p>}
+  </li>
+))}
+{others.map((job) => (
+  <li class="co"><div class="eh"><b>{job.company}</b><span class="dt">{job.start}</span></div><div class="er"><span>{job.role}</span></div>{job.summary && <p>{job.summary}</p>}</li>
+))}
+</ol></section>
+<section aria-labelledby="r-edu"><h2 id="r-edu">Education</h2><ol class="tl-edu">
+{EDUCATION.map((item) => (
+  <li class="co"><div class="eh"><b>{item.title}</b><span class="dt">{item.period.replace(" - ", " \u2013 ")}<span class="dur" data-from="2014" data-to="2017" data-approx="1">&asymp; 3 yr</span></span></div><div class="er"><span>{item.place}</span></div></li>
+))}
+</ol></section></div>
+<section aria-labelledby="r-prj"><h2 id="r-prj">Selected projects</h2><ul class="plain">
+{selected.map((p) => (
+  <li><div class="eh"><span><b><a href={"/projects/" + p.slug + "/"}>{shortName(p)}</a></b> <i>| {stackFor(p)}</i></span><span class="dt">{p.year ?? ""}</span></div><div class="pj">{blurb(p)}</div></li>
+))}
+</ul></section>
+<section aria-labelledby="r-skl"><h2 id="r-skl">Skills</h2>
+{SKILLS.map((g) => <p class="sk"><b>{g.group}:</b> {g.items.join(", ")}</p>)}
+<p class="sk"><b>Spoken languages:</b> {SPOKEN_LANGUAGES.join(", ")}</p></section>
+<section aria-labelledby="r-crt"><h2 id="r-crt">Certifications</h2>
+{CERTIFICATIONS.map((c) => (
+  <div class="eh"><span><b>{c.title}</b>, <i>{c.issuer}</i><span class="tc" title="Carried over from the previous site; not verified. Confirm or remove.">to confirm</span>{/2010/.test(c.period) ? <span class="tc" title="Issued Jan 2010 predates the MCA (2014 to 2017) and looks wrong">date?</span> : null}</span><span class="dt">{c.period}</span></div>
+))}
+</section>
+</article>
+<script is:inline src="/js/resume.js" defer></script>
 </Base>
