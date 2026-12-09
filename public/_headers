@@ -14,7 +14,7 @@
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /js/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=300, must-revalidate
 /images/*
   Cache-Control: public, max-age=86400
 /diagrams/*

@@ -25,7 +25,7 @@ const ogImageAlt = `${SITE_NAME} - ${TAGLINE}`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline src="/js/theme.js"></script>
+    <script is:inline src="/js/theme.js?v=ec239b32"></script>
     <title>{documentTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -60,8 +60,8 @@ const ogImageAlt = `${SITE_NAME} - ${TAGLINE}`;
       <slot />
     </main>
     <SiteFooter />
-    <script is:inline src="/js/kolam.js" defer></script>
-    <script is:inline src="/js/mark.js" defer></script>
-    {preview ? <script is:inline src="/js/preview.js" defer></script> : null}
+    <script is:inline src="/js/kolam.js?v=ec239b32" defer></script>
+    <script is:inline src="/js/mark.js?v=ec239b32" defer></script>
+    {preview ? <script is:inline src="/js/preview.js?v=ec239b32" defer></script> : null}
   </body>
 </html>
