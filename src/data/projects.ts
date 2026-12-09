@@ -86,7 +86,7 @@ export const CATEGORIES: Category[] = [
   { id: "tools", title: "Developer tools", blurb: "Small tools I built for my own workflow, open source on GitHub." },
   { id: "platform", title: "Platform and backend", blurb: "Security, APIs and plumbing." },
   { id: "ui", title: "Design systems and UI libraries", blurb: "Component libraries I author and maintain." },
-  { id: "edu", title: "Education platforms", blurb: "Web platforms I built for Arizona State University programs while at OneOrigin." },
+  { id: "edu", title: "Education platforms", blurb: "Web platforms I built for Arizona State University programs." },
 ];
 
 const CATEGORY_ORDER: Record<CategoryId, number> = {
@@ -129,7 +129,7 @@ export function neighbours(slug: string): { previous: Project; next: Project } |
 
 export const SELECTED: string[] = [
   "intermission",
-  "sia",
+  "agentic-ai-platform",
   "airr",
   "steno",
   "gatekeeper",
@@ -150,7 +150,7 @@ const ICON_BY_SLUG: Record<string, IconKey> = {
   intermission: "phone",
   "shruthi-box": "music",
   "shashankshandilya-me": "globe",
-  sia: "sparkle",
+  "agentic-ai-platform": "sparkle",
   airr: "clipboard",
   "hr-assist": "users",
   graphpulse: "graph",

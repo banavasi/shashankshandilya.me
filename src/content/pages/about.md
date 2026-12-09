@@ -9,7 +9,7 @@ I'm Shashank Shandilya, a software engineer in the Phoenix area, Arizona. I buil
 
 I'm a Senior Tech Lead at Anton Intelligence, where I lead 5 engineers on an AI model in the pharma sector. I started there in about August 2026.
 
-Before that I spent about nine years at OneOrigin (June 2017 to about August 2026), growing from UI developer to Full-Stack & Agentic Systems Solution Architect. There I built enterprise platforms, led distributed teams and architected agentic AI solutions on OneOrigin's Sia platform, including a transcript-evaluation co-pilot and a recruitment platform.
+Before that I spent about nine years at OneOrigin (June 2017 to about August 2026), growing from UI developer to Full-Stack & Agentic Systems Solution Architect. There I built enterprise platforms, led distributed teams and architected agentic AI solutions on an agentic AI platform, including a transcript-evaluation co-pilot and a recruitment platform.
 
 ## How I work
 
