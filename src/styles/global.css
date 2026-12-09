@@ -209,6 +209,7 @@ html:not(.dark) .dg-dark{display:none}
 .internal-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:var(--s2)}
 .internal-links a{font-weight:600}
 .hero-fig{margin-bottom:var(--s2)}
+.frame.wide img.dg{height:100%;object-fit:contain;background:var(--surface)}
 figure.dg-frame{width:100%;min-width:0;max-width:100%;margin-bottom:var(--s4)}
 .dg-scroll{width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden}
 .dg-scroll:focus-visible{outline-offset:-2px}

@@ -27,13 +27,14 @@ const linkItems = [
   project.links.appStore ? { href: project.links.appStore, label: "App Store", primary: false } : null,
 ].filter((item): item is { href: string; label: string; primary: boolean } => item !== null);
 
-const heroIndex = project.images.findIndex(
-  (image) => image.kind === "real-live-site" || (image.kind === "real" && image.caption !== "App icon"),
-);
-const heroImage = heroIndex >= 0 ? project.images[heroIndex] : undefined;
-const galleryImages = project.images.filter((_, index) => index !== heroIndex);
-const hasGallery = galleryImages.length > 0 || project.sketches.length > 0;
-const hasStack = project.stack.length > 0 || project.diagrams.length > 0 || project.features.length > 0;
+const heroImage = project.images[0];
+const heroDiagram = heroImage ? undefined : project.diagrams[0];
+const heroSketch = heroImage || heroDiagram ? undefined : project.sketches[0];
+const galleryImages = heroImage ? project.images.slice(1) : project.images;
+const stackDiagrams = heroDiagram ? project.diagrams.slice(1) : project.diagrams;
+const gallerySketches = heroSketch ? project.sketches.slice(1) : project.sketches;
+const hasGallery = galleryImages.length > 0 || gallerySketches.length > 0;
+const hasStack = project.stack.length > 0 || stackDiagrams.length > 0 || project.features.length > 0;
 
 type SectionDef = { id: string; label: string };
 const sections: SectionDef[] = [];
@@ -71,11 +72,33 @@ const sectionNumber = (id: string) => {
 {heroImage ? (
   <figure class="hero-fig">
     <div class="frame wide">
-      <img src={heroImage.src} width={heroImage.width} height={heroImage.height} alt={heroImage.caption} loading="eager" decoding="async" />
+      <img src={heroImage.src} width={heroImage.width} height={heroImage.height} alt={heroImage.caption} loading="eager" fetchpriority="high" decoding="async" />
     </div>
     <figcaption>
       <span>{heroImage.caption}</span>
       {heroImage.kind === "real-live-site" ? <span class="badge-live">Live site, captured Dec 8, 2026</span> : null}
+    </figcaption>
+  </figure>
+) : heroDiagram ? (
+  <figure class="hero-fig">
+    <div class="frame wide">
+      <img class="dg dg-light" src={heroDiagram.light} width={heroDiagram.width} height={heroDiagram.height} alt={`Architecture diagram: ${heroDiagram.title}. ${heroDiagram.caption}`} loading="eager" fetchpriority="high" decoding="async" />
+      <img class="dg dg-dark" src={heroDiagram.dark} width={heroDiagram.width} height={heroDiagram.height} alt={`Architecture diagram: ${heroDiagram.title}. ${heroDiagram.caption}`} loading="eager" fetchpriority="high" decoding="async" />
+    </div>
+    <figcaption>
+      <span>{heroDiagram.caption}</span>
+      {heroDiagram.illustrative ? <span class="badge-illus">Illustrative sketch</span> : null}
+    </figcaption>
+  </figure>
+) : heroSketch ? (
+  <figure class="hero-fig">
+    <div class="frame wide">
+      <img class="dg dg-light" src={heroSketch.light} width={heroSketch.width} height={heroSketch.height} alt={`${heroSketch.title}. ${heroSketch.caption}`} loading="eager" fetchpriority="high" decoding="async" />
+      <img class="dg dg-dark" src={heroSketch.dark} width={heroSketch.width} height={heroSketch.height} alt={`${heroSketch.title}. ${heroSketch.caption}`} loading="eager" fetchpriority="high" decoding="async" />
+    </div>
+    <figcaption>
+      <span>{heroSketch.caption}</span>
+      <span class="badge-illus">Illustrative sketch</span>
     </figcaption>
   </figure>
 ) : null}
@@ -122,7 +145,7 @@ const sectionNumber = (id: string) => {
           {project.stack.length ? (
             <ul class="stack">{project.stack.map((item) => <li>{item}</li>)}</ul>
           ) : null}
-          {project.diagrams.map((diagram) => (
+          {stackDiagrams.map((diagram) => (
             <Diagram title={diagram.title} caption={diagram.caption} light={diagram.light} dark={diagram.dark} width={diagram.width} height={diagram.height} illustrative={diagram.illustrative} />
           ))}
           {project.features.length ? (
@@ -149,7 +172,7 @@ const sectionNumber = (id: string) => {
                 </figcaption>
               </figure>
             ))}
-            {project.sketches.map((sketch, index) => (
+            {gallerySketches.map((sketch, index) => (
               <Diagram title={sketch.title} caption={sketch.caption} light={sketch.light} dark={sketch.dark} width={sketch.width} height={sketch.height} illustrative={true} sketch={true} big={galleryImages.length === 0 && index === 0} />
             ))}
           </div>
