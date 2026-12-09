@@ -1,0 +1,38 @@
+light  accent on sunk           #B4391C #EADFCC 4.50
+light  accent on paper+grain peak (grain .3 × α .22) #B4391C #ebe1d2 4.58
+light  accent on hover wash     #B4391C #f0e2d3 4.66
+light  ok on sunk               #2B6A3C #EADFCC 4.93
+light  accent on paper          #B4391C #F3EBDD 5.01
+light  ok on paper              #2B6A3C #F3EBDD 5.49
+light  accent on surface        #B4391C #FBF6EC 5.50
+light  onAccent on accent       #FFF8F0 #B4391C 5.63
+dark   accent on sunk           #EE7F5B #2B251F 5.64
+light  muted on sunk            #5D5349 #EADFCC 5.69
+dark   accent on hover wash     #EE7F5B #2f2119 5.78
+light  muted on paper+grain peak #5D5349 #ebe1d2 5.80
+light  muted on hover wash      #5D5349 #f0e2d3 5.90
+light  ok on surface            #2B6A3C #FBF6EC 6.04
+dark   accent on surface        #EE7F5B #231E19 6.15
+dark   accent on paper+scanline #EE7F5B #201c17 6.31
+light  muted on paper           #5D5349 #F3EBDD 6.34
+dark   muted on sunk            #B6A994 #2B251F 6.55
+dark   accent on paper          #EE7F5B #1A1612 6.70
+dark   onAccent on accent       #1A1612 #EE7F5B 6.70
+dark   muted on hover wash      #B6A994 #2f2119 6.72
+light  muted on surface         #5D5349 #FBF6EC 6.97
+dark   muted on surface         #B6A994 #231E19 7.15
+dark   muted on paper+scanline  #B6A994 #201c17 7.33
+dark   muted on paper           #B6A994 #1A1612 7.79
+dark   ok on sunk               #8CCB9E #2B251F 8.04
+dark   ok on surface            #8CCB9E #231E19 8.77
+dark   ok on paper+scanline     #8CCB9E #201c17 8.99
+dark   ok on paper              #8CCB9E #1A1612 9.55
+dark   ink on sunk              #F0E6D6 #2B251F 12.25
+light  ink on sunk              #1F1A15 #EADFCC 13.09
+dark   ink on surface           #F0E6D6 #231E19 13.37
+dark   ink on paper+scanline    #F0E6D6 #201c17 13.71
+dark   ink on paper             #F0E6D6 #1A1612 14.56
+dark   paper on ink             #1A1612 #F0E6D6 14.56
+light  ink on paper             #1F1A15 #F3EBDD 14.58
+light  paper on ink             #F3EBDD #1F1A15 14.58
+light  ink on surface           #1F1A15 #FBF6EC 16.02

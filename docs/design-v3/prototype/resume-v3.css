@@ -1,0 +1,10 @@
+/* Resume v3 overrides: warm paper sheet, circuit-trace timeline */
+.sheet{background:var(--surface);border-color:var(--line);box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(60,40,20,.35)}
+.dark .sheet{box-shadow:none}
+.track{background:repeating-linear-gradient(var(--line-strong) 0 4px,transparent 4px 7px)}
+.rail{background:var(--accent);width:1.5px}
+.tl>li::before,.tl-edu>li::before{border-color:var(--line-strong)}
+.tl-zone.all .tl>li::before,.tl-zone.all .tl-edu>li::before,.tl>li.in::before,.tl-edu>li.in::before{border-color:var(--accent)}
+.tl>li.co>.eh::before{content:"";position:absolute;left:calc(var(--rx) + 5px);width:calc(-1 * var(--rx) - 18px);top:calc(.5em + 4px);height:1.25px;background:var(--accent);opacity:.7}
+.sheet h2{border-bottom-color:var(--accent)}
+
