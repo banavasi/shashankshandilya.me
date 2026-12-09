@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
-import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, LOCATION, RESUME_PDF_URL, SITE_NAME } from "../data/site";
+import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_PDF_URL, SITE_NAME } from "../data/site";
 import { EXPERIENCE } from "../data/experience";
 import { SKILLS, SPOKEN_LANGUAGES } from "../data/skills";
 import { CERTIFICATIONS, EDUCATION } from "../data/education";
@@ -40,12 +40,12 @@ const githubLabel = GITHUB_URL.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/
   <button class="btn" type="button" data-print>Print</button>
 </span></div>
 <article class="sheet" aria-labelledby="rname">
-<header class="head"><h1 id="rname">{SITE_NAME}</h1><p class="role">Senior Tech Lead &middot; full-stack products and agentic systems</p><p class="contact"><span>{LOCATION}</span><span><a href={"mailto:" + CONTACT_EMAIL}>{CONTACT_EMAIL}</a></span><span><a href={LINKEDIN_URL} rel="noopener noreferrer">{linkedinLabel}</a></span><span><a href={GITHUB_URL} rel="noopener noreferrer">{githubLabel}</a></span></p></header>
-<section aria-labelledby="r-sum"><h2 id="r-sum">Summary</h2><p class="sum">Full-stack and agentic-systems engineer and team lead. Senior Tech Lead at Anton Intelligence, leading 5 engineers on an AI model in the pharma sector; before that about nine years at OneOrigin building enterprise platforms and agentic AI solutions.</p></section>
+<header class="head"><h1 id="rname">{SITE_NAME}</h1><p class="role">Senior Tech Lead &middot; platform engineering, full-stack products and agentic AI</p><p class="contact"><span>Phoenix area, AZ</span><span><a href={"mailto:" + CONTACT_EMAIL}>{CONTACT_EMAIL}</a></span><span><a href={LINKEDIN_URL} rel="noopener noreferrer">{linkedinLabel}</a></span><span><a href={GITHUB_URL} rel="noopener noreferrer">{githubLabel}</a></span></p></header>
+<section aria-labelledby="r-sum"><h2 id="r-sum">Summary</h2><p class="sum">Software and platform engineer leading technical delivery for a healthcare claims and rebate-processing platform: CI/CD, Azure infrastructure, release engineering and a secure software supply chain, with an AI-assisted workflow where agents implement and independent QA gates verify.</p></section>
 <div class="tl-zone"><i class="track"></i><i class="rail"></i>
 <section aria-labelledby="r-exp"><h2 id="r-exp">Experience</h2><ol class="tl">
 {anton.map((job) => (
-  <li class="co live"><div class="eh"><span><b>{job.company}</b><span class="nowtag"><i></i>Now</span></span><span class="dt">{job.start} &ndash; {job.end}<span class="dur" data-from={ym(job.start)}>4 mo</span></span></div><div class="er"><span>{job.role}</span></div>{job.summary && <p>{job.summary}</p>}</li>
+  <li class="co live"><div class="eh"><span><b>{job.company}</b><span class="nowtag"><i></i>Now</span></span><span class="dt">{job.start} &ndash; {job.end}<span class="dur" data-from={ym(job.start)}>4 mo</span></span></div><div class="er"><span>{job.role}</span></div>{job.highlights && <ul>{job.highlights.map((h) => <li>{h}</li>)}</ul>}</li>
 ))}
 <li class="co"><div class="eh"><b>OneOrigin</b><span class="dt">Jun 2017 &ndash; Aug 2026<span class="dur" data-from="2017-06" data-to="2026-08" data-approx="1">&asymp; 9 yr 2 mo</span></span></div><p class="prog">{progression}</p></li>
 {oneOrigin.map((job) => (

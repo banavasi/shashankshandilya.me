@@ -14,8 +14,15 @@ export const EXPERIENCE: Experience[] = [
     role: "Senior Tech Lead",
     start: "Aug 2026",
     end: "Present",
-    summary: "Leading 5 engineers on an AI model in the pharma sector.",
-    // TODO: add achievement bullets for Anton Intelligence
+    summary: "Leading technical delivery and platform engineering for a healthcare claims and rebate platform.",
+    highlights: [
+      "Leading the move of the platform's build, CI/CD and deployments to a new Azure tenant before a fixed retirement date (in progress), keeping work that touches sensitive health data on private, in-tenant runners.",
+      "Built the hotfix release lane for a production .NET / SQL Server platform: baseline databases, migration ordering and security-scan gates (Trivy, Microsoft Defender).",
+      "Built a signed-image supply chain: container images are signed in the pipeline with a Key Vault certificate and verified at deploy against a trust store kept in the repo.",
+      "Replaced broad org-admin access with a least-privilege GitHub App (three permissions) and narrowly scoped roles.",
+      "Authored Azure infrastructure-as-code in Bicep for environment stamps, private networking, Key Vault, Container Apps jobs and self-hosted runner pools.",
+      "Designed a 38-step, two-role go-live runbook and verifier; its tests caught all 77 deliberately broken versions.",
+    ],
   },
   {
     company: "OneOrigin",
