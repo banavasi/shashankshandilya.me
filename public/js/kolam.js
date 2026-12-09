@@ -22,13 +22,15 @@
     max = Math.max(900, (H * (Math.max(A, 0) + Math.max(W - B, 0)) / 38) | 0); // segment budget scales with free margin
     x.lineCap = "round"; ws = [];
     const T = (px, py, a, life, w, g) => ws.push({ x: px, y: py, a, life, w, g, d: 0, cd: 8 + rnd() * 10 });
-    const side = (ex, dir, free) => { // dir +1 = grows from the left edge, -1 = from the right edge
-      if (free < 24) return; const f = a => dir > 0 ? a : PI - a, X = () => ex + dir * rnd() * free * .7, up = -PI / 2, dn = PI / 2;
-      const L = W < 720 ? .5 : 1; T(ex, H + 4, f(-1.3 + rnd() * .2), (190 + rnd() * 60) * L, 2.8, up);                 // corner trunk, climbs
-      T(X(), H + 4, up + (rnd() - .5) * .5, (150 + rnd() * 60) * L, 2.4, up);              // second trunk from the bottom edge
-      T(ex, H * (.4 + rnd() * .2), f(-.5 - rnd() * .5), (120 + rnd() * 50) * L, 2.1, f(-.9)); // mid-edge tree leans up and in
-      T(ex, -4, f(1.3 - rnd() * .2), (130 + rnd() * 50) * L, 2.4, dn);                      // top corner, hangs down
-      T(X(), -4, dn + (rnd() - .5) * .5, (100 + rnd() * 50) * L, 2, dn);                    // second from the top edge
+    const side = (ex, dir, free) => { // dir +1 = left margin, -1 = right margin; every load picks new roots
+      if (free < 24) return; const f = a => dir > 0 ? a : PI - a, L = W < 720 ? .5 : 1, up = -PI / 2, dn = PI / 2;
+      const k = 2 + (rnd() * 4) | 0; // 2 to 5 trees per side
+      for (let i = 0; i < k; i++) {
+        const r = rnd(), life = (90 + rnd() * 180) * L, w = 1.8 + rnd() * 1.2;
+        if (r < .35) T(ex + dir * rnd() * free * .8, H + 4, up + (rnd() - .5) * .9, life, w, up);          // rises from the bottom edge
+        else if (r < .6) T(ex + dir * rnd() * free * .8, -4, dn + (rnd() - .5) * .9, life, w, dn);       // hangs from the top edge
+        else T(ex, H * rnd(), f((rnd() - .5) * 1.6), life, w, f((rnd() - .5) * 1.8));                     // reaches in from the side edge
+      }
     };
     side(0, 1, A); side(W, -1, W - B);
   }
@@ -55,7 +57,7 @@
   }
   function step() { const o = ws; ws = []; ws = o.filter(tick).concat(ws); return ws.length > 0; } // children pushed during tick land in the fresh array
   let lt = 0; const SLOW = 110; // ms per growth step (was 2 steps/frame, about 13x faster)
-  function run(n) { if (vis && !document.hidden && n - lt >= SLOW) { lt = n; step(); } if (ws.length) raf = requestAnimationFrame(run); }
+  function run(now) { if (vis && !document.hidden && now - lt >= SLOW) { lt = now; step(); } if (ws.length) raf = requestAnimationFrame(run); }
   function draw(anim) { setup(); if (anim && !still) raf = requestAnimationFrame(run); else for (let i = 0; i < 9e3 && step(); i++); }
   draw(true);
   let to; addEventListener("resize", () => { clearTimeout(to); to = setTimeout(() => draw(false), 200); });
