@@ -27,10 +27,10 @@ const linkItems = [
   project.links.appStore ? { href: project.links.appStore, label: "App Store", primary: false } : null,
 ].filter((item): item is { href: string; label: string; primary: boolean } => item !== null);
 
-const heroImage = project.images[0];
+const heroImage = project.images.find((image) => image.caption !== "App icon" && image.kind === "real-live-site");
 const heroDiagram = heroImage ? undefined : project.diagrams[0];
 const heroSketch = heroImage || heroDiagram ? undefined : project.sketches[0];
-const galleryImages = heroImage ? project.images.slice(1) : project.images;
+const galleryImages = heroImage ? project.images.filter((image) => image !== heroImage) : project.images;
 const stackDiagrams = heroDiagram ? project.diagrams.slice(1) : project.diagrams;
 const gallerySketches = heroSketch ? project.sketches.slice(1) : project.sketches;
 const hasGallery = galleryImages.length > 0 || gallerySketches.length > 0;
@@ -80,27 +80,13 @@ const sectionNumber = (id: string) => {
     </figcaption>
   </figure>
 ) : heroDiagram ? (
-  <figure class="hero-fig">
-    <div class="frame wide">
-      <img class="dg dg-light" src={heroDiagram.light} width={heroDiagram.width} height={heroDiagram.height} alt={`Architecture diagram: ${heroDiagram.title}. ${heroDiagram.caption}`} loading="eager" fetchpriority="high" decoding="async" />
-      <img class="dg dg-dark" src={heroDiagram.dark} width={heroDiagram.width} height={heroDiagram.height} alt={`Architecture diagram: ${heroDiagram.title}. ${heroDiagram.caption}`} loading="eager" fetchpriority="high" decoding="async" />
-    </div>
-    <figcaption>
-      <span>{heroDiagram.caption}</span>
-      {heroDiagram.illustrative ? <span class="badge-illus">Illustrative sketch</span> : null}
-    </figcaption>
-  </figure>
+  <div class="hero-fig">
+    <Diagram title={heroDiagram.title} caption={heroDiagram.caption} light={heroDiagram.light} dark={heroDiagram.dark} width={heroDiagram.width} height={heroDiagram.height} illustrative={heroDiagram.illustrative} eager={true} />
+  </div>
 ) : heroSketch ? (
-  <figure class="hero-fig">
-    <div class="frame wide">
-      <img class="dg dg-light" src={heroSketch.light} width={heroSketch.width} height={heroSketch.height} alt={`${heroSketch.title}. ${heroSketch.caption}`} loading="eager" fetchpriority="high" decoding="async" />
-      <img class="dg dg-dark" src={heroSketch.dark} width={heroSketch.width} height={heroSketch.height} alt={`${heroSketch.title}. ${heroSketch.caption}`} loading="eager" fetchpriority="high" decoding="async" />
-    </div>
-    <figcaption>
-      <span>{heroSketch.caption}</span>
-      <span class="badge-illus">Illustrative sketch</span>
-    </figcaption>
-  </figure>
+  <div class="hero-fig">
+    <Diagram title={heroSketch.title} caption={heroSketch.caption} light={heroSketch.light} dark={heroSketch.dark} width={heroSketch.width} height={heroSketch.height} illustrative={true} sketch={true} eager={true} />
+  </div>
 ) : null}
 
 {sections.length ? (

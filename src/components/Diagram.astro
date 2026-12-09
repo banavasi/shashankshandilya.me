@@ -9,17 +9,18 @@ interface Props {
   illustrative?: boolean;
   sketch?: boolean;
   big?: boolean;
+  eager?: boolean;
 }
 
-const { title, caption, light, dark, width, height, illustrative = false, sketch = false, big = false } = Astro.props;
+const { title, caption, light, dark, width, height, illustrative = false, sketch = false, big = false, eager = false } = Astro.props;
 const alt = sketch ? `${title}. ${caption}` : `Architecture diagram: ${title}. ${caption}`;
 ---
 
 <figure class={big ? "dg-frame big" : "dg-frame"}>
   <div class="frame">
     <div class="dg-scroll" tabindex="0" role="region" aria-label={`${sketch ? "Sketch" : "Diagram"}: ${title}`}>
-      <img class="dg dg-light" src={light} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
-      <img class="dg dg-dark" src={dark} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
+      <img class="dg dg-light" src={light} width={width} height={height} alt={alt} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} decoding="async" />
+      <img class="dg dg-dark" src={dark} width={width} height={height} alt={alt} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} decoding="async" />
     </div>
   </div>
   <figcaption>
