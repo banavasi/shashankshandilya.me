@@ -12,9 +12,10 @@ const featured = PROJECTS.filter((project) => project.featured);
   description="Shashank Shandilya is a software engineer in the Phoenix area building full-stack products and agentic systems. Senior Tech Lead at Anton Intelligence."
 >
   <div class="container-wide">
-    <section class="hero">
+    <section class="hero enter stage-1">
       <div class="hero-text">
-        <h1>Hi, I&rsquo;m Shashank.</h1>
+        <p class="kicker">~/home</p>
+        <h1>Hi, I&rsquo;m <span class="serif">Shashank.</span></h1>
         <p class="lede">I build full-stack products and agentic systems.</p>
         <p class="hero-copy">
           I&rsquo;m a Senior Tech Lead at Anton Intelligence, leading 5 engineers on an AI
@@ -41,9 +42,9 @@ const featured = PROJECTS.filter((project) => project.featured);
       </div>
     </section>
 
-    <section class="section" aria-labelledby="selected-heading">
-      <h2 id="selected-heading">Selected projects</h2>
-      <div class="projects-grid">
+    <section class="section enter stage-2" aria-labelledby="selected-heading">
+      <h2 id="selected-heading">Selected <span class="serif">projects</span></h2>
+      <div class="projects-grid" data-stagger>
         {featured.map((project) => <ProjectCard project={project} />)}
       </div>
       <p class="section-link">
@@ -51,7 +52,7 @@ const featured = PROJECTS.filter((project) => project.featured);
       </p>
     </section>
 
-    <section class="section" aria-labelledby="currently-heading">
+    <section class="section enter stage-3" aria-labelledby="currently-heading">
       <h2 id="currently-heading">Currently</h2>
       <p>Leading AI engineering at Anton Intelligence.</p>
       <p>
@@ -72,11 +73,6 @@ const featured = PROJECTS.filter((project) => project.featured);
   .hero-text > * + * {
     margin-top: var(--space-4);
   }
-  .lede {
-    font-size: var(--font-size-lg);
-    line-height: 1.5;
-    max-width: 62ch;
-  }
   .hero-copy {
     max-width: 62ch;
     color: var(--muted);
@@ -93,8 +89,8 @@ const featured = PROJECTS.filter((project) => project.featured);
     font-size: var(--font-size-sm);
   }
   .avatar-frame {
-    background: #ffffff;
-    border: 1px solid var(--border);
+    background: var(--surface);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: var(--space-3);
     width: min(300px, 100%);

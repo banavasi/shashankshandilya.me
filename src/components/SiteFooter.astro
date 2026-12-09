@@ -1,41 +1,114 @@
 ---
+import Icon from "./Icon.astro";
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, SITE_NAME } from "../data/site";
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer no-print">
-  <div class="container-wide footer-inner">
-    <p class="footer-meta">&copy; {year} {SITE_NAME}</p>
-    <nav aria-label="Footer">
-      <ul class="footer-list">
-        <li><a href={GITHUB_URL} rel="noopener noreferrer">GitHub</a></li>
-        <li><a href={LINKEDIN_URL} rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href={`mailto:${CONTACT_EMAIL}`}>Email</a></li>
-        <li><a href="/apps/">Apps</a></li>
-        <li><a href="/apps/intermission/privacy/">Privacy</a></li>
-      </ul>
-    </nav>
+  <div class="container-wide">
+    <div class="footer-divider" aria-hidden="true">
+      <svg width="220" height="18" viewBox="0 0 220 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" focusable="false">
+        <path d="M0 9h62l8-6h38l8 6h46" opacity="0.7" />
+        <circle cx="70" cy="3" r="2.2" />
+        <circle cx="162" cy="9" r="2.2" />
+        <path d="M162 9h58" opacity="0.7" />
+      </svg>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <p class="footer-heading">Explore</p>
+        <ul class="footer-list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects/">Projects</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/resume/">Resume</a></li>
+          <li><a href="/apps/">Apps</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Elsewhere</p>
+        <ul class="footer-list">
+          <li>
+            <a href={GITHUB_URL} rel="noopener noreferrer">
+              <Icon name="github" size={16} /> GitHub
+              <span class="footer-arrow" aria-hidden="true"><Icon name="arrow-up-right" size={13} /></span>
+            </a>
+          </li>
+          <li>
+            <a href={LINKEDIN_URL} rel="noopener noreferrer">
+              <Icon name="linkedin" size={16} /> LinkedIn
+              <span class="footer-arrow" aria-hidden="true"><Icon name="arrow-up-right" size={13} /></span>
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${CONTACT_EMAIL}`}>
+              <Icon name="mail" size={16} /> Email
+            </a>
+          </li>
+          <li><a href="/apps/intermission/privacy/">Intermission privacy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Colophon</p>
+        <p class="footer-note">Built with Astro, hosted on Cloudflare Pages.</p>
+        <p class="footer-note mono-note">{CONTACT_EMAIL}</p>
+        <p class="footer-top">
+          <a href="#main">Back to top <span aria-hidden="true"><Icon name="arrow-up" size={14} /></span></a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; {year} {SITE_NAME}</p>
+      <p class="footer-location">Phoenix area, Arizona</p>
+    </div>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--line);
     margin-top: var(--space-8);
-    padding-block: var(--space-5);
+    padding-block: var(--space-6) var(--space-5);
     color: var(--muted);
     font-size: var(--font-size-sm);
+    background: color-mix(in srgb, var(--surface) 55%, transparent);
   }
-  .footer-inner {
-    display: flex; flex-wrap: wrap; align-items: center;
-    gap: var(--space-2) var(--space-6); justify-content: space-between;
+  .footer-divider { color: var(--line-strong); margin-bottom: var(--space-6); }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: var(--space-6);
   }
-  .footer-list { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); list-style: none; padding: 0; }
-  .footer-list a {
-    display: inline-flex; align-items: center; min-height: 44px;
-    color: var(--muted); text-decoration: none;
+  .footer-heading {
+    font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink);
+    margin-bottom: var(--space-3);
   }
-  .footer-list a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.18em; }
+  .footer-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .footer-list a, .footer-top a {
+    display: inline-flex; align-items: center; gap: var(--space-2);
+    min-height: 44px; color: var(--muted); text-decoration: none;
+    transition: color 180ms ease;
+  }
+  .footer-list a:hover, .footer-list a:focus-visible,
+  .footer-top a:hover, .footer-top a:focus-visible { color: var(--accent); }
+  .footer-arrow { display: inline-flex; opacity: 0; transform: translate(-2px, 2px); transition: opacity 180ms ease, transform 180ms ease; }
+  .footer-list a:hover .footer-arrow, .footer-list a:focus-visible .footer-arrow { opacity: 1; transform: none; }
+  .footer-note { line-height: 1.6; max-width: 26ch; }
+  .footer-note + .footer-note { margin-top: var(--space-2); }
+  .mono-note { font-family: var(--font-mono); font-size: 0.8rem; overflow-wrap: anywhere; }
+  .footer-top { margin-top: var(--space-3); }
+  .footer-top span { display: inline-flex; }
+  .footer-bottom {
+    display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5);
+    justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--line);
+    margin-top: var(--space-6); padding-top: var(--space-4);
+    font-family: var(--font-mono); font-size: 0.78rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .footer-arrow { transition: none; transform: none; opacity: 1; }
+  }
   @media print { .site-footer { display: none; } }
 </style>

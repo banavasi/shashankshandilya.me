@@ -1,6 +1,6 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import Badge from "../../../components/Badge.astro";
+import PageHeader from "../../../components/PageHeader.astro";
 import TodoNote from "../../../components/TodoNote.astro";
 const features = [
   "Track movies and series",
@@ -10,12 +10,11 @@ const features = [
   "Watch-history import",
 ];
 ---
-<Base title="Intermission" description="Intermission is an iPhone app to track movies and series, with trailers, upcoming episodes and episode progress.">
+<Base title="Intermission" description="Intermission is an iPhone app to track movies and series, with trailers, upcoming episodes and episode progress." art="constellation">
   <div class="container">
-    <Badge>iPhone &middot; iOS 17+</Badge>
-    <h1 class="page-title">Intermission</h1>
+    <PageHeader title="Intermission" accent="Intermission" kicker="~/apps/intermission" lede="Track movies and series, follow upcoming episodes, and keep episode progress in one place." />
     <div class="prose">
-      <p class="pitch">Track movies and series, follow upcoming episodes, and keep episode progress in one place.</p>
+      <p><span class="tag">iPhone &middot; iOS 17+</span></p>
       <p class="status">In beta on TestFlight.</p>
       <TodoNote><p>TODO: confirm App Store status and add App Store URL</p></TodoNote>
       <p class="row">
@@ -43,8 +42,6 @@ const features = [
   </div>
 </Base>
 <style>
-.page-title{margin-block:var(--space-4)}
-.pitch{font-size:var(--font-size-lg);line-height:1.5}
 .status{font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:var(--space-3)}
 .attribution{font-size:var(--font-size-sm);color:var(--muted);margin-top:var(--space-7)}

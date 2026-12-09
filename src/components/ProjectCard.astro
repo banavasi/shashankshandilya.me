@@ -25,7 +25,7 @@ const label = linkLabelFor(project);
 {
   href ? (
     <a
-      class="project-card"
+      class={`project-card cat-${project.category}`}
       href={href}
       rel={isExternal ? "noopener noreferrer" : undefined}
     >
@@ -45,7 +45,7 @@ const label = linkLabelFor(project);
       </span>
     </a>
   ) : (
-    <div class="project-card">
+    <div class={`project-card cat-${project.category}`}>
       <span class="pc-icon">
         <Icon name={project.icon} size={22} />
       </span>
@@ -66,30 +66,37 @@ const label = linkLabelFor(project);
     gap: var(--space-3);
     background: var(--surface);
     color: var(--ink);
-    border: 1px solid var(--border);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: var(--space-5);
     text-decoration: none;
-    transition: border-color 150ms ease, background-color 150ms ease;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 200ms ease, background-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
   }
   a.project-card:hover,
   a.project-card:focus-visible {
-    border-color: var(--accent);
-    background: var(--surface-2);
+    border-color: var(--line-strong);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
   }
   .pc-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
     color: var(--muted);
+    transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease;
   }
-  a.project-card:hover .pc-icon {
-    color: var(--accent);
+  a.project-card:hover .pc-icon,
+  a.project-card:focus-visible .pc-icon,
+  div.project-card:hover .pc-icon {
+    color: var(--cat, var(--accent));
+    border-color: var(--cat, var(--accent));
+    background: var(--surface);
   }
   .pc-name {
     font-size: var(--font-size-lg);
@@ -122,12 +129,9 @@ const label = linkLabelFor(project);
     transform: translateX(2px);
   }
   @media (prefers-reduced-motion: reduce) {
-    .pc-arrow {
-      transition: none;
-    }
+    .project-card, .pc-icon, .pc-arrow { transition: none; }
+    a.project-card:hover, a.project-card:focus-visible { transform: none; }
     a.project-card:hover .pc-arrow,
-    a.project-card:focus-visible .pc-arrow {
-      transform: none;
-    }
+    a.project-card:focus-visible .pc-arrow { transform: none; }
   }
 </style>

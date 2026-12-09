@@ -9,6 +9,7 @@ interface Props {
   description: string;
   image?: string;
   pageType?: string;
+  art?: "traces" | "constellation";
 }
 
 const {
@@ -16,6 +17,7 @@ const {
   description,
   image = "/og.png",
   pageType = "website",
+  art = "traces",
 } = Astro.props;
 
 const site = Astro.site ?? new URL(SITE_URL);
@@ -49,13 +51,15 @@ const ogImageAlt = `${SITE_NAME} - ${TAGLINE}`;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf9" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131312" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfa" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0f11" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/inter-latin-wght-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/instrument-serif-latin-400-italic.woff2" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
   <body>
-    <canvas class="bg-canvas" aria-hidden="true"></canvas>
+    <canvas class="bg-canvas" data-art={art} aria-hidden="true"></canvas>
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader />
     <main id="main" tabindex="-1">

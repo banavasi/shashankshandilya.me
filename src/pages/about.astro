@@ -11,7 +11,7 @@ const { Content } = await render(entry);
 
 <Base title={entry.data.title} description={entry.data.description}>
   <div class="container">
-    <PageHeader title="About" />
+    <PageHeader title="About" accent="About" kicker="~/about" lede="Software engineer in the Phoenix area. I build full-stack products and agentic systems." />
     <div class="about-layout">
       <div class="prose">
         <Content />
@@ -37,8 +37,8 @@ const { Content } = await render(entry);
     gap: var(--space-6);
   }
   .avatar-frame {
-    background: #ffffff;
-    border: 1px solid var(--border);
+    background: var(--surface);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: var(--space-3);
     width: min(260px, 100%);

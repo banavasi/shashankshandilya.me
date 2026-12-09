@@ -9,18 +9,21 @@ import { GITHUB_URL } from "../../data/site";
 <Base
   title="Projects"
   description="Apps, open-source tools, AI systems and platforms Shashank Shandilya has built and maintained."
+  art="constellation"
 >
   <div class="container-wide">
     <PageHeader
       title="Projects"
-      lede="Things I&rsquo;ve built, maintained or shipped: apps, open-source tools, AI systems and client platforms. Public code is on GitHub."
+      accent="Projects"
+      kicker="~/projects"
+      lede={"Things I\u2019ve built, maintained or shipped: apps, open-source tools, AI systems and client platforms. Public code is on GitHub."}
     />
     <nav class="jump-list" aria-label="Project categories">
       <ul>
         {
           CATEGORIES.map((category) => (
             <li>
-              <a href={`#cat-${category.id}`}>{category.title}</a>
+              <a class="link" href={`#cat-${category.id}`}>{category.title}</a>
             </li>
           ))
         }
@@ -28,10 +31,11 @@ import { GITHUB_URL } from "../../data/site";
     </nav>
     {
       CATEGORIES.map((category) => (
-        <section class="section" aria-labelledby={`cat-${category.id}`}>
+        <section class="section ghost-wrap" aria-labelledby={`cat-${category.id}`}>
+          <span class="ghost-title" aria-hidden="true">{category.id.toUpperCase()}</span>
           <h2 id={`cat-${category.id}`}>{category.title}</h2>
           <p class="blurb">{category.blurb}</p>
-          <div class="projects-grid">
+          <div class="projects-grid" data-stagger>
             {PROJECTS.filter((project) => project.category === category.id).map(
               (project) => (
                 <ProjectCard project={project} />
@@ -63,6 +67,11 @@ import { GITHUB_URL } from "../../data/site";
     align-items: center;
     min-height: 44px;
     font-size: var(--font-size-sm);
+  }
+  .jump-list a:hover, .jump-list a:focus-visible {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
   }
   .section {
     margin-bottom: var(--space-8);

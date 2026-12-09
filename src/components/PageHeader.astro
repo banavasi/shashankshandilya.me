@@ -1,23 +1,27 @@
 ---
 interface Props {
   title: string;
+  accent?: string;
   lede?: string;
+  kicker?: string;
 }
 
-const { title, lede } = Astro.props;
+const { title, accent, lede, kicker } = Astro.props;
+const accentIndex = accent ? title.indexOf(accent) : -1;
+const before = accentIndex >= 0 ? title.slice(0, accentIndex) : "";
+const after = accentIndex >= 0 ? title.slice(accentIndex + (accent?.length ?? 0)) : "";
 ---
 
-<header class="page-header">
-  <h1>{title}</h1>
+<header class="page-header enter stage-1">
+  {kicker && <p class="kicker">{kicker}</p>}
+  <h1>{accentIndex >= 0 ? <>{before}<span class="serif">{accent}</span>{after}</> : title}</h1>
   {lede && <p class="lede">{lede}</p>}
   <slot />
 </header>
 
 <style>
   .page-header { margin-bottom: var(--space-7); }
+  .page-header .kicker { margin-bottom: var(--space-3); }
   .page-header h1 { margin-bottom: var(--space-4); }
-  .lede {
-    font-size: var(--font-size-lg); line-height: 1.5;
-    max-width: 62ch; color: var(--muted);
-  }
+  .page-header .lede { margin-top: var(--space-3); }
 </style>
