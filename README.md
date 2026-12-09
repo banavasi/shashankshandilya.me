@@ -8,33 +8,42 @@ Phoenix area, Arizona, USA. Live at https://shashankshandilya.me
 - Astro, static output only (no SSR adapter, no server runtime)
 - TypeScript and plain CSS (all of it in src/styles/global.css). No
   Tailwind, no UI framework, no npm UI dependencies.
-- Tiny hand-written plain JavaScript in public/js/: theme.js (theme
-  boot and the diamond theme reveal, loaded as a blocking script in
-  the head), kolam.js (Home hero only) and preview.js (project-list
-  hover and focus preview). Together they stay under the 4.5 KB
-  minified budget. No framework, no analytics, no tracking.
+- Tiny hand-written plain JavaScript in public/js/ (see the JS list
+  under Design notes). No framework, no analytics, no tracking.
 - Content: Astro content collection for the About page, and typed
   TypeScript data modules under src/data/ for structured lists.
 - Hosting: Cloudflare Pages, serving the static output in dist/.
 
 ## Design notes
 
-Threshold v2: ink on paper. Near-black ink on off-white paper, a true
-black-grey dark mode, and one warm accent (madder). No cards, no
-gradients and no glows. Lists are dense hairline rows.
+v3 "Night Sky": a full-page night sky (sparse twinkling stars, faint
+fading constellation lines and an occasional meteor) sits behind
+every page, and circuit-trace branches grow slowly in the side
+margins. Warm paper in light mode and warm charcoal in dark mode,
+with madder as the accent colour. Projects are a numbered ledger
+with a circuit-node category bus; Apps are device frames (phone,
+browser and terminal) standing on trace ledges.
 
-- Light and dark theme. public/js/theme.js is loaded as a small
-  blocking external script in the head so there is no flash of the
-  wrong theme. It sets the dark class on the html element from
-  localStorage or prefers-color-scheme, and the toggle reveals the new
-  theme with a diamond clip-path (an instant swap under reduced
-  motion or without View Transitions support).
-- Self-hosted fonts from public/fonts/: Fraunces for display, Geist
-  for body and UI, and Geist Mono for meta, each with system fallback
-  stacks and font-display: swap.
-- The only decorative motion is the hand-drawn Mark that draws itself
-  in, the kolam halo on the Home hero only, and the diamond theme
-  reveal. All of it respects prefers-reduced-motion.
+- Fonts: JetBrains Mono (variable) for display, headings, UI and
+  labels, and Geist for body text, both self-hosted from
+  public/fonts/ and preloaded. CMU Serif is used on the resume sheet
+  only. Nothing else is loaded.
+- Theme: dark by default. The stored choice (localStorage key
+  "theme", class .dark on the html element) is respected, and
+  ?theme=light|dark overrides it; the OS colour scheme is not
+  consulted. Pressing t toggles the theme, and g then h, p, a or r
+  goes to home, projects, apps or resume. public/js/theme.js is a
+  small blocking script in the head, so there is no flash of the
+  wrong theme, and it keeps the theme-color meta in step.
+- JavaScript files in public/js/, all loaded with a ?v= cache-bust:
+  theme.js (theme boot, toggle and the t and g shortcuts), sky.js
+  (the night-sky canvas), traces-grow.js (the margin circuit
+  traces), mark.js (logo draw-in and replay), filter.js (the
+  Projects category bus) and resume.js (the resume timeline and
+  print buttons). Total stays under 40 KB as written.
+- Motion respects prefers-reduced-motion: the sky draws one still
+  frame, the traces draw one finished frame, and the caret, pulse,
+  stamp, connector and theme swap become static or instant.
 - Routes: /, /projects/ plus one product page per project at
   /projects/<slug>/ (generated from src/data/projects.json),
   /about/, /resume/, /apps/, /apps/intermission/ with its privacy and

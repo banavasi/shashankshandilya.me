@@ -1,26 +1,4 @@
 ---
-import Icon from "./Icon.astro";
-import { iconFor, stackShort } from "../data/projects";
-import type { Project } from "../data/projects";
-
-interface Props {
-  project: Project;
-  index: number;
-}
-
-const { project, index } = Astro.props;
-const href = `/projects/${project.slug}/`;
-const ref = "U" + String(index).padStart(2, "0");
-const appIcon = project.images.find((image) => image.caption === "App icon");
+/* Removed in v3: the ledger uses LedgerRow.astro instead.
+   Delete this file when a shell is available. */
 ---
-
-<a class="chip" href={href}>
-  <span class="chip-top">
-    <span class="ic" aria-hidden="true">{appIcon ? <img src={appIcon.src} width="20" height="20" alt="" loading="lazy" decoding="async" /> : <Icon name={iconFor(project)} />}</span>
-    <span class="ref" aria-hidden="true">{ref}</span>
-  </span>
-  <span class="nm"><span class="t">{project.name}</span>{project.org ? <span class="org">{project.org}</span> : null}</span>
-  <span class="ds">{project.oneLiner}</span>
-  <span class="mt"><span class="yr">{project.year ? project.year : <span class="tbd">&mdash;</span>}</span>{project.role ? <span class="rl">{project.role}</span> : null}<span class="st">{stackShort(project)}</span></span>
-  <svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17L17 7" /></svg>
-</a>

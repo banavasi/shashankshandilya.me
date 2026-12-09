@@ -76,7 +76,7 @@ const sectionNumber = (id: string) => {
     <img src={heroImage.src} width={heroImage.width} height={heroImage.height} alt={heroImage.caption} loading="eager" decoding="async" />
     <figcaption>
       <span>{heroImage.caption}</span>
-      {heroImage.kind === "real-live-site" ? <span class="badge-live">Live site, captured Dec 8, 2026</span> : null}
+      {heroImage.kind === "real-live-site" ? <span class="badge-live">SCREENSHOT PLACEHOLDER</span> : null}
     </figcaption>
   </figure>
 ) : null}
@@ -143,7 +143,7 @@ const sectionNumber = (id: string) => {
               <img src={image.src} width={image.width} height={image.height} alt={image.caption} loading="lazy" decoding="async" />
               <figcaption>
                 <span>{image.caption}</span>
-                {image.kind === "real-live-site" ? <span class="badge-live">Live site, captured Dec 8, 2026</span> : null}
+                {image.kind === "real-live-site" ? <span class="badge-live">SCREENSHOT PLACEHOLDER</span> : null}
               </figcaption>
             </figure>
           ))}
