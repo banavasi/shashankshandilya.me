@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Mark from "../components/Mark.astro";
 import Icon from "../components/Icon.astro";
-import { GITHUB_URL, SITE_NAME } from "../data/site";
+import { DEFAULT_DESCRIPTION, GITHUB_URL, SITE_NAME } from "../data/site";
 import ProjectRow from "../components/ProjectRow.astro";
 import { PROJECTS, SELECTED, projectBySlug } from "../data/projects";
 import type { Project } from "../data/projects";
@@ -10,12 +10,12 @@ const featured = SELECTED.map((slug) => projectBySlug(slug)).filter((p): p is Pr
 const intermission = projectBySlug("intermission");
 const intermissionIcon = intermission?.images.find((image) => image.caption === "App icon") ?? intermission?.images[0];
 ---
-<Base title={SITE_NAME} description="Shashank Shandilya is a software engineer in the Phoenix area building full-stack products and agentic systems. Senior Tech Lead at Anton Intelligence." preview={true} art="trees">
+<Base title={SITE_NAME} description={DEFAULT_DESCRIPTION}>
   <section class="hero">
     <div>
       <Mark id="mk-hero" animated={true} label="Shashank Shandilya" />
       <p class="meta up">Phoenix area, Arizona</p>
-      <h1>Hi, I&rsquo;m <span class="serif">Shashank.</span></h1>
+      <h1>Hi, I&rsquo;m <span class="a">Shashank.</span></h1>
       <p class="lede">I build full-stack products and agentic systems.</p>
       <p class="copy">From interfaces and APIs to data pipelines and multi-agent orchestration. Before Anton Intelligence I spent about nine years in enterprise software, growing from UI developer to solution architect.</p>
       <div class="now" aria-label="Currently">
@@ -41,5 +41,4 @@ const intermissionIcon = intermission?.images.find((image) => image.caption === 
       ))}
     </ul>
   </section>
-  <div class="pv" aria-hidden="true"></div>
 </Base>

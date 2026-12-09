@@ -1,0 +1,9 @@
+---
+interface Props {
+  jog?: number;
+  tone?: "accent" | "ink";
+}
+const { jog = 30, tone = "accent" } = Astro.props;
+const cls = tone === "ink" ? "trace ink" : "trace";
+---
+<svg class={cls} aria-hidden="true" focusable="false"><line x1="9" y1="12" x2={`${jog}%`} y2="12" /><svg x={`${jog}%`} width={`${100 - jog}%`} height="16" overflow="visible"><path d="M0 12l8-8" fill="none" /><line x1="8" y1="4" x2="100%" y2="4" /><circle cx="100%" cy="4" r="4" /></svg><circle cx="5" cy="12" r="4" /></svg>

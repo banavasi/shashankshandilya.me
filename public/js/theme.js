@@ -6,12 +6,13 @@
   let saved = null; try { saved = localStorage.getItem("theme"); } catch (e) {}
   const s = p === "light" || p === "dark" ? p : saved === "light" || saved === "dark" ? saved : "dark";
   de.classList.toggle("dark", s === "dark");
-  const sync = () => document.querySelectorAll(".toggle").forEach(b => { const d = de.classList.contains("dark"); b.setAttribute("aria-pressed", d); b.setAttribute("aria-label", d ? "Switch to light theme" : "Switch to dark theme"); });
+  const setThemeColor = () => { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", de.classList.contains("dark") ? "#1A1612" : "#F3EBDD"); };
+  const sync = () => { setThemeColor(); document.querySelectorAll(".toggle").forEach(b => { const d = de.classList.contains("dark"); b.setAttribute("aria-pressed", String(d)); b.setAttribute("aria-label", d ? "Switch to light theme" : "Switch to dark theme"); }); };
   addEventListener("DOMContentLoaded", sync);
   const flip = () => { const go = () => { de.classList.toggle("dark"); try { localStorage.setItem("theme", de.classList.contains("dark") ? "dark" : "light"); } catch (e) {} sync(); };
     document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches ? document.startViewTransition(go) : go(); };
   addEventListener("click", e => { if (e.target.closest(".toggle")) flip(); });
-  let g = 0; const to = { h: "index.html", p: "projects.html", a: "apps.html", r: "resume.html" };
+  let g = 0; const to = { h: "/", p: "/projects/", a: "/apps/", r: "/resume/" };
   addEventListener("keydown", e => {
     if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
     const k = e.key.toLowerCase();

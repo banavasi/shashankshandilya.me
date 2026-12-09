@@ -1,32 +1,31 @@
 ---
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import { SITE_NAME, SITE_URL, TAGLINE } from "../data/site";
+import { DEFAULT_DESCRIPTION, PERSON_LD, SITE_NAME, SITE_TITLE, SITE_URL, TAGLINE } from "../data/site";
 import "../styles/global.css";
 
 interface Props {
-  title: string;
-  description: string;
+  title?: string;
+  description?: string;
   image?: string;
   pageType?: string;
-  artClear?: string;
-  art?: "trees" | "dots" | "circuit" | "grid" | "none";
-  preview?: boolean;
+  traceClear?: string;
 }
 
-const { title, description, image = "/og.png", pageType = "website", artClear, preview = false, art = "none" } = Astro.props;
+const { title, description = DEFAULT_DESCRIPTION, image = "/og.png", pageType = "website", traceClear = "main" } = Astro.props;
 const site = Astro.site ?? new URL(SITE_URL);
 const canonical = new URL(Astro.url.pathname, site);
 const ogImage = new URL(image, site);
-const documentTitle = title === SITE_NAME ? SITE_NAME : `${title} | ${SITE_NAME}`;
+const documentTitle = !title || title === SITE_NAME || title === SITE_TITLE ? SITE_TITLE : `${title} \u00B7 ${SITE_TITLE}`;
 const ogImageAlt = `${SITE_NAME} - ${TAGLINE}`;
+const personLd = PERSON_LD;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline src="/js/theme.js?v=3c96d7d0"></script>
+    <script is:inline src="/js/theme.js?v=3d091209"></script>
     <title>{documentTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -44,25 +43,26 @@ const ogImageAlt = `${SITE_NAME} - ${TAGLINE}`;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F4F0" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E0E0E" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/fraunces-normal.woff2" />
+    <meta name="theme-color" content="#1A1612" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/geist-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/jetbrains-mono-vf.woff2" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon-180.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(personLd)} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <canvas class="kolam" aria-hidden="true" data-clear={artClear} data-art={art}></canvas>
+    <canvas class="sky" aria-hidden="true"></canvas>
+    <canvas class="tg" aria-hidden="true" data-clear={traceClear}></canvas>
     <SiteHeader />
     <main id="main" class="wrap">
       <slot />
     </main>
     <SiteFooter />
-    <script is:inline src="/js/kolam.js?v=3c96d7d0" defer></script>
-    <script is:inline src="/js/mark.js?v=3c96d7d0" defer></script>
-    {preview ? <script is:inline src="/js/preview.js?v=3c96d7d0" defer></script> : null}
+    <script is:inline src="/js/sky.js?v=3d091209" defer></script>
+    <script is:inline src="/js/traces-grow.js?v=3d091209" defer></script>
+    <script is:inline src="/js/mark.js?v=3d091209" defer></script>
   </body>
 </html>

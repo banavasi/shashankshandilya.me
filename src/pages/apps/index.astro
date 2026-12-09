@@ -3,11 +3,9 @@ import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import { iconFor, projectsByCategory } from "../../data/projects";
 
-// antfu.me/projects style: faint dot-grid background (art="grid"), huge outlined category headings behind the
-// lists, and a compact 3-column icon list. Our own content and categories.
 const grouped = projectsByCategory();
 ---
-<Base title="Apps" description="Apps, AI systems, developer tools, platforms and UI libraries Shashank Shandilya has built." art="grid">
+<Base title="Apps" description="Apps, AI systems, developer tools, platforms and UI libraries Shashank Shandilya has built.">
   <header class="page-h apps-intro">
     <p class="meta up">Apps</p>
     <h1>Apps</h1>
