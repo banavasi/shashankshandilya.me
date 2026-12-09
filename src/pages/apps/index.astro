@@ -1,24 +1,33 @@
 ---
 import Base from "../../layouts/Base.astro";
-import ProjectRow from "../../components/ProjectRow.astro";
-import { PROJECTS } from "../../data/projects";
+import Icon from "../../components/Icon.astro";
+import { PROJECTS, iconFor } from "../../data/projects";
 const apps = PROJECTS.filter((project) => project.category === "apps");
 ---
-<Base title="Apps" description="Apps by Shashank Shandilya, including Intermission for iPhone." preview={true}>
+<Base title="Apps" description="Apps by Shashank Shandilya, including Intermission for iPhone.">
   <header class="page-h">
     <p class="meta up">Apps</p>
     <h1>Apps</h1>
     <p class="lede">Apps I&rsquo;m building.</p>
   </header>
-  <section class="plist" aria-labelledby="apps-list-heading">
+  <section aria-labelledby="apps-list-heading">
     <h2 id="apps-list-heading" class="vh">App list</h2>
-    <div class="cols" aria-hidden="true"><span></span><span>Project</span><span>What it is</span><span>Year</span><span class="rl">Role</span><span>Stack</span><span></span></div>
-    <ul class="prows">
-      {apps.map((app) => (
-        <li><ProjectRow project={app} /></li>
-      ))}
+    <ul class="app-rows">
+      {apps.map((app) => {
+        const appIcon = app.images.find((image) => image.caption === "App icon");
+        const href = app.links.live && app.links.live.startsWith("/") ? app.links.live : `/projects/${app.slug}/`;
+        return (
+          <li>
+            <a class="app-row" href={href}>
+              <span class="app-ic" aria-hidden="true">{appIcon ? <img src={appIcon.src} width="40" height="40" alt="" loading="lazy" decoding="async" /> : <Icon name={iconFor(app)} size={22} />}</span>
+              <span class="app-main"><span class="app-name">{app.name}</span><span class="app-one">{app.oneLiner}</span></span>
+              {app.status ? <span class="org app-status">{app.status}</span> : null}
+              <svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17L17 7" /></svg>
+            </a>
+          </li>
+        );
+      })}
     </ul>
   </section>
   <p class="legend"><a href="/projects/">See all projects &rarr;</a></p>
-  <div class="pv" aria-hidden="true"></div>
 </Base>
