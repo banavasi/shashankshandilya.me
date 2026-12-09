@@ -27,7 +27,9 @@ const linkItems = [
   project.links.appStore ? { href: project.links.appStore, label: "App Store", primary: false } : null,
 ].filter((item): item is { href: string; label: string; primary: boolean } => item !== null);
 
-const heroIndex = project.images.findIndex((image) => image.kind === "real" || image.kind === "real-live-site");
+const heroIndex = project.images.findIndex(
+  (image) => image.kind === "real-live-site" || (image.kind === "real" && image.caption !== "App icon"),
+);
 const heroImage = heroIndex >= 0 ? project.images[heroIndex] : undefined;
 const galleryImages = project.images.filter((_, index) => index !== heroIndex);
 const hasGallery = galleryImages.length > 0 || project.sketches.length > 0;

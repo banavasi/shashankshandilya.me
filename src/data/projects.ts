@@ -128,7 +128,6 @@ export function neighbours(slug: string): { previous: Project; next: Project } |
 }
 
 export const SELECTED: string[] = [
-  "software-factory",
   "intermission",
   "sia",
   "airr",
@@ -136,19 +135,10 @@ export const SELECTED: string[] = [
   "gatekeeper",
 ];
 
-export function typeLabel(p: Project): "Company work" | "Open source" | "Personal" {
-  if (p.companyWork) return "Company work";
+export function typeLabel(p: Project): string {
+  if (p.companyWork) return p.org ? `Company work \u00B7 ${p.org}` : "Company work";
   if (p.publicRepo) return "Open source";
   return "Personal";
-}
-
-/**
- * Safe row link until per-project product pages exist (later ticket):
- * the internal Intermission page, else the first URL present in the data.
- * Returns undefined when the data has no URL, so callers render a non-linked row.
- */
-export function projectHref(p: Project): string | undefined {
-  return p.links.live ?? p.links.repo ?? p.links.npm ?? p.links.appStore;
 }
 
 export function stackShort(p: Project): string {

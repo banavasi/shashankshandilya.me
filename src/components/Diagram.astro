@@ -16,7 +16,7 @@ const alt = sketch ? `${title}. ${caption}` : `Architecture diagram: ${title}. $
 ---
 
 <figure class={big ? "frame dg-frame big" : "frame dg-frame"}>
-  <div class="dg-scroll" tabindex="0" aria-label={`${sketch ? "Sketch" : "Diagram"}: ${title}`}>
+  <div class="dg-scroll" tabindex="0" role="region" aria-label={`${sketch ? "Sketch" : "Diagram"}: ${title}`}>
     <img class="dg dg-light" src={light} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
     <img class="dg dg-dark" src={dark} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
   </div>

@@ -6,8 +6,8 @@ Phoenix area, Arizona, USA. Live at https://shashankshandilya.me
 ## Stack
 
 - Astro, static output only (no SSR adapter, no server runtime)
-- TypeScript and plain CSS (src/styles/global.css plus component-scoped
-  styles). No Tailwind, no UI framework, no npm UI dependencies.
+- TypeScript and plain CSS (all of it in src/styles/global.css). No
+  Tailwind, no UI framework, no npm UI dependencies.
 - Tiny hand-written plain JavaScript in public/js/: theme.js (theme
   boot and the diamond theme reveal, loaded as a blocking script in
   the head), kolam.js (Home hero only) and preview.js (project-list
@@ -62,7 +62,9 @@ astro.config.mjs) and dist/404.html (from src/pages/404.astro).
   display order). src/data/projects.ts imports it and exports the
   typed Project list, CATEGORIES, PROJECTS (stable-sorted by category
   order), projectBySlug, projectsByCategory, neighbours, SELECTED,
-  typeLabel, stackShort and iconFor. To add a project, add one entry
+  typeLabel, stackShort and iconFor. Content gaps in that data (empty
+  problem, how, outcome, year, images and stack fields, and the
+  company-work projects) are listed in docs/content-todo.md. To add a project, add one entry
   to the JSON; add any new icon key to src/data/icons.ts first. Only
   link to public URLs; see the rule below.
 - src/data/experience.ts: work history for the Resume page.

@@ -8,15 +8,6 @@ export const CONTACT_EMAIL = "contact@shashankshandilya.me";
 export const RESUME_PDF_URL = "";
 export const LOCATION = "Phoenix area, Arizona, USA";
 
-/** Repo URLs approved for public linking. Private repositories are never linked. */
-const PUBLIC_REPO_URLS: ReadonlySet<string> = new Set([
-  "https://github.com/banavasi/dev-harness",
-]);
-
-export function isPublicRepoUrl(url: string | undefined): url is string {
-  return url !== undefined && PUBLIC_REPO_URLS.has(url);
-}
-
 export const NAV = [
   { label: "Projects", href: "/projects/" },
   { label: "About", href: "/about/" },
