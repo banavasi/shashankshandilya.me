@@ -110,6 +110,21 @@ export function projectBySlug(slug: string): Project | undefined {
   return PROJECTS.find((project) => project.slug === slug);
 }
 
+const LEDGER_NO = new Map<string, string>();
+{
+  let next = 0;
+  for (const category of CATEGORIES) {
+    for (const project of PROJECTS.filter((entry) => entry.category === category.id)) {
+      next += 1;
+      LEDGER_NO.set(project.slug, String(next).padStart(2, "0"));
+    }
+  }
+}
+
+export function ledgerNo(slug: string): string | undefined {
+  return LEDGER_NO.get(slug);
+}
+
 export function projectsByCategory(): { category: Category; projects: Project[] }[] {
   return CATEGORIES.map((category) => ({
     category,
