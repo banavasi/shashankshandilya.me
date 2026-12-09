@@ -1,33 +1,37 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
-import { PROJECTS, iconFor } from "../../data/projects";
-const apps = PROJECTS.filter((project) => project.category === "apps");
+import { iconFor, projectsByCategory } from "../../data/projects";
+
+// antfu.me/projects style: faint dot-grid background (art="grid"), huge outlined category headings behind the
+// lists, and a compact 3-column icon list. Our own content and categories.
+const grouped = projectsByCategory();
 ---
-<Base title="Apps" description="Apps by Shashank Shandilya, including Intermission for iPhone.">
-  <header class="page-h">
+<Base title="Apps" description="Apps, AI systems, developer tools, platforms and UI libraries Shashank Shandilya has built." art="grid">
+  <header class="page-h apps-intro">
     <p class="meta up">Apps</p>
     <h1>Apps</h1>
-    <p class="lede">Apps I&rsquo;m building.</p>
+    <p class="lede">Everything I&rsquo;ve built, grouped by kind.</p>
   </header>
-  <section aria-labelledby="apps-list-heading">
-    <h2 id="apps-list-heading" class="vh">App list</h2>
-    <ul class="app-rows">
-      {apps.map((app) => {
-        const appIcon = app.images.find((image) => image.caption === "App icon");
-        const href = app.links.live && app.links.live.startsWith("/") ? app.links.live : `/projects/${app.slug}/`;
-        return (
-          <li>
-            <a class="app-row" href={href}>
-              <span class="app-ic" aria-hidden="true">{appIcon ? <img src={appIcon.src} width="40" height="40" alt="" loading="lazy" decoding="async" /> : <Icon name={iconFor(app)} size={22} />}</span>
-              <span class="app-main"><span class="app-name">{app.name}</span><span class="app-one">{app.oneLiner}</span></span>
-              {app.status ? <span class="org app-status">{app.status}</span> : null}
-              <svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17L17 7" /></svg>
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-  </section>
-  <p class="legend"><a href="/projects/">See all projects &rarr;</a></p>
+  <div class="agrid-wrap">
+    {grouped.map(({ category, projects }) => (
+      <section class="agrid-sec" id={category.id} aria-labelledby={`ah-${category.id}`}>
+        <h2 class="agrid-big" aria-hidden="true">{category.title}</h2>
+        <h2 id={`ah-${category.id}`} class="vh">{category.title}</h2>
+        <ul class="agrid">
+          {projects.map((p) => {
+            const appIcon = p.images.find((image) => image.caption === "App icon");
+            return (
+              <li>
+                <a class="agi" href={`/projects/${p.slug}/`}>
+                  <span class="agi-ic" aria-hidden="true">{appIcon ? <img src={appIcon.src} width="28" height="28" alt="" loading="lazy" decoding="async" /> : <Icon name={iconFor(p)} size={24} />}</span>
+                  <span class="agi-tx"><span class="agi-name">{p.name}</span><span class="agi-one">{p.oneLiner}</span></span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
 </Base>

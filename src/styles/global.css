@@ -358,3 +358,23 @@ html.dark .trace{--trace:rgba(237,237,234,.15)}
 .chip:hover .go,.chip:focus-visible .go{color:var(--accent)}
 @media (max-width:720px){.chips{grid-template-columns:minmax(0,1fr);gap:44px 0}}
 @media (prefers-reduced-motion:reduce){.trace .tr,.trace .pad{transition:none}}
+
+/* apps page: antfu.me/projects style (dot-grid background drawn by kolam.js mode "grid", huge outlined headings, 3-column icon list) */
+.apps-intro{padding-bottom:var(--s4)}
+.agrid-wrap{position:relative;padding-bottom:var(--s8)}
+.agrid-sec{position:relative;padding-top:var(--s8);isolation:isolate}
+.agrid-big{position:absolute;left:-6px;top:0;z-index:-1;margin:0;pointer-events:none;user-select:none;white-space:nowrap;
+  font:600 clamp(3.2rem,9vw,7.5rem)/1 var(--font-display);letter-spacing:-.03em;color:transparent;
+  -webkit-text-stroke:1.25px rgba(22,22,21,.13)}
+html.dark .agrid-big{-webkit-text-stroke-color:rgba(237,237,234,.12)}
+.agrid{list-style:none;margin:0;padding:calc(clamp(3.2rem,9vw,7.5rem) * .62) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5) var(--s6)}
+.agi{display:grid;grid-template-columns:32px minmax(0,1fr);gap:var(--s3);align-items:start;padding:var(--s2) 0;text-decoration:none;color:var(--text);min-height:44px}
+.agi-ic{width:28px;height:28px;display:grid;place-items:center;color:var(--muted);margin-top:1px}
+.agi-ic img{width:28px;height:28px;border-radius:7px;filter:grayscale(1)}
+.agi-tx{display:grid;gap:2px;min-width:0}
+.agi-name{font-weight:600;font-size:var(--fs-sm);line-height:1.35}
+.agi-one{color:var(--muted);font-size:var(--fs-sm);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.agi:hover .agi-name,.agi:focus-visible .agi-name{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.agi:hover .agi-ic,.agi:focus-visible .agi-ic{color:var(--text)}
+@media (max-width:900px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.agrid{grid-template-columns:minmax(0,1fr);gap:var(--s3)}.agrid-big{white-space:normal}}

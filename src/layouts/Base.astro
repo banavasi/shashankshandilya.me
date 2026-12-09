@@ -10,10 +10,11 @@ interface Props {
   image?: string;
   pageType?: string;
   artClear?: string;
+  art?: "trees" | "dots" | "circuit" | "grid" | "none";
   preview?: boolean;
 }
 
-const { title, description, image = "/og.png", pageType = "website", artClear, preview = false } = Astro.props;
+const { title, description, image = "/og.png", pageType = "website", artClear, preview = false, art = "none" } = Astro.props;
 const site = Astro.site ?? new URL(SITE_URL);
 const canonical = new URL(Astro.url.pathname, site);
 const ogImage = new URL(image, site);
@@ -25,7 +26,7 @@ const ogImageAlt = `${SITE_NAME} - ${TAGLINE}`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline src="/js/theme.js?v=a1c52d49"></script>
+    <script is:inline src="/js/theme.js?v=3c96d7d0"></script>
     <title>{documentTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -54,14 +55,14 @@ const ogImageAlt = `${SITE_NAME} - ${TAGLINE}`;
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <canvas class="kolam" aria-hidden="true" data-clear={artClear}></canvas>
+    <canvas class="kolam" aria-hidden="true" data-clear={artClear} data-art={art}></canvas>
     <SiteHeader />
     <main id="main" class="wrap">
       <slot />
     </main>
     <SiteFooter />
-    <script is:inline src="/js/kolam.js?v=a1c52d49" defer></script>
-    <script is:inline src="/js/mark.js?v=a1c52d49" defer></script>
-    {preview ? <script is:inline src="/js/preview.js?v=a1c52d49" defer></script> : null}
+    <script is:inline src="/js/kolam.js?v=3c96d7d0" defer></script>
+    <script is:inline src="/js/mark.js?v=3c96d7d0" defer></script>
+    {preview ? <script is:inline src="/js/preview.js?v=3c96d7d0" defer></script> : null}
   </body>
 </html>
