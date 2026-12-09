@@ -10,7 +10,7 @@ const featured = SELECTED.map((slug) => projectBySlug(slug)).filter((p): p is Pr
 const intermission = projectBySlug("intermission");
 const intermissionIcon = intermission?.images.find((image) => image.caption === "App icon") ?? intermission?.images[0];
 ---
-<Base title={SITE_NAME} description="Shashank Shandilya is a software engineer in the Phoenix area building full-stack products and agentic systems. Senior Tech Lead at Anton Intelligence." preview={true}>
+<Base title={SITE_NAME} description="Shashank Shandilya is a software engineer in the Phoenix area building full-stack products and agentic systems. Senior Tech Lead at Anton Intelligence." preview={true} art="trees">
   <section class="hero">
     <div>
       <Mark id="mk-hero" animated={true} label="Shashank Shandilya" />

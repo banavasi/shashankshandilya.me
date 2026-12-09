@@ -1,9 +1,10 @@
 ---
 import Base from "../../layouts/Base.astro";
-import ProjectRow from "../../components/ProjectRow.astro";
+import ProjectChip from "../../components/ProjectChip.astro";
 import { CATEGORIES, PROJECTS, projectsByCategory } from "../../data/projects";
 
 const grouped = projectsByCategory();
+let n = 0;
 ---
 <Base title="Projects" description="Apps, AI systems, developer tools, platforms and UI libraries Shashank Shandilya has built and maintained." preview={true}>
   <header class="page-h">
@@ -15,18 +16,18 @@ const grouped = projectsByCategory();
       {grouped.map(({ category, projects }) => <a href={`#${category.id}`}>{category.title} <span>{projects.length}</span></a>)}
     </nav>
   </header>
-  <div class="plist">
-    <div class="cols" aria-hidden="true"><span></span><span>Project</span><span>What it is</span><span>Year</span><span class="rl">Role</span><span>Stack</span><span></span></div>
+  <div class="board">
     {grouped.map(({ category, projects }) => (
-      <section id={category.id} aria-labelledby={`h-${category.id}`}>
+      <section class="bus" id={category.id} aria-labelledby={`h-${category.id}`}>
         <div class="cat-h"><h2 id={`h-${category.id}`}>{category.title}</h2><span class="n">{String(projects.length).padStart(2, "0")}</span><p>{category.blurb}</p></div>
-        <ul class="prows">
+        <ul class="chips">
           {projects.map((project) => (
-            <li><ProjectRow project={project} /></li>
+            <li>{(n += 1, null)}<ProjectChip project={project} index={n} /></li>
           ))}
         </ul>
       </section>
     ))}
   </div>
   <div class="pv" aria-hidden="true"></div>
+  <script is:inline src="/js/traces.js?v=3c96d7d0" defer></script>
 </Base>
