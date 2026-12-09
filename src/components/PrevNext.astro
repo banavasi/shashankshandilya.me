@@ -1,0 +1,22 @@
+---
+import Icon from "./Icon.astro";
+import type { Project } from "../data/projects";
+
+interface Props {
+  previous: Project;
+  next: Project;
+}
+
+const { previous, next } = Astro.props;
+---
+
+<nav class="pn" aria-label="More projects">
+  <a href={`/projects/${previous.slug}/`}>
+    <span class="meta up"><span class="flip"><Icon name="arrow-right" size={18} /></span> Previous</span>
+    <b>{previous.name}</b>
+  </a>
+  <a href={`/projects/${next.slug}/`}>
+    <span class="meta up">Next <Icon name="arrow-right" size={18} /></span>
+    <b>{next.name}</b>
+  </a>
+</nav>

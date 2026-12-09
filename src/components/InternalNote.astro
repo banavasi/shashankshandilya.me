@@ -1,0 +1,31 @@
+---
+import Icon from "./Icon.astro";
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const isExternal = (href: string) => href.startsWith("http");
+const noteLinks = [
+  project.links.live ? { href: project.links.live, label: project.links.live.startsWith("/") ? "App page" : "Live site" } : null,
+  project.links.npm ? { href: project.links.npm, label: "On npm" } : null,
+  project.links.appStore ? { href: project.links.appStore, label: "App Store" } : null,
+].filter((item): item is { href: string; label: string } => item !== null);
+---
+
+<div class="internal">
+  <Icon name="shield" size={20} />
+  <div>
+    <strong>Company work.</strong>
+    <span>There is no public source or link for this project. This page describes it from public information only.</span>
+    {noteLinks.length ? (
+      <span class="internal-links">
+        {noteLinks.map((item) => (
+          <a href={item.href} rel={isExternal(item.href) ? "noopener noreferrer" : undefined}>{item.label}</a>
+        ))}
+      </span>
+    ) : null}
+  </div>
+</div>
