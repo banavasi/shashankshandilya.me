@@ -4,7 +4,7 @@ import ProjectRow from "../../components/ProjectRow.astro";
 import { PROJECTS } from "../../data/projects";
 const apps = PROJECTS.filter((project) => project.category === "apps");
 ---
-<Base title="Apps" description="Apps by Shashank Shandilya, including Intermission for iPhone.">
+<Base title="Apps" description="Apps by Shashank Shandilya, including Intermission for iPhone." preview={true}>
   <header class="page-h">
     <p class="meta up">Apps</p>
     <h1>Apps</h1>
@@ -20,4 +20,5 @@ const apps = PROJECTS.filter((project) => project.category === "apps");
     </ul>
   </section>
   <p class="legend"><a href="/projects/">See all projects &rarr;</a></p>
+  <div class="pv" aria-hidden="true"></div>
 </Base>

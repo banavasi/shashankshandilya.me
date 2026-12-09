@@ -1,27 +1,74 @@
 ---
 import Base from "../../../layouts/Base.astro";
-const features = ["Track movies and series", "Trailers feed", "Upcoming episodes", "Per-episode watch progress", "Watch-history import"];
+import Icon from "../../../components/Icon.astro";
+import type { IconKey } from "../../../data/icons";
+import { CONTACT_EMAIL } from "../../../data/site";
+const features: { label: string; icon: IconKey }[] = [
+  { label: "Track movies and series", icon: "phone" },
+  { label: "Trailers feed", icon: "sparkle" },
+  { label: "Upcoming episodes", icon: "route" },
+  { label: "Per-episode watch progress", icon: "chart" },
+  { label: "Watch-history import", icon: "download" },
+];
 ---
 <Base title="Intermission" description="Intermission is an iPhone app to track movies and series, with trailers, upcoming episodes and episode progress.">
-  <header class="page-h">
-    <p class="meta up">Apps / Intermission</p>
-    <h1>Intermission</h1>
-    <p class="lede">Track movies and series, follow upcoming episodes, and keep episode progress in one place.</p>
-  </header>
-  <div class="prose">
-    <p><span class="chip">iPhone &middot; iOS 17+</span></p>
-    <p><strong>In beta on TestFlight.</strong></p>
-    <div class="links">
-      <a class="btn" href="/apps/intermission/support/">Support</a>
-      <a class="btn" href="/apps/intermission/privacy/">Privacy policy</a>
+  <p class="crumbs"><a href="/apps/">Apps</a> / Intermission</p>
+  <section class="im-hero" aria-labelledby="im-h">
+    <div>
+      <img class="app" src="/images/intermission/intermission-icon.png" width="96" height="96" alt="Intermission app icon" />
+      <h1 id="im-h">Intermission</h1>
+      <p class="lede">Track movies and series, follow upcoming episodes, and keep episode progress in one place.</p>
+      <dl class="facts im-facts">
+        <dt>Status</dt><dd>In beta on TestFlight</dd>
+        <dt>Requires</dt><dd>iPhone &middot; iOS 17 or later</dd>
+      </dl>
+      <div class="links">
+        <span class="btn" aria-disabled="true">App Store link: placeholder</span>
+        <a class="btn" href="/projects/intermission/">Project page</a>
+        <a class="btn" href="/apps/intermission/support/">Support</a>
+        <a class="btn" href="/apps/intermission/privacy/">Privacy policy</a>
+      </div>
     </div>
-    <h2>Features</h2>
-    <ul>{features.map((feature) => <li>{feature}</li>)}</ul>
-    <h2>Requirements</h2>
-    <p>Intermission needs an iPhone with iOS 17 or later.</p>
-    <h2>Help and privacy</h2>
-    <p><a href="/apps/intermission/support/">Support and FAQ &rarr;</a></p>
-    <p><a href="/apps/intermission/privacy/">Privacy policy &rarr;</a></p>
+  </section>
+  <div class="body im-body">
+    <nav class="toc" aria-label="On this page">
+      <a class="cur" href="#features">Features</a>
+      <a href="#support">Support</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+    <div>
+      <section id="features" aria-labelledby="features-h">
+        <h2 id="features-h"><span class="n">01</span>Features</h2>
+        <ul class="prows plist-simple">
+          {features.map((feature) => (
+            <li class="prow"><span class="ic" aria-hidden="true"><Icon name={feature.icon} /></span><span class="nm">{feature.label}</span></li>
+          ))}
+        </ul>
+        <h3 class="features-h">Requirements</h3>
+        <p>Intermission needs an iPhone with iOS 17 or later.</p>
+      </section>
+      <section id="support" aria-labelledby="help-h">
+        <h2 id="help-h"><span class="n">02</span>Help and privacy</h2>
+        <ul class="prows plist-simple">
+          <li>
+            <a class="prow" href="/apps/intermission/support/">
+              <span class="ic" aria-hidden="true"><Icon name="mail" /></span>
+              <span class="nm"><span class="t">Support and FAQ</span></span>
+              <span class="ds">Contact: {CONTACT_EMAIL}</span>
+              <svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+            </a>
+          </li>
+          <li>
+            <a class="prow" href="/apps/intermission/privacy/" id="privacy">
+              <span class="ic" aria-hidden="true"><Icon name="shield" /></span>
+              <span class="nm"><span class="t">Privacy policy</span> <span class="org">Draft</span></span>
+              <span class="ds">Last updated December 2026</span>
+              <svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <p class="muted">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    </div>
   </div>
-  <p class="muted">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
 </Base>

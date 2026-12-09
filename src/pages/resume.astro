@@ -28,52 +28,60 @@ const cityon = EXPERIENCE.filter((job) => job.company === "cityon.net");
     <div class="sec-h"><h2 id="summary-heading">Summary</h2></div>
     <p class="copy">Full-stack and agentic-systems engineer and team lead. Senior Tech Lead at Anton Intelligence, leading 5 engineers on an AI model in the pharma sector; before that about nine years at OneOrigin building enterprise platforms and agentic AI solutions.</p>
   </section>
+  <div class="resume-grid">
   <section class="sec" aria-labelledby="experience-heading">
     <div class="sec-h"><h2 id="experience-heading">Experience</h2></div>
-    {anton.map((job) => (
-      <article>
-        <h3>{job.role}, {job.company}</h3>
-        <p class="meta">{job.start} &ndash; {job.end}</p>
-        {job.summary && <p>{job.summary}</p>}
-        {job.highlights && <ul>{job.highlights.map((item) => <li>{item}</li>)}</ul>}
-      </article>
-    ))}
+    <div class="rows">
+      {anton.map((job) => (
+        <article class="rrow">
+          <p class="meta">{job.start} &ndash; {job.end}</p>
+          <div><h3>{job.role}, {job.company}</h3>{job.summary && <p>{job.summary}</p>}{job.highlights && <ul>{job.highlights.map((item) => <li>{item}</li>)}</ul>}</div>
+        </article>
+      ))}
+    </div>
     <article>
       <h3>OneOrigin, June 2017 &ndash; August 2026</h3>
-      {oneOrigin.map((job) => (
-        <div>
-          <h4>{job.role}</h4>
-          <p class="meta">{job.start} &ndash; {job.end}</p>
-          {job.summary && <p>{job.summary}</p>}
-          {job.highlights && <ul>{job.highlights.map((item) => <li>{item}</li>)}</ul>}
-        </div>
-      ))}
+      <div class="rows oo-thread">
+        {oneOrigin.map((job) => (
+          <div class="rrow">
+            <p class="meta">{job.start} &ndash; {job.end}</p>
+            <div><h4>{job.role}</h4>{job.summary && <p>{job.summary}</p>}{job.highlights && <ul>{job.highlights.map((item) => <li>{item}</li>)}</ul>}</div>
+          </div>
+        ))}
+      </div>
     </article>
-    {cityon.map((job) => (
-      <article>
-        <h3>{job.role}, {job.company}</h3>
-        <p class="meta">{job.start} &ndash; {job.end}</p>
-        {job.summary && <p>{job.summary}</p>}
-        {job.highlights && <ul>{job.highlights.map((item) => <li>{item}</li>)}</ul>}
-      </article>
-    ))}
+    <div class="rows">
+      {cityon.map((job) => (
+        <article class="rrow">
+          <p class="meta">{job.start} &ndash; {job.end}</p>
+          <div><h3>{job.role}, {job.company}</h3>{job.summary && <p>{job.summary}</p>}{job.highlights && <ul>{job.highlights.map((item) => <li>{item}</li>)}</ul>}</div>
+        </article>
+      ))}
+    </div>
   </section>
+  <div class="resume-side">
   <section class="sec" aria-labelledby="skills-heading">
     <div class="sec-h"><h2 id="skills-heading">Skills</h2></div>
     {SKILLS.map((group) => (
-      <div><h3>{group.group}</h3><p>{group.items.join(", ")}</p></div>
+      <div class="skill-row"><h3>{group.group}</h3><p>{group.items.join(", ")}</p></div>
     ))}
-    <div><h3>Spoken languages</h3><p>{SPOKEN_LANGUAGES.join(", ")}</p></div>
+    <div class="skill-row"><h3>Spoken languages</h3><p>{SPOKEN_LANGUAGES.join(", ")}</p></div>
   </section>
   <section class="sec" aria-labelledby="education-heading">
     <div class="sec-h"><h2 id="education-heading">Education and Certifications</h2></div>
     <h3>Education</h3>
-    {EDUCATION.map((item) => (
-      <article><h4>{item.title}</h4><p>{item.place}</p><p class="meta">{item.period}</p></article>
-    ))}
+    <ul class="rows">
+      {EDUCATION.map((item) => (
+        <li class="rrow"><p class="meta">{item.period}</p><div><h4>{item.title}</h4><p>{item.place}</p></div></li>
+      ))}
+    </ul>
     <h3>Certifications</h3>
-    {CERTIFICATIONS.map((item) => (
-      <article><h4>{item.title}</h4><p>{item.issuer}</p><p class="meta">{item.period}</p></article>
-    ))}
+    <ul class="rows">
+      {CERTIFICATIONS.map((item) => (
+        <li class="rrow"><p class="meta">{item.period}</p><div><h4>{item.title}</h4><p>{item.issuer}</p></div></li>
+      ))}
+    </ul>
   </section>
+  </div>
+  </div>
 </Base>

@@ -8,9 +8,11 @@ Phoenix area, Arizona, USA. Live at https://shashankshandilya.me
 - Astro, static output only (no SSR adapter, no server runtime)
 - TypeScript and plain CSS (src/styles/global.css plus component-scoped
   styles). No Tailwind, no UI framework, no npm UI dependencies.
-- Tiny hand-written plain JavaScript in public/js/: theme.js for the
-  theme boot and the diamond theme reveal. No other JavaScript in this
-  foundation step, no framework, no analytics, no tracking.
+- Tiny hand-written plain JavaScript in public/js/: theme.js (theme
+  boot and the diamond theme reveal, loaded as a blocking script in
+  the head), kolam.js (Home hero only) and preview.js (project-list
+  hover and focus preview). Together they stay under the 4.5 KB
+  minified budget. No framework, no analytics, no tracking.
 - Content: Astro content collection for the About page, and typed
   TypeScript data modules under src/data/ for structured lists.
 - Hosting: Cloudflare Pages, serving the static output in dist/.
@@ -31,9 +33,13 @@ gradients and no glows. Lists are dense hairline rows.
   for body and UI, and Geist Mono for meta, each with system fallback
   stacks and font-display: swap.
 - The only decorative motion is the hand-drawn Mark that draws itself
-  in, the kolam halo on the Home hero only (added in a later step),
-  and the diamond theme reveal. All of it respects
-  prefers-reduced-motion.
+  in, the kolam halo on the Home hero only, and the diamond theme
+  reveal. All of it respects prefers-reduced-motion.
+- Routes: /, /projects/ plus one product page per project at
+  /projects/<slug>/ (generated from src/data/projects.json),
+  /about/, /resume/, /apps/, /apps/intermission/ with its privacy and
+  support subpages, and /404. The sitemap integration lists every
+  route, including all product pages, with trailing slashes.
 
 ## Commands
 
@@ -104,13 +110,20 @@ Use these settings in Cloudflare Pages:
 
 ## CSP note
 
-public/_headers sets a strict Content-Security-Policy, including
-script-src 'self' and style-src 'self'. That is why the site has no
-inline script bodies, no inline style blocks in the built HTML and no
-style attributes: Astro is configured with inlineStylesheets 'never',
-and the only JavaScript is the small plain files in public/js/,
-loaded with a src attribute, which the policy allows. Keep those
-files small and framework-free.
+public/_headers sets a strict Content-Security-Policy:
+default-src 'self'; script-src 'self'; style-src 'self';
+img-src 'self' data:; font-src 'self'; connect-src 'self';
+object-src 'none'; base-uri 'self'; form-action 'self';
+frame-ancestors 'none'. That is why the site has no inline script
+bodies, no inline style blocks in the built HTML, no style
+attributes and no external fonts, images, scripts or stylesheets:
+Astro is configured with inlineStylesheets 'never', and the only
+JavaScript is the small plain files in public/js/, loaded with
+<script is:inline src="/js/NAME.js"></script>, which the policy
+allows. Setting styles from JavaScript through CSSOM properties is
+allowed; setAttribute('style', ...) is not. Keep those files small
+and framework-free. public/_headers also sets cache rules for
+/_astro/*, /fonts/*, /js/*, /images/* and /diagrams/*.
 
 Security and cache headers come from public/_headers, which
 Cloudflare Pages applies automatically from the output directory.
