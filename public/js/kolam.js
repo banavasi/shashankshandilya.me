@@ -5,6 +5,10 @@
    step has a 50% chance to wait for a later frame (organic, uneven growth). A step draws one short
    segment (up to ~6px) and may split into a left and a right twig, each turned by up to 15 degrees.
    Plain JS, no deps.
+   Same size everywhere: segment length, stroke and branch angles are fixed CSS pixels. The canvas backing
+   store is scaled by devicePixelRatio and drawn through a transform, and nothing scales with viewport width.
+   Narrow screens ("ghost" mode, when the side margins are under 48px): the text column covers the whole
+   width, so roots start on all four edges and twigs may pass faintly behind the text instead of stopping.
    Kept from this site: the --art-line colour, the clear text column (data-clear, default "main"),
    dark mode, and reduced motion (a finished, random static frame). Twigs start on the outer edges and
    in the corners and fade out before the text column. ?seed=n repeats a layout; ?static draws it at once.
@@ -17,7 +21,9 @@
   const seedParam = q.get("seed");
   const seed0 = seedParam !== null && seedParam !== "" ? (+seedParam >>> 0) : ((Math.random() * 4294967296) >>> 0);
   const PI = Math.PI, R15 = PI / 12;
-  let W, H, A, B, rnd, steps, prev, raf = 0, last = 0, segs = 0, budget = 0, ink, dpr = 1;
+  const GHOST_ALPHA = 0.7;    // twigs behind text on narrow screens are drawn at this share of the line colour
+  const GHOST_BELOW = 48;     // side margins narrower than this (px) switch to ghost mode
+  let W, H, A, B, ghost = false, rnd, steps, prev, raf = 0, last = 0, segs = 0, budget = 0, ink, dpr = 1;
   const prng = s => () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
   const css = k => getComputedStyle(de).getPropertyValue(k).trim();
   const STEP_MS = 1000 / 40;  // plum runs its queue at about 40 frames a second
@@ -39,7 +45,7 @@
     // side edges: set off up or down the margin, leaning a little inward (left edge inward = angle 0, right edge inward = PI)
     for (const side of ["L", "R"]) {
       const ex = side === "L" ? -3 : W + 3;
-      const k = phone ? 2 : 2 + ((rnd() * 2) | 0);           // 2-3 roots per side on desktop
+      const k = ghost ? 3 : phone ? 2 : 2 + ((rnd() * 2) | 0);  // 2-3 roots per side on desktop
       for (let i = 0; i < k; i++) {
         const down = rnd() < 0.5;
         const lean = 0.25 + rnd() * 0.5;                     // radians toward the inside
@@ -54,9 +60,11 @@
       const ey = top ? -3 : H + 3;
       const into = top ? 1 : -1;                              // +1: downward into the page
       for (const leftSide of [true, false]) {
-        const lo = leftSide ? 0 : B, hi = leftSide ? A : W;
+        // ghost mode: no free margins, so the whole top and bottom edge is one span (3 roots), twigs may cross the text
+        if (ghost && !leftSide) continue;
+        const lo = ghost ? 0 : leftSide ? 0 : B, hi = ghost ? W : leftSide ? A : W;
         if (hi - lo < 18) continue;
-        const k = phone ? 1 : 1 + ((rnd() * 2) | 0);          // 1-2 roots per corner
+        const k = ghost ? 3 : phone ? 1 : 1 + ((rnd() * 2) | 0);  // 1-2 roots per corner
         for (let i = 0; i < k; i++) {
           const px = lo + (0.1 + rnd() * 0.8) * (hi - lo);
           const horiz = rnd() < 0.5 ? 0 : PI;                 // along the edge, either way
@@ -74,11 +82,13 @@
     const length = (0.35 + rnd() * 0.65) * SEG;
     const nx = px + Math.cos(rad) * length, ny = py + Math.sin(rad) * length;
     if (nx < -40 || nx > W + 40 || ny < -40 || ny > H + 40) return;
-    if (nx > A && nx < B) return;                           // never enter the text column
+    const inCol = nx > A && nx < B;
+    if (inCol && !ghost) return;                            // never enter the text column
     counter.value++;
     // fade toward the text column: full strength in the outer part of the margin, gone before the column
-    const f = edgeFrac(nx);
-    const alpha = Math.min(1, Math.max(0, (f - 0.06) / 0.5));
+    // (ghost mode: full strength outside the column, a faint share of it behind the text)
+    const f = ghost ? (inCol ? 0 : 1) : edgeFrac(nx);
+    const alpha = ghost ? (inCol ? GHOST_ALPHA : 1) : Math.min(1, Math.max(0, (f - 0.06) / 0.5));
     if (alpha > 0.02) {
       x.globalAlpha = alpha;
       x.beginPath(); x.moveTo(px, py); x.lineTo(nx, ny); x.stroke();
@@ -86,7 +96,7 @@
     }
     segs++;
     let rate = counter.value <= MIN_BRANCH ? 0.8 : 0.5;   // shared per root, like plum's counter object
-    if (f < 0.3) rate *= 0.6;                                // fewer new twigs close to the text
+    if (!ghost && f < 0.3) rate *= 0.6;                      // fewer new twigs close to the text
     if (rnd() < rate) steps.push(() => step(nx, ny, rad + rnd() * R15, counter));
     if (rnd() < rate) steps.push(() => step(nx, ny, rad - rnd() * R15, counter));
   }
@@ -114,15 +124,18 @@
 
   function setup() {
     cancelAnimationFrame(raf); raf = 0;
-    dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    // CSS size comes from the stylesheet (100% x 100lvh, stable when a phone's address bar slides away);
+    // the backing store is scaled by devicePixelRatio and everything is drawn in CSS pixels
+    dpr = Math.min(devicePixelRatio || 1, 3); W = c.clientWidth || innerWidth; H = c.clientHeight || innerHeight;
     c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); x.setTransform(dpr, 0, 0, dpr, 0, 0);
     x.clearRect(0, 0, W, H);
     const e = document.querySelector(c.dataset.clear || "main") || de, r = e.getBoundingClientRect(), s = getComputedStyle(e), m = W < 720 ? 3 : 8;
     A = r.left + (parseFloat(s.paddingLeft) || 0) - m; B = r.right - (parseFloat(s.paddingRight) || 0) + m; // text column stays clear
-    if (W < 720 && !c.dataset.clear) { A = Math.min(A, 70); B = Math.max(B, W - 70); }
+    ghost = Math.min(Math.max(A, 0), Math.max(W - B, 0)) < GHOST_BELOW;
     rnd = prng(seed0); segs = 0; ink = css("--art-line") || "rgba(22,22,21,.10)";
     const margin = Math.max(A, 0) + Math.max(W - B, 0);
-    budget = Math.max(600, Math.min(5200, (margin * H / 55) | 0));
+    budget = ghost ? Math.max(1800, Math.min(3600, (W * H / 95) | 0))   // same density as a desktop margin, over the whole screen
+                   : Math.max(600, Math.min(5200, (margin * H / 55) | 0));
     x.lineCap = "round"; x.lineWidth = 0.8;                  // hairline
     x.strokeStyle = ink;
     steps = []; prev = [];
@@ -136,7 +149,12 @@
   }
   draw(true);
   let to;
-  addEventListener("resize", () => { clearTimeout(to); to = setTimeout(() => draw(false), 200); });
+  let drawnW = W, drawnH = H;
+  addEventListener("resize", () => {
+    clearTimeout(to);
+    // phone address-bar slides change innerHeight but not the 100lvh canvas; only redraw when the canvas really changed size
+    to = setTimeout(() => { if (c.clientWidth !== drawnW || c.clientHeight !== drawnH) { draw(false); drawnW = W; drawnH = H; } }, 200);
+  });
   // theme toggle: redraw the same finished layout in the new --art-line colour, without restarting the growth
   new MutationObserver(() => draw(false)).observe(de, { attributes: true, attributeFilter: ["class"] });
 })();

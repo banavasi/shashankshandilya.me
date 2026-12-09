@@ -75,8 +75,7 @@ html.dark .toggle .moon{display:block}
 .mark .mk-in{transform-box:view-box;transform-origin:50% 50%;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
 @media (hover:hover){.mark:hover,a:hover>.mark .mk-in{transform:rotate(-6deg) scale(1.03)}}
 /* tree art: fixed canvas behind every page (CONCEPT 15) */
-canvas.kolam{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
-@media(max-width:719px){canvas.kolam{opacity:.6}}
+canvas.kolam{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none}
 /* hero (home) */
 .hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:var(--s8);align-items:center;padding-block:var(--s8);isolation:isolate}
 .hero .mark{width:44px;height:44px;color:var(--mark);margin-bottom:var(--s5)}
@@ -328,3 +327,34 @@ figure.dg-frame{width:100%;min-width:0;max-width:100%;margin-bottom:var(--s4)}
   .mk-s,.mk-done{animation:none;stroke-dashoffset:0;opacity:1}
   .mark .mk-in{transition:none}
 }
+
+/* projects: chips joined by PCB-style traces (lines drawn by public/js/traces.js) */
+.board{padding-bottom:var(--s6)}
+.bus{position:relative}
+.bus .cat-h{padding:var(--s6) 0 0;position:relative;z-index:1}
+.bus svg.trace{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
+.trace{--trace:rgba(22,22,21,.17)}
+html.dark .trace{--trace:rgba(237,237,234,.15)}
+.trace .tr{fill:none;stroke:var(--trace);stroke-width:1;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset .9s cubic-bezier(.4,0,.2,1)}
+.trace .tr.on{stroke-dashoffset:0}
+.trace .pad{fill:var(--bg);stroke:var(--trace);stroke-width:1;opacity:0;transition:opacity .35s ease}
+.trace .pad.on{opacity:1}
+.chips{list-style:none;margin:var(--s6) 0 0;padding:0 0 var(--s7);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 44px;position:relative;z-index:1}
+.chips li{display:flex}
+.chip{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr) 16px;grid-template-areas:"top top" "nm go" "ds ds" "mt mt";align-content:start;row-gap:6px;padding:14px 16px 16px;text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-sm);transition:border-color .15s,background .15s}
+.chip::before{content:"";position:absolute;left:7px;top:7px;width:5px;height:5px;border-radius:50%;border:1px solid var(--line-strong);opacity:.8}
+.chip-top{grid-area:top;display:flex;align-items:center;justify-content:space-between;min-height:22px}
+.chip .ic{width:20px;height:20px;display:grid;place-items:center;color:var(--muted)}
+.chip .ic img{width:20px;height:20px;border-radius:5px}
+.chip .ref{font:500 10.5px/1 var(--font-mono);letter-spacing:.1em;color:var(--faint)}
+.chip .nm{grid-area:nm;font-weight:600;font-size:var(--fs-sm);line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:4px}
+.chip .go{grid-area:go;color:var(--faint);margin-top:6px}
+.chip .ds{grid-area:ds;color:var(--muted);font-size:var(--fs-sm);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.chip .mt{grid-area:mt;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;padding-top:10px;border-top:1px dashed var(--line);align-self:end}
+.chip .yr,.chip .rl,.chip .st{font:400 12.5px/1.3 var(--font-mono);color:var(--muted)}
+.chip .tbd{color:var(--faint)}
+.chip:hover,.chip:focus-visible{border-color:var(--accent);background:var(--hover)}
+.chip:hover .nm span.t,.chip:focus-visible .nm span.t{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.chip:hover .go,.chip:focus-visible .go{color:var(--accent)}
+@media (max-width:720px){.chips{grid-template-columns:minmax(0,1fr);gap:44px 0}}
+@media (prefers-reduced-motion:reduce){.trace .tr,.trace .pad{transition:none}}

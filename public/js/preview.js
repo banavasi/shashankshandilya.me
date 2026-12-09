@@ -13,7 +13,7 @@
     const t = r.querySelector("template.pvc"); pv.replaceChildren(t ? t.content.cloneNode(true) : ""); };
   const show = r => { fill(r); pv.classList.add("on"); };
   const hide = () => { pv.classList.remove("on"); cur = null; };
-  document.querySelectorAll(".prow").forEach(r => {
+  document.querySelectorAll(".prow, .chip").forEach(r => {
     r.addEventListener("pointerenter", e => { show(r); place(e.clientX, e.clientY); });
     r.addEventListener("pointermove", e => place(e.clientX, e.clientY));
     r.addEventListener("pointerleave", hide);
