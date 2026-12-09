@@ -20,12 +20,6 @@ function appIcon(p: Project) {
   return p.images.find((image) => image.caption === "App icon") ?? null;
 }
 
-const STATUS_OVERRIDE: Record<string, string> = {
-  intermission: "In beta on TestFlight",
-  "shruthi-box": "TestFlight build shipped Jul 2026",
-  "shashankshandilya-me": "Live",
-};
-
 const phoneSlugs = ["intermission", "shruthi-box"];
 const browserSlugs = ["shashankshandilya-me", "smart-downloader"];
 const machineSlugs = ["steno", "networkcop", "keyflare", "process-kill", "dev-harness"];
@@ -58,7 +52,7 @@ const browserUrl: Record<string, string> = {
           <div class="card card-w216">
             <a class="t" href={captionHref(p)}>{appIcon(p) ? <img src={appIcon(p)!.src} width="28" height="28" alt="" loading="lazy" decoding="async" /> : <span class="ico"><Icon name={iconFor(p)} size={16} /></span>}{p.name}</a>
             <p>{firstSentence(p)}</p>
-            <span class={isOn(p) ? "status on" : "status"}>{STATUS_OVERRIDE[p.slug] ?? p.status}</span>
+            <span class={isOn(p) ? "status on" : "status"}>{p.status}</span>
           </div>
         </div>
       ))}
@@ -75,7 +69,7 @@ const browserUrl: Record<string, string> = {
           <div class="card card-w440">
             <a class="t" href={captionHref(p)}><span class="ico"><Icon name={iconFor(p)} size={16} /></span>{p.name}</a>
             <p>{firstSentence(p)}</p>
-            <span class={isOn(p) ? "status on" : "status"}>{STATUS_OVERRIDE[p.slug] ?? p.status}</span>
+            <span class={isOn(p) ? "status on" : "status"}>{p.status}</span>
           </div>
         </div>
       ))}
@@ -93,7 +87,7 @@ const browserUrl: Record<string, string> = {
             <div class="card card-w200">
               <a class="t" href={captionHref(p)}><span class="ico"><Icon name={iconFor(p)} size={16} /></span>{p.name}</a>
               <p>{firstSentence(p)}</p>
-              <span class={isOn(p) ? "status on" : "status"}>{STATUS_OVERRIDE[p.slug] ?? p.status}</span>
+              <span class={isOn(p) ? "status on" : "status"}>{p.status}</span>
             </div>
           </div>
         ))}
