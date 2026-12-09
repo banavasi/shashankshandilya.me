@@ -81,6 +81,12 @@
   .sheet a{text-decoration:none}
   :root{--rx:-.2in}
   .tl>li,.tl-edu>li{padding-bottom:6pt;break-inside:avoid;opacity:1!important}
+  /* positioned items can still fragment in Chrome, so make entries static in print */
+  .tl>li,.tl-edu>li{position:static}
+  .sheet ul li,.sheet .sk,.sheet .eh,.sheet .er,.sheet .plain li{break-inside:avoid}
+  .sheet h2,.sheet .eh,.sheet .er{break-after:avoid;page-break-after:avoid}
+  /* Chrome ignores break-inside:avoid on timeline entries, so start page 2 at this entry (keeps it whole) */
+  .tl>li.pb-print{break-before:page;page-break-before:always}
   .tl>li::before,.tl-edu>li::before{border-color:#000!important;background:#fff!important;transform:none!important}
   .tl li.live::before{background:#000!important;border-color:#000!important}
   .tl li.live::after{display:none}

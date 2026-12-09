@@ -20,6 +20,7 @@ export const EXPERIENCE: Experience[] = [
       "Built the hotfix release lane for a production .NET / SQL Server platform: baseline databases, migration ordering and security-scan gates (Trivy, Microsoft Defender).",
       "Built a signed-image supply chain: container images are signed in the pipeline with a Key Vault certificate and verified at deploy against a trust store kept in the repo.",
       "Replaced broad org-admin access with a least-privilege GitHub App (three permissions) and narrowly scoped roles.",
+      "Benchmarked CI runners on a 22-job test run: about 9 minutes on larger GitHub-hosted runners against about 50 on capped self-hosted ones. Cut a local database build from 256 s to 27 s.",
       "Authored Azure infrastructure-as-code in Bicep for environment stamps, private networking, Key Vault, Container Apps jobs and self-hosted runner pools.",
       "Designed a 38-step, two-role go-live runbook and verifier; its tests caught all 77 deliberately broken versions.",
     ],
