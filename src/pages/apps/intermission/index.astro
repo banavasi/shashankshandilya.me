@@ -12,29 +12,29 @@ const features = [
 ---
 <Base title="Intermission" description="Intermission is an iPhone app to track movies and series, with trailers, upcoming episodes and episode progress.">
   <div class="container">
-    <section class="hero nb-card bg-yellow">
-      <Badge color="pink">iPhone &middot; iOS 17+</Badge>
+    <section class="hero">
+      <Badge>iPhone &middot; iOS 17+</Badge>
       <h1 class="hero-title">Intermission</h1>
       <p class="pitch">Track movies and series, follow upcoming episodes, and keep episode progress in one place.</p>
       <TodoNote><p>TODO: confirm App Store status and add App Store URL</p></TodoNote>
       <p class="row">
-        <a class="nb-btn" href="/apps/intermission/support/">Support</a>
-        <a class="nb-btn alt" href="/apps/intermission/privacy/">Privacy policy</a>
+        <a class="btn" href="/apps/intermission/support/">Support</a>
+        <a class="btn" href="/apps/intermission/privacy/">Privacy policy</a>
       </p>
     </section>
 
     <section class="section" aria-labelledby="features-heading">
       <h2 id="features-heading">Features</h2>
-      <div class="nb-grid">
-        {features.map((f, i) => (
-          <article class:list={["nb-card", i % 3 === 0 ? "bg-pink" : i % 3 === 1 ? "bg-blue" : "bg-green"]}>
+      <div class="grid">
+        {features.map((f) => (
+          <article class="card">
             <h3>{f.title}</h3>
           </article>
         ))}
       </div>
     </section>
 
-    <section class="section nb-card bg-white" aria-labelledby="req-heading">
+    <section class="section card" aria-labelledby="req-heading">
       <h2 id="req-heading">Requirements</h2>
       <p>Intermission needs an iPhone with iOS 17 or later.</p>
     </section>
@@ -44,7 +44,7 @@ const features = [
       <TodoNote><p>TODO: add screenshots</p></TodoNote>
     </section>
 
-    <section class="section nb-card bg-orange" aria-labelledby="help-heading">
+    <section class="section card" aria-labelledby="help-heading">
       <h2 id="help-heading">Help and privacy</h2>
       <p><a href="/apps/intermission/support/">Support and FAQ &rarr;</a></p>
       <p><a href="/apps/intermission/privacy/">Privacy policy &rarr;</a></p>
@@ -57,9 +57,8 @@ const features = [
 .hero{margin-bottom:var(--space-7)}
 .hero-title{font-size:var(--font-size-hero);margin-block:var(--space-4)}
 .pitch{font-size:var(--font-size-lg);font-weight:600;max-width:55ch;margin-bottom:var(--space-5)}
-.row{display:flex;flex-wrap:wrap;gap:var(--space-4);margin-top:var(--space-5)}
-.alt{background:var(--color-white)}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-5)}
 .section{margin-bottom:var(--space-7)}
 .section>h2{margin-bottom:var(--space-5)}
-.attribution{font-size:var(--font-size-sm,0.875rem);margin-bottom:var(--space-7)}
+.attribution{font-size:var(--font-size-sm);color:var(--muted);margin-bottom:var(--space-7)}
 </style>

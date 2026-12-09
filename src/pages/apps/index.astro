@@ -3,23 +3,24 @@ import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import Badge from "../../components/Badge.astro";
+import { isPublicRepoUrl } from "../../data/site";
 const apps = (await getCollection("apps")).sort((a, b) => a.data.order - b.data.order);
 const statusText = (s: string) => s;
 ---
 <Base title="Apps" description="Apps and projects by Shashank Shandilya, including Intermission for iPhone.">
-  <div class="container">
+  <div class="container-wide">
     <PageHeader title="Apps" lede="Projects and apps by Shashank Shandilya." />
-    <div class="nb-grid">
+    <div class="grid">
       {apps.map((app) => (
-        <article class:list={["nb-card", `bg-${app.data.color}`]}>
-          {app.data.status.startsWith("TODO:") ? <div class="todo"><p>{app.data.status}</p></div> : <p><Badge color="white">{statusText(app.data.status)}</Badge></p>}
+        <article class="card">
+          {app.data.status.startsWith("TODO:") ? <div class="note"><p>{app.data.status}</p></div> : <p><Badge>{statusText(app.data.status)}</Badge></p>}
           <h2 class="card-title">{app.data.pagePath ? <a href={app.data.pagePath}>{app.data.title}</a> : app.data.title}</h2>
-          {app.data.tagline.startsWith("TODO:") ? <div class="todo"><p>{app.data.tagline}</p></div> : <p class="tagline">{app.data.tagline}</p>}
-          {app.data.description !== app.data.tagline && (app.data.description.startsWith("TODO:") ? <div class="todo"><p>{app.data.description}</p></div> : <p>{app.data.description}</p>)}
+          {app.data.tagline.startsWith("TODO:") ? <div class="note"><p>{app.data.tagline}</p></div> : <p class="tagline">{app.data.tagline}</p>}
+          {app.data.description !== app.data.tagline && (app.data.description.startsWith("TODO:") ? <div class="note"><p>{app.data.description}</p></div> : <p>{app.data.description}</p>)}
           {app.data.tags.length > 0 && <ul class="tags">{app.data.tags.map((t) => <li><Badge>{t}</Badge></li>)}</ul>}
           <p class="links">
-            {app.data.pagePath && <a class="nb-btn" href={app.data.pagePath}>View app</a>}
-            {app.data.repoUrl && <a class="nb-btn alt" href={app.data.repoUrl} rel="noopener noreferrer">GitHub repo</a>}
+            {app.data.pagePath && <a class="btn" href={app.data.pagePath}>View app</a>}
+            {isPublicRepoUrl(app.data.repoUrl) && <a class="btn" href={app.data.repoUrl} rel="noopener noreferrer">GitHub repo</a>}
           </p>
         </article>
       ))}
@@ -29,9 +30,8 @@ const statusText = (s: string) => s;
 <style>
 .card-title{margin-block:var(--space-3);font-size:var(--font-size-xl)}
 .card-title a{display:inline-flex;min-height:44px;align-items:center}
-.tagline{font-weight:700;margin-bottom:var(--space-3)}
+.tagline{font-weight:600;margin-bottom:var(--space-3)}
 .tags{display:flex;flex-wrap:wrap;gap:var(--space-2);list-style:none;padding:0;margin-block:var(--space-3)}
 .links{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-4)}
-.alt{background:var(--color-white)}
-.nb-card>*+*{margin-top:var(--space-3)}
+.card>*+*{margin-top:var(--space-3)}
 </style>

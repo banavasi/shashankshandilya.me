@@ -5,8 +5,8 @@ import Badge from "../components/Badge.astro";
 
 <Base title="404" description="Page not found on Shashank Shandilya's website.">
   <div class="container">
-    <section class="not-found nb-card bg-yellow">
-      <Badge color="pink">Error 404</Badge>
+    <section class="not-found">
+      <Badge>Error 404</Badge>
       <p class="big-404" aria-hidden="true">404</p>
       <h1>Page not found</h1>
       <p class="message">
@@ -14,44 +14,24 @@ import Badge from "../components/Badge.astro";
         home or browse the apps.
       </p>
       <p class="actions">
-        <a class="nb-btn" href="/">Back to Home</a>
-        <a class="nb-btn" href="/apps/">Browse Apps</a>
+        <a class="btn" href="/">Back to Home</a>
+        <a class="btn" href="/apps/">Browse Apps</a>
       </p>
     </section>
   </div>
 </Base>
 
 <style>
-  .not-found {
-    max-width: 44rem;
-  }
-
+  .not-found { max-width: 44rem; }
   .big-404 {
-    font-family: var(--font-heading);
-    font-weight: 900;
-    font-size: var(--font-size-hero);
-    line-height: 1;
+    font-family: var(--font-heading); font-weight: 600;
+    font-size: var(--font-size-hero); line-height: 1; color: var(--muted);
     margin-block: var(--space-4);
   }
-
-  .not-found h1 {
-    margin-bottom: var(--space-4);
-  }
-
+  .not-found h1 { margin-bottom: var(--space-4); }
   .message {
-    font-size: var(--font-size-lg);
-    line-height: 1.45;
-    max-width: 50ch;
-    margin-bottom: var(--space-6);
+    font-size: var(--font-size-lg); line-height: 1.5;
+    max-width: 50ch; margin-bottom: var(--space-6);
   }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-4);
-  }
-
-  .actions .nb-btn {
-    background: var(--color-white);
-  }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 </style>

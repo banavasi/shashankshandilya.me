@@ -13,13 +13,13 @@ Before that, he was a software engineer at OneOrigin from June 2017 to about Aug
 
 His projects are on GitHub, including Intermission, an iPhone app to track movies and series.
 
-<div class="todo">
+<div class="note">
 
 TODO: add personal story
 
 </div>
 
-<div class="todo">
+<div class="note">
 
 TODO: add interests
 
@@ -27,7 +27,7 @@ TODO: add interests
 
 ## Photo
 
-<div class="todo">
+<div class="note">
 
 TODO: add photo
 
@@ -35,7 +35,7 @@ TODO: add photo
 
 ## Contact
 
-<div class="todo">
+<div class="note">
 
 TODO: add contact email
 

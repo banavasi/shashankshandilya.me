@@ -31,6 +31,7 @@ const ogImageAlt = `${SITE_NAME} - ${TAGLINE}`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline src="/js/theme.js"></script>
     <title>{documentTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -48,29 +49,19 @@ const ogImageAlt = `${SITE_NAME} - ${TAGLINE}`;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
-    <meta name="theme-color" content="#FFF8E7" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131312" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
   <body>
+    <canvas class="bg-canvas" aria-hidden="true"></canvas>
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader />
     <main id="main" tabindex="-1">
       <slot />
     </main>
     <SiteFooter />
+    <script is:inline src="/js/bg.js" defer></script>
   </body>
 </html>
-
-<style>
-  main {
-    display: block;
-    padding-block: var(--space-7) var(--space-8);
-  }
-
-  @media print {
-    main {
-      padding-block: 0;
-    }
-  }
-</style>

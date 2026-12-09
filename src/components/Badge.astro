@@ -2,9 +2,6 @@
 interface Props {
   color?: "yellow" | "pink" | "blue" | "green" | "orange" | "white";
 }
-
-const { color = "white" } = Astro.props;
-const colorClass = color === "white" ? "bg-white" : `bg-${color}`;
 ---
 
-<span class:list={["nb-badge", colorClass]}><slot /></span>
+<span class="tag"><slot /></span>

@@ -18,18 +18,18 @@ const faqs: Faq[] = [
     <section aria-labelledby="faq-heading">
       <h2 id="faq-heading" class="section-h">Frequently asked questions</h2>
       {faqs.map((f) => (
-        <details class="faq nb-card bg-white">
+        <details class="faq card">
           <summary>{f.q}</summary>
           {f.a && <p>{f.a}</p>}
           {f.todo && <TodoNote><p>{f.todo}</p></TodoNote>}
         </details>
       ))}
-      <details class="faq nb-card bg-white">
+      <details class="faq card">
         <summary>Is it free?</summary>
         <TodoNote><p>TODO: add pricing</p></TodoNote>
       </details>
     </section>
-    <section class="nb-card bg-yellow contact" aria-labelledby="contact-heading">
+    <section class="card contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading">Contact</h2>
       <TodoNote><p>TODO: add contact email</p></TodoNote>
       <p>For privacy questions, see the <a href="/apps/intermission/privacy/">privacy policy</a>.</p>
@@ -40,9 +40,9 @@ const faqs: Faq[] = [
 <style>
 .section-h{margin-bottom:var(--space-5)}
 .faq{margin-bottom:var(--space-4)}
-.faq summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.faq summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .faq p{margin-top:var(--space-3)}
-.faq .todo{margin-top:var(--space-4)}
+.faq .note{margin-top:var(--space-4)}
 .contact{margin-top:var(--space-7)}
 .contact>*+*{margin-top:var(--space-3)}
 </style>

@@ -8,19 +8,19 @@ order: 1
 
 Leading 5 engineers on an AI model in the pharma sector.
 
-<div class="todo">
+<div class="note">
 
 TODO: add achievement bullet
 
 </div>
 
-<div class="todo">
+<div class="note">
 
 TODO: add achievement bullet
 
 </div>
 
-<div class="todo">
+<div class="note">
 
 TODO: add achievement bullet
 

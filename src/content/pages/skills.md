@@ -3,7 +3,7 @@ title: "Skills"
 description: "Skills of Shashank Shandilya."
 ---
 
-<div class="todo">
+<div class="note">
 
 TODO: add skills list
 

@@ -17,17 +17,17 @@ const EducationContent = educationEntry ? (await render(educationEntry)).Content
 <Base title="Resume" description="Resume of Shashank Shandilya, Senior Tech Lead at Anton Intelligence and software engineer in the Phoenix area.">
   <div class="container resume">
     <PageHeader title="Resume" lede="Software engineer in the Phoenix area, Arizona." />
-    <section class="nb-card bg-yellow header-card" aria-labelledby="resume-name">
+    <section class="card header-card" aria-labelledby="resume-name">
       <h2 id="resume-name">{SITE_NAME}</h2>
       <p>{LOCATION}</p>
       <p><a href={GITHUB_URL} rel="noopener noreferrer">GitHub: github.com/banavasi</a></p>
       <TodoNote><p>TODO: add contact email</p></TodoNote>
       <p class="no-print hint">Use your browser&rsquo;s Print (Save as PDF)</p>
       {RESUME_PDF_URL ? (
-        <p class="no-print"><a class="nb-btn" href={RESUME_PDF_URL} rel="noopener noreferrer">Download PDF</a></p>
+        <p class="no-print"><a class="btn" href={RESUME_PDF_URL} rel="noopener noreferrer">Download PDF</a></p>
       ) : (
         <>
-          <p class="no-print"><span class="nb-btn disabled" aria-disabled="true">PDF coming soon</span></p>
+          <p class="no-print muted">A PDF version is coming soon. For now use your browser&rsquo;s Print / Save as PDF.</p>
           <TodoNote><p>TODO: add resume PDF and set RESUME_PDF_URL</p></TodoNote>
         </>
       )}
@@ -41,7 +41,7 @@ const EducationContent = educationEntry ? (await render(educationEntry)).Content
     <section class="resume-section" aria-labelledby="experience-heading">
       <h2 id="experience-heading">Experience</h2>
       {rendered.map(({ job, Content }) => (
-        <article class="nb-card job">
+        <article class="card job">
           <h3>{job.data.role} &middot; {job.data.company}</h3>
           <p class="dates">{job.data.start} &ndash; {job.data.end}</p>
           {job.data.location && <p>{job.data.location}</p>}
@@ -66,15 +66,12 @@ const EducationContent = educationEntry ? (await render(educationEntry)).Content
 .header-card>*+*{margin-top:var(--space-3)}
 .resume-section{margin-bottom:var(--space-7)}
 .resume-section>h2{margin-bottom:var(--space-5)}
-.dates{font-family:var(--font-mono);font-weight:700}
-.disabled{opacity:.65;cursor:not-allowed}
+.dates{font-family:var(--font-mono);font-size:var(--font-size-sm);color:var(--muted)}
 .job .prose{margin-top:var(--space-3)}
 @media print{
   .resume{font-size:11pt}
-  header,nav,footer,.no-print,.site-header,.site-footer{display:none}
-  body{background:#fff;color:#000}
-  .nb-card,.nb-btn,.todo{box-shadow:none;background:#fff;color:#000}
-  .job{break-inside:avoid;page-break-inside:avoid;border:none}
+  .card,.btn,.note{box-shadow:none;background:#fff;color:#000}
+  .job{break-inside:avoid;border:none}
   a{color:#000}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;overflow-wrap:anywhere}
 }
