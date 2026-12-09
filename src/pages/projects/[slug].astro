@@ -1,0 +1,94 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import { CATEGORIES, PROJECTS, iconFor, neighbours, typeLabel } from "../../data/projects";
+import type { Project } from "../../data/projects";
+
+export function getStaticPaths() {
+  return PROJECTS.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const category = CATEGORIES.find((item) => item.id === project.category);
+const adjacent = neighbours(project.slug);
+const timeframe = project.timeframe.first || project.timeframe.last ? [project.timeframe.first, project.timeframe.last].filter(Boolean).join(" \u2013 ") : null;
+const linkItems = [
+  project.links.repo ? { href: project.links.repo, label: project.links.repoLabel ?? "View repo", primary: true } : null,
+  project.links.live ? { href: project.links.live, label: project.links.live.startsWith("/") ? "App page" : "Live site", primary: false } : null,
+  project.links.npm ? { href: project.links.npm, label: "On npm", primary: false } : null,
+  project.links.appStore ? { href: project.links.appStore, label: "App Store", primary: false } : null,
+].filter((item): item is { href: string; label: string; primary: boolean } => item !== null);
+const isExternal = (href: string) => href.startsWith("http");
+---
+
+<Base title={project.name} description={project.oneLiner}>
+  <p class="crumbs"><a href="/projects/">Projects</a> / {category ? <a href={`/projects/#cat-${category.id}`}>{category.title}</a> : null}</p>
+  <section class="ph-hero">
+    <div>
+      <span class="ic"><Icon name={iconFor(project)} size={24} /></span>
+      <h1>{project.name}</h1>
+      <p class="lede">{project.oneLiner}</p>
+      {linkItems.length ? (
+        <div class="links">
+          {linkItems.map((item) => (
+            <a class={item.primary ? "btn primary" : "btn"} href={item.href} rel={isExternal(item.href) ? "noopener noreferrer" : undefined}>{item.label}</a>
+          ))}
+        </div>
+      ) : null}
+      {project.companyWork ? (
+        <div class="note-company"><strong>Company work</strong><span>No public source repository. Links are shown only where they are present in the project data.</span></div>
+      ) : null}
+    </div>
+    <dl class="facts">
+      {project.role ? <Fragment><dt>Role</dt><dd>{project.role}</dd></Fragment> : null}
+      {project.org ? <Fragment><dt>Organization</dt><dd>{project.org}</dd></Fragment> : null}
+      <dt>Type</dt><dd>{typeLabel(project)}</dd>
+      {project.status ? <Fragment><dt>Status</dt><dd>{project.status}</dd></Fragment> : null}
+      {project.year ? <Fragment><dt>Year</dt><dd>{project.year}</dd></Fragment> : null}
+      {timeframe ? <Fragment><dt>Timeframe</dt><dd>{timeframe}</dd></Fragment> : null}
+      {category ? <Fragment><dt>Category</dt><dd>{category.title}</dd></Fragment> : null}
+    </dl>
+  </section>
+
+  {project.problem ? <section class="sec"><div class="sec-h"><h2>Problem</h2></div><p class="copy">{project.problem}</p></section> : null}
+  {project.built.length ? <section class="sec"><div class="sec-h"><h2>What I built</h2></div><div class="prose">{project.built.map((item) => <p>{item}</p>)}</div>{project.features.length ? <ul>{project.features.map((feature) => <li>{feature}</li>)}</ul> : null}</section> : null}
+  {project.how.length ? <section class="sec"><div class="sec-h"><h2>How it works</h2></div><div class="prose">{project.how.map((item) => <p>{item}</p>)}</div></section> : null}
+  {project.outcome ? <section class="sec"><div class="sec-h"><h2>Outcome</h2></div><p class="copy">{project.outcome}</p></section> : null}
+
+  {project.stack.length ? <section class="sec"><div class="sec-h"><h2>Stack</h2></div><ul class="stack">{project.stack.map((item) => <li>{item}</li>)}</ul></section> : null}
+
+  {project.images.length ? (
+    <section class="sec"><div class="sec-h"><h2>Images</h2></div><div class="gallery">
+      {project.images.map((image) => (
+        <figure><img src={image.src} width={image.width} height={image.height} alt={image.caption} loading="lazy" decoding="async" /><figcaption>{image.caption}{image.kind === "real-live-site" ? <Fragment> <span class="badge-live">Live site, captured Dec 8, 2026</span></Fragment> : null}</figcaption></figure>
+      ))}
+    </div></section>
+  ) : null}
+
+  {project.diagrams.length ? (
+    <section class="sec"><div class="sec-h"><h2>Diagrams</h2></div>
+      {project.diagrams.map((diagram) => (
+        <figure><img class="dg dg-light" src={diagram.light} width={diagram.width} height={diagram.height} alt={diagram.caption} loading="lazy" decoding="async" /><img class="dg dg-dark" src={diagram.dark} width={diagram.width} height={diagram.height} alt={diagram.caption} loading="lazy" decoding="async" /><figcaption>{diagram.caption}{diagram.illustrative ? <Fragment> <span class="badge-illus">Illustrative sketch</span></Fragment> : null}</figcaption></figure>
+      ))}
+    </section>
+  ) : null}
+
+  {project.sketches.length ? (
+    <section class="sec"><div class="sec-h"><h2>Sketches</h2></div>
+      {project.sketches.map((sketch) => (
+        <figure><img class="dg dg-light" src={sketch.light} width={sketch.width} height={sketch.height} alt={sketch.caption} loading="lazy" decoding="async" /><img class="dg dg-dark" src={sketch.dark} width={sketch.width} height={sketch.height} alt={sketch.caption} loading="lazy" decoding="async" /><figcaption>{sketch.caption} <span class="badge-illus">Illustrative sketch</span></figcaption></figure>
+      ))}
+    </section>
+  ) : null}
+
+  {adjacent ? (
+    <nav class="pn" aria-label="More projects">
+      <a href={`/projects/${adjacent.previous.slug}/`}><span class="meta">Previous</span><b>{adjacent.previous.name}</b></a>
+      <a href={`/projects/${adjacent.next.slug}/`}><span class="meta">Next</span><b>{adjacent.next.name}</b></a>
+    </nav>
+  ) : null}
+</Base>

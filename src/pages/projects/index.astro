@@ -4,7 +4,7 @@ import ProjectRow from "../../components/ProjectRow.astro";
 import { CATEGORIES, PROJECTS } from "../../data/projects";
 import { GITHUB_URL } from "../../data/site";
 ---
-<Base title="Projects" description="Apps, open-source tools, AI systems and platforms Shashank Shandilya has built and maintained.">
+<Base title="Projects" description="Apps, open-source tools, AI systems and platforms Shashank Shandilya has built and maintained." preview={true}>
   <header class="page-h">
     <p class="meta up">{PROJECTS.length} projects &middot; {CATEGORIES.length} categories</p>
     <h1>Projects</h1>
@@ -27,4 +27,5 @@ import { GITHUB_URL } from "../../data/site";
     ))}
   </div>
   <p class="legend">More on GitHub: <a href={GITHUB_URL} rel="noopener noreferrer">github.com/banavasi</a></p>
+  <div class="pv" aria-hidden="true"></div>
 </Base>

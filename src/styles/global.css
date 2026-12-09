@@ -139,6 +139,8 @@ a.prow:focus-visible{outline-offset:-2px}
 .pv .ph b{font:400 26px/1.1 var(--font-display);color:var(--text)}
 .pv .ph svg{width:28px;height:28px;color:var(--text)}
 .pv .ph small{font:500 11px/1.4 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface);align-self:flex-start;padding:4px 6px;border:1px solid var(--line);border-radius:4px}
+.pv .dg-light,.pv .dg-dark{position:absolute;inset:0;object-fit:contain;background:var(--surface)}
+.teaser p{max-width:var(--prose);color:var(--muted);margin:0}
 @media (hover:none){.pv{display:none}}
 /* product page */
 .crumbs{font:500 var(--fs-meta)/1 var(--font-mono);color:var(--muted);padding-top:var(--s6)}
@@ -197,7 +199,10 @@ svg.dg .lb{font:500 10.5px var(--font-mono);fill:var(--muted);letter-spacing:.08
 svg.dg path{stroke:var(--muted);stroke-width:1.2;fill:none}
 html.dark .dg-light{display:none}
 html:not(.dark) .dg-dark{display:none}
-.badge-illus{display:inline-flex;align-items:center;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--muted);font:500 11px/1.4 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.badge-illus,.badge-live{display:inline-flex;align-items:center;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--muted);font:500 11px/1.4 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.sec-top-s5{padding-top:var(--s5)}
+.prows-no-top{border-top:0}
+.pv .pv-badge{position:absolute;left:10px;bottom:10px;z-index:2}
 /* prose (About, Resume, Intermission subpages) */
 .prose{max-width:var(--prose);font-size:var(--fs-body);line-height:var(--lh-body)}
 .prose>*+*{margin-top:var(--s4)}

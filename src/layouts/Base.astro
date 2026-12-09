@@ -10,9 +10,10 @@ interface Props {
   image?: string;
   pageType?: string;
   kolam?: boolean;
+  preview?: boolean;
 }
 
-const { title, description, image = "/og.png", pageType = "website", kolam = false } = Astro.props;
+const { title, description, image = "/og.png", pageType = "website", kolam = false, preview = false } = Astro.props;
 const site = Astro.site ?? new URL(SITE_URL);
 const canonical = new URL(Astro.url.pathname, site);
 const ogImage = new URL(image, site);
@@ -58,7 +59,7 @@ const ogImageAlt = `${SITE_NAME} - ${TAGLINE}`;
       <slot />
     </main>
     <SiteFooter />
-    {/* TODO: when kolam is true, load /js/kolam.js (Home hero only, later ticket) */}
-    {kolam ? null : null}
+    {kolam ? <script is:inline src="/js/kolam.js" defer></script> : null}
+    {preview ? <script is:inline src="/js/preview.js" defer></script> : null}
   </body>
 </html>
