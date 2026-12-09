@@ -2,14 +2,60 @@
 import { getCollection, render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
+
 const entries = await getCollection("pages");
 const entry = entries.find((e) => e.id === "about" || e.id === "about.md");
 if (!entry) throw new Error("Missing about page content");
 const { Content } = await render(entry);
 ---
-<Base title="About" description="About Shashank Shandilya, software engineer in the Phoenix area, Arizona.">
+
+<Base title={entry.data.title} description={entry.data.description}>
   <div class="container">
-    <PageHeader title="About" lede="Software engineer in the Phoenix area, Arizona." />
-    <div class="prose"><Content /></div>
+    <PageHeader title="About" />
+    <div class="about-layout">
+      <div class="prose">
+        <Content />
+      </div>
+      <div class="avatar-frame">
+        <img
+          src="/images/avatar.png"
+          width="300"
+          height="411"
+          alt="Illustration of Shashank Shandilya wearing a cap, sunglasses and a circuit-pattern hoodie"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
   </div>
 </Base>
+
+<style>
+  .about-layout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+  .avatar-frame {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-3);
+    width: min(260px, 100%);
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+  .avatar-frame img {
+    width: 100%;
+  }
+  @media (min-width: 48rem) {
+    .about-layout {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+    .about-layout .prose {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+</style>

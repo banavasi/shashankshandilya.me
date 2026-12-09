@@ -200,6 +200,12 @@ a:hover { color: var(--accent-hover); text-underline-offset: 0.28em; }
   gap: var(--space-5);
 }
 
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-5);
+}
+
 .muted { color: var(--muted); }
 .mono { font-family: var(--font-mono); font-size: var(--font-size-sm); }
 

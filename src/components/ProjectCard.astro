@@ -1,0 +1,133 @@
+---
+import Icon from "./Icon.astro";
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const href = project.href;
+const isExternal = href !== undefined && href.startsWith("http");
+
+function linkLabelFor(p: Project): string | undefined {
+  if (!p.href) return undefined;
+  if (p.linkLabel) return p.linkLabel;
+  if (p.href.startsWith("/")) return "Open page";
+  if (p.href.includes("npmjs.com")) return "On npm";
+  if (p.href.includes("github.com")) return "GitHub";
+  return "Website";
+}
+
+const label = linkLabelFor(project);
+---
+
+{
+  href ? (
+    <a
+      class="project-card"
+      href={href}
+      rel={isExternal ? "noopener noreferrer" : undefined}
+    >
+      <span class="pc-icon">
+        <Icon name={project.icon} size={22} />
+      </span>
+      <h3 class="pc-name">{project.name}</h3>
+      <p class="pc-desc">{project.description}</p>
+      <span class="pc-meta">
+        {project.lang && <span class="tag">{project.lang}</span>}
+        {project.status && <span class="tag">{project.status}</span>}
+        {label && (
+          <span class="pc-link">
+            {label} <span class="pc-arrow" aria-hidden="true">&rarr;</span>
+          </span>
+        )}
+      </span>
+    </a>
+  ) : (
+    <div class="project-card">
+      <span class="pc-icon">
+        <Icon name={project.icon} size={22} />
+      </span>
+      <h3 class="pc-name">{project.name}</h3>
+      <p class="pc-desc">{project.description}</p>
+      <span class="pc-meta">
+        {project.lang && <span class="tag">{project.lang}</span>}
+        {project.status && <span class="tag">{project.status}</span>}
+      </span>
+    </div>
+  )
+}
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-5);
+    text-decoration: none;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+  a.project-card:hover,
+  a.project-card:focus-visible {
+    border-color: var(--accent);
+    background: var(--surface-2);
+  }
+  .pc-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--muted);
+  }
+  a.project-card:hover .pc-icon {
+    color: var(--accent);
+  }
+  .pc-name {
+    font-size: var(--font-size-lg);
+  }
+  .pc-desc {
+    color: var(--muted);
+    flex: 1;
+  }
+  .pc-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+    margin-top: var(--space-2);
+  }
+  .pc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 28px;
+    color: var(--accent);
+    font-size: var(--font-size-sm);
+  }
+  .pc-arrow {
+    display: inline-block;
+    transition: transform 150ms ease;
+  }
+  a.project-card:hover .pc-arrow,
+  a.project-card:focus-visible .pc-arrow {
+    transform: translateX(2px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pc-arrow {
+      transition: none;
+    }
+    a.project-card:hover .pc-arrow,
+    a.project-card:focus-visible .pc-arrow {
+      transform: none;
+    }
+  }
+</style>

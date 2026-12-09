@@ -1,41 +1,39 @@
 ---
 import Base from "../../layouts/Base.astro";
 import PageHeader from "../../components/PageHeader.astro";
-import Badge from "../../components/Badge.astro";
-import Icon from "../../components/Icon.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
 import { PROJECTS } from "../../data/projects";
 
-const apps = PROJECTS.filter((project) => project.category === "apps");
-const isExternal = (href: string) => href.startsWith("http");
+const apps = PROJECTS.filter(
+  (project) =>
+    project.category === "apps" &&
+    project.href !== undefined &&
+    project.href.startsWith("/"),
+);
 ---
 
-<Base title="Apps" description="Apps and projects by Shashank Shandilya, including Intermission for iPhone.">
+<Base title="Apps" description="Apps by Shashank Shandilya, including Intermission for iPhone.">
   <div class="container-wide">
-    <PageHeader title="Apps" lede="Projects and apps by Shashank Shandilya." />
-    <p class="intro">This is a short list. See the full <a href="/projects/">projects page</a> for everything.</p>
-    <div class="grid">
-      {apps.map((app) => (
-        <article class="card">
-          <p class="icon"><Icon name={app.icon} size={24} /></p>
-          {app.status && <p><Badge>{app.status}</Badge></p>}
-          <h2 class="card-title">{app.href && !isExternal(app.href) ? <a href={app.href}>{app.name}</a> : app.name}</h2>
-          <p>{app.description}</p>
-          {app.lang && <p><span class="tag">{app.lang}</span></p>}
-          {app.href && (
-            <p class="links">
-              <a class="btn" href={app.href} rel={isExternal(app.href) ? "noopener noreferrer" : undefined}>{app.linkLabel ?? (isExternal(app.href) ? "View" : "View app")}</a>
-            </p>
-          )}
-        </article>
-      ))}
-    </div>
+    <PageHeader title="Apps" lede="Apps I&rsquo;m building." />
+    <section aria-labelledby="apps-list-heading">
+      <h2 id="apps-list-heading" class="visually-hidden">App list</h2>
+      <div class="projects-grid">
+        {apps.map((app) => <ProjectCard project={app} />)}
+      </div>
+    </section>
+    <p class="section-link">
+      <a href="/projects/">See all projects &rarr;</a>
+    </p>
   </div>
 </Base>
+
 <style>
-.intro{margin-bottom:var(--space-6)}
-.card-title{margin-block:var(--space-3);font-size:var(--font-size-xl)}
-.card-title a{display:inline-flex;min-height:44px;align-items:center}
-.icon{color:var(--muted)}
-.links{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-4)}
-.card>*+*{margin-top:var(--space-3)}
+  .section-link {
+    margin-top: var(--space-6);
+  }
+  .section-link a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 </style>
