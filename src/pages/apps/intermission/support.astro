@@ -2,6 +2,7 @@
 import Base from "../../../layouts/Base.astro";
 import PageHeader from "../../../components/PageHeader.astro";
 import TodoNote from "../../../components/TodoNote.astro";
+import { CONTACT_EMAIL } from "../../../data/site";
 type Faq = { q: string; a?: string; todo?: string };
 const faqs: Faq[] = [
   { q: "How do I sign in / continue as guest?", todo: "TODO: add sign-in and guest steps and what happens to guest data" },
@@ -15,31 +16,32 @@ const faqs: Faq[] = [
 <Base title="Intermission Support" description="Support and FAQ for Intermission, the iPhone app to track movies and series.">
   <div class="container">
     <PageHeader title="Intermission Support" lede="Help and answers for the Intermission iPhone app." />
-    <section aria-labelledby="faq-heading">
-      <h2 id="faq-heading" class="section-h">Frequently asked questions</h2>
-      {faqs.map((f) => (
-        <details class="faq card">
-          <summary>{f.q}</summary>
-          {f.a && <p>{f.a}</p>}
-          {f.todo && <TodoNote><p>{f.todo}</p></TodoNote>}
+    <div class="prose">
+      <section aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        {faqs.map((f) => (
+          <details class="faq">
+            <summary>{f.q}</summary>
+            {f.a && <p>{f.a}</p>}
+            {f.todo && <TodoNote><p>{f.todo}</p></TodoNote>}
+          </details>
+        ))}
+        <details class="faq">
+          <summary>Is it free?</summary>
+          <TodoNote><p>TODO: add pricing</p></TodoNote>
         </details>
-      ))}
-      <details class="faq card">
-        <summary>Is it free?</summary>
-        <TodoNote><p>TODO: add pricing</p></TodoNote>
-      </details>
-    </section>
-    <section class="card contact" aria-labelledby="contact-heading">
-      <h2 id="contact-heading">Contact</h2>
-      <TodoNote><p>TODO: add contact email</p></TodoNote>
-      <p>For privacy questions, see the <a href="/apps/intermission/privacy/">privacy policy</a>.</p>
-      <p><a href="/apps/intermission/">Back to Intermission &rarr;</a></p>
-    </section>
+      </section>
+      <section class="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact</h2>
+        <p>Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+        <p>For privacy questions, see the <a href="/apps/intermission/privacy/">privacy policy</a>.</p>
+        <p><a href="/apps/intermission/">Back to Intermission &rarr;</a></p>
+      </section>
+    </div>
   </div>
 </Base>
 <style>
-.section-h{margin-bottom:var(--space-5)}
-.faq{margin-bottom:var(--space-4)}
+.faq{padding-block:var(--space-3);border-bottom:1px solid var(--border)}
 .faq summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .faq p{margin-top:var(--space-3)}
 .faq .note{margin-top:var(--space-4)}

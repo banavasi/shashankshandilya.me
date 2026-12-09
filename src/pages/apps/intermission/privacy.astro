@@ -2,16 +2,17 @@
 import Base from "../../../layouts/Base.astro";
 import PageHeader from "../../../components/PageHeader.astro";
 import TodoNote from "../../../components/TodoNote.astro";
+import { CONTACT_EMAIL } from "../../../data/site";
 const LAST_UPDATED = "December 2026";
 ---
 <Base title="Intermission Privacy Policy" description="Draft privacy policy for Intermission, the iPhone app by Shashank Shandilya.">
   <div class="container">
     <PageHeader title="Intermission Privacy Policy" lede="Plain-language privacy policy for the Intermission iPhone app." />
-    <div class="draft" role="note"><p><strong>DRAFT</strong></p><p>Draft: needs the owner&rsquo;s review before publishing</p><p>Last updated: {LAST_UPDATED}</p></div>
+    <div class="note draft" role="note"><p><strong>DRAFT</strong></p><p>Draft: needs the owner&rsquo;s review before publishing</p><p>Last updated: {LAST_UPDATED}</p></div>
     <div class="prose">
       <h2>Who we are</h2>
       <p>Intermission is an iPhone app by Shashank Shandilya.</p>
-      <TodoNote><p>TODO: add contact email</p></TodoNote>
+      <p>Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
       <h2>What we collect</h2>
       <p>We collect your account email address (or the private relay email address if you use Sign in with Apple) and your name.</p>
       <p>We also store the library and watch data you create, including your watchlist, watched titles, episode progress and imported titles.</p>
@@ -42,12 +43,11 @@ const LAST_UPDATED = "December 2026";
       <h2>Changes to this policy</h2>
       <p>If this policy changes, we will update this page and change the &ldquo;Last updated&rdquo; date above.</p>
       <h2>Contact</h2>
-      <TodoNote><p>TODO: add contact email</p></TodoNote>
+      <p>Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
       <p><a href="/apps/intermission/support/">Support &rarr;</a> &middot; <a href="/apps/intermission/">Back to Intermission &rarr;</a></p>
     </div>
   </div>
 </Base>
 <style>
-.draft{border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-2);color:var(--muted);padding:var(--space-5);margin-bottom:var(--space-6)}
-.draft>*+*{margin-top:var(--space-2)}
+.draft{margin-bottom:var(--space-6)}
 </style>
