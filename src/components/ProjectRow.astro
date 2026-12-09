@@ -26,7 +26,7 @@ const appIcon = project.images.find((image) => image.caption === "App icon");
     ) : firstDiagram ? (
       <Fragment><img class="dg-light" src={firstDiagram.light} width={firstDiagram.width} height={firstDiagram.height} alt={firstDiagram.caption} loading="lazy" decoding="async" /><img class="dg-dark" src={firstDiagram.dark} width={firstDiagram.width} height={firstDiagram.height} alt={firstDiagram.caption} loading="lazy" decoding="async" />{firstDiagram.illustrative ? <span class="badge-illus pv-badge">Illustrative sketch</span> : null}</Fragment>
     ) : (
-      <div class="ph"><Icon name={iconFor(project)} size={28} /><b>{project.name}</b>{project.companyWork ? <small>Internal work &middot; diagram pending</small> : <small>Screenshot pending</small>}</div>
+      <div class="ph"><Icon name={iconFor(project)} size={28} /><b>{project.name}</b></div>
     )}
   </template>
 </a>

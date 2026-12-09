@@ -56,6 +56,7 @@ const sectionNumber = (id: string) => {
     <span class="ic"><Icon name={iconFor(project)} size={24} /></span>
     <h1>{project.name}</h1>
     <p class="lede">{project.oneLiner}</p>
+    {project.companyWork ? <InternalNote project={project} /> : null}
     {linkItems.length ? (
       <div class="links">
         {linkItems.map((item) => (
@@ -67,11 +68,11 @@ const sectionNumber = (id: string) => {
   <Facts project={project} />
 </section>
 
-{project.companyWork ? <InternalNote project={project} /> : null}
-
 {heroImage ? (
-  <figure class="frame wide hero-fig">
-    <img src={heroImage.src} width={heroImage.width} height={heroImage.height} alt={heroImage.caption} loading="eager" decoding="async" />
+  <figure class="hero-fig">
+    <div class="frame wide">
+      <img src={heroImage.src} width={heroImage.width} height={heroImage.height} alt={heroImage.caption} loading="eager" decoding="async" />
+    </div>
     <figcaption>
       <span>{heroImage.caption}</span>
       {heroImage.kind === "real-live-site" ? <span class="badge-live">Live site, captured Dec 8, 2026</span> : null}
@@ -138,8 +139,10 @@ const sectionNumber = (id: string) => {
           <h2 id="h-gallery"><span class="n">{sectionNumber("gallery")}</span>Gallery</h2>
           <div class="gallery">
             {galleryImages.map((image, index) => (
-              <figure class={index === 0 ? "frame gallery-item big" : "frame gallery-item"}>
-                <img class="gal-img" src={image.src} width={image.width} height={image.height} alt={image.caption} loading="lazy" decoding="async" />
+              <figure class={index === 0 ? "gallery-item big" : "gallery-item"}>
+                <div class="frame">
+                  <img class="gal-img" src={image.src} width={image.width} height={image.height} alt={image.caption} loading="lazy" decoding="async" />
+                </div>
                 <figcaption>
                   <span>{image.caption}</span>
                   {image.kind === "real-live-site" ? <span class="badge-live">Live site, captured Dec 8, 2026</span> : null}
