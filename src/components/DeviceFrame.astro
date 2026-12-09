@@ -1,0 +1,25 @@
+---
+import Icon from "./Icon.astro";
+import type { IconKey } from "../data/icons";
+
+interface Props {
+  kind: "phone" | "browser" | "terminal";
+  icon: IconKey;
+  label: string;
+  url?: string;
+}
+
+const { kind, icon, label, url } = Astro.props;
+const placeholder = kind === "terminal" ? "PREVIEW PLACEHOLDER" : "SCREENSHOT PLACEHOLDER";
+---
+<div class="dev" aria-hidden="true">
+  {kind === "phone" && (
+    <div class="phone"><div class="screen"><span class="ico"><Icon name={icon} size={24} /></span><span class="ph-tag">{placeholder}</span></div></div>
+  )}
+  {kind === "browser" && (
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>{url ?? label}</span></div><div class="screen"><span class="ico"><Icon name={icon} size={24} /></span><span class="ph-tag">{placeholder}</span></div></div>
+  )}
+  {kind === "terminal" && (
+    <div class="term"><div class="bar">{label}</div><div class="screen"><span class="ico"><Icon name={icon} size={24} /></span><span class="ph-tag">{placeholder}</span></div></div>
+  )}
+</div>
