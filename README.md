@@ -52,13 +52,13 @@ astro.config.mjs) and dist/404.html (from src/pages/404.astro).
 
 ## Where content lives
 
-- src/data/projects.ts: the complete project list shown on Home and
-  Projects, grouped by the categories in the same file. To add a
-  project, add one entry to PROJECTS with a name, description,
-  category, icon key, and only the optional fields that apply (href
-  and linkLabel for a public link, lang for the main technology,
-  status, featured). Add the icon key to src/data/icons.ts first if it
-  is new. Only link to public URLs; see the rule below.
+- src/data/projects.json: the staged project data (23 projects, in
+  display order). src/data/projects.ts imports it and exports the
+  typed Project list, CATEGORIES, PROJECTS (stable-sorted by category
+  order), projectBySlug, projectsByCategory, neighbours, SELECTED,
+  typeLabel, stackShort and iconFor. To add a project, add one entry
+  to the JSON; add any new icon key to src/data/icons.ts first. Only
+  link to public URLs; see the rule below.
 - src/data/experience.ts: work history for the Resume page.
 - src/data/skills.ts: skill groups and spoken languages.
 - src/data/education.ts: education and certifications.
@@ -84,7 +84,7 @@ bordered note until the owner fills them in. Search for TODO in src/
 to find every gap.
 
 Rule: never link private repos. Only link to repositories and URLs
-that are public and listed in src/data/projects.ts.
+that are public and listed in src/data/projects.json.
 
 ## Deploy on Cloudflare Pages
 

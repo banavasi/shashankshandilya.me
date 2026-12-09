@@ -1,0 +1,30 @@
+---
+import Icon from "./Icon.astro";
+import { iconFor, projectHref, stackShort } from "../data/projects";
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const href = projectHref(project);
+const external = href !== undefined && href.startsWith("http");
+---
+
+{href ? (
+  <a class="prow" href={href} rel={external ? "noopener noreferrer" : undefined}>
+    <span class="ic" aria-hidden="true"><Icon name={iconFor(project)} /></span>
+    <span class="nm"><span class="t">{project.name}</span></span>
+    <span class="ds">{project.oneLiner}</span>
+    <span class="mt"><span class="yr">{project.year ?? ""}</span><span class="rl">{project.role ?? ""}</span><span class="st">{stackShort(project)}</span></span>
+    <svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17L17 7" /></svg>
+  </a>
+) : (
+  <div class="prow">
+    <span class="ic" aria-hidden="true"><Icon name={iconFor(project)} /></span>
+    <span class="nm"><span class="t">{project.name}</span></span>
+    <span class="ds">{project.oneLiner}</span>
+    <span class="mt"><span class="yr">{project.year ?? ""}</span><span class="rl">{project.role ?? ""}</span><span class="st">{stackShort(project)}</span></span>
+  </div>
+)}

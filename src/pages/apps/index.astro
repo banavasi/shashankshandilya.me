@@ -1,7 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
+import ProjectRow from "../../components/ProjectRow.astro";
 import { PROJECTS } from "../../data/projects";
-const apps = PROJECTS.filter((project) => project.category === "apps" && project.href !== undefined && project.href.startsWith("/"));
+const apps = PROJECTS.filter((project) => project.category === "apps");
 ---
 <Base title="Apps" description="Apps by Shashank Shandilya, including Intermission for iPhone.">
   <header class="page-h">
@@ -14,15 +15,7 @@ const apps = PROJECTS.filter((project) => project.category === "apps" && project
     <div class="cols" aria-hidden="true"><span></span><span>Project</span><span>What it is</span><span>Year</span><span class="rl">Role</span><span>Stack</span><span></span></div>
     <ul class="prows">
       {apps.map((app) => (
-        <li>
-          <a class="prow" href={app.href}>
-            <span class="ic" aria-hidden="true"></span>
-            <span class="nm"><span class="t">{app.name}</span></span>
-            <span class="ds">{app.description}</span>
-            <span class="mt"><span class="yr"></span><span class="rl"></span><span class="st">{app.lang ?? ""}</span></span>
-            <svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17L17 7" /></svg>
-          </a>
-        </li>
+        <li><ProjectRow project={app} /></li>
       ))}
     </ul>
   </section>

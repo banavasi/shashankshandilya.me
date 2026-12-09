@@ -2,8 +2,10 @@
 import Base from "../layouts/Base.astro";
 import Mark from "../components/Mark.astro";
 import { GITHUB_URL, SITE_NAME } from "../data/site";
-import { PROJECTS } from "../data/projects";
-const featured = PROJECTS.filter((project) => project.featured);
+import ProjectRow from "../components/ProjectRow.astro";
+import { SELECTED, projectBySlug } from "../data/projects";
+import type { Project } from "../data/projects";
+const featured = SELECTED.map((slug) => projectBySlug(slug)).filter((p): p is Project => p !== undefined);
 ---
 <Base title={SITE_NAME} description="Shashank Shandilya is a software engineer in the Phoenix area building full-stack products and agentic systems. Senior Tech Lead at Anton Intelligence." kolam={true}>
   <section class="hero">
@@ -32,25 +34,7 @@ const featured = PROJECTS.filter((project) => project.featured);
     <div class="cols" aria-hidden="true"><span></span><span>Project</span><span>What it is</span><span>Year</span><span class="rl">Role</span><span>Stack</span><span></span></div>
     <ul class="prows">
       {featured.map((project) => (
-        <li>
-          {project.href ? (
-            <a class="prow" href={project.href} rel={project.href.startsWith("http") ? "noopener noreferrer" : undefined}>
-              <span class="ic" aria-hidden="true"></span>
-              <span class="nm"><span class="t">{project.name}</span></span>
-              <span class="ds">{project.description}</span>
-              <span class="mt"><span class="yr"></span><span class="rl"></span><span class="st">{project.lang ?? ""}</span></span>
-              <svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17L17 7" /></svg>
-            </a>
-          ) : (
-            <div class="prow">
-              <span class="ic" aria-hidden="true"></span>
-              <span class="nm"><span class="t">{project.name}</span></span>
-              <span class="ds">{project.description}</span>
-              <span class="mt"><span class="yr"></span><span class="rl"></span><span class="st">{project.lang ?? ""}</span></span>
-              <span></span>
-            </div>
-          )}
-        </li>
+        <li><ProjectRow project={project} /></li>
       ))}
     </ul>
   </section>

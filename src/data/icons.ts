@@ -1,6 +1,30 @@
-import type { IconKey } from "./projects";
+export type IconKey =
+  | "phone"
+  | "music"
+  | "globe"
+  | "sparkle"
+  | "clipboard"
+  | "users"
+  | "graph"
+  | "chart"
+  | "mic"
+  | "terminal"
+  | "plug"
+  | "keyboard"
+  | "bolt"
+  | "download"
+  | "shield"
+  | "mail"
+  | "layers"
+  | "box"
+  | "cap"
+  | "route"
+  | "loop"
+  | "gear";
 
 export const ICONS: Record<IconKey, string> = {
+  loop: '<path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h3M19 12h3M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
   phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
   music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
   globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/>',

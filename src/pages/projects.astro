@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import ProjectRow from "../components/ProjectRow.astro";
 import { CATEGORIES, PROJECTS } from "../data/projects";
 import { GITHUB_URL } from "../data/site";
 ---
@@ -19,25 +20,7 @@ import { GITHUB_URL } from "../data/site";
         <div class="cat-h"><h2 id={`cat-${category.id}`}>{category.title}</h2><span class="n">{String(PROJECTS.filter((p) => p.category === category.id).length).padStart(2, "0")}</span><p>{category.blurb}</p></div>
         <ul class="prows">
           {PROJECTS.filter((project) => project.category === category.id).map((project) => (
-            <li>
-              {project.href ? (
-                <a class="prow" href={project.href} rel={project.href.startsWith("http") ? "noopener noreferrer" : undefined}>
-                  <span class="ic" aria-hidden="true"></span>
-                  <span class="nm"><span class="t">{project.name}</span></span>
-                  <span class="ds">{project.description}</span>
-                  <span class="mt"><span class="yr"></span><span class="rl"></span><span class="st">{project.lang ?? ""}</span></span>
-                  <svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17L17 7" /></svg>
-                </a>
-              ) : (
-                <div class="prow">
-                  <span class="ic" aria-hidden="true"></span>
-                  <span class="nm"><span class="t">{project.name}</span></span>
-                  <span class="ds">{project.description}</span>
-                  <span class="mt"><span class="yr"></span><span class="rl"></span><span class="st">{project.lang ?? ""}</span></span>
-                  <span></span>
-                </div>
-              )}
-            </li>
+            <li><ProjectRow project={project} /></li>
           ))}
         </ul>
       </section>
