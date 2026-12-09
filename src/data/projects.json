@@ -318,12 +318,12 @@
   "sketches": []
  },
  {
-  "slug": "sia",
-  "name": "Sia (OneOrigin AI platform)",
+  "slug": "agentic-ai-platform",
+  "name": "Agentic AI platform",
   "category": "ai",
   "featured": false,
-  "oneLiner": "OneOrigin's agentic AI engine for multi-agent workflows, GraphRAG knowledge extraction and document intelligence.",
-  "org": "OneOrigin",
+  "oneLiner": "An agentic AI engine for multi-agent workflows, GraphRAG knowledge extraction and document intelligence, built at a higher-ed SaaS company.",
+  "org": null,
   "status": "Company product",
   "stack": [
    "LangChain",
@@ -341,14 +341,12 @@
    "last": null
   },
   "year": null,
-  "links": {
-   "live": "https://www.oneorigin.us/"
-  },
+  "links": {},
   "companyWork": true,
   "publicRepo": false,
   "problem": null,
   "built": [
-   "Led development of Sia, OneOrigin's unified AI engine that powers multiple internal applications: workflow automation, intelligent document processing, real-time data analysis.",
+   "Led development of a unified AI engine that powers multiple internal applications: workflow automation, intelligent document processing, real-time data analysis.",
    "Architected agentic solutions on top of it with LangChain/LangGraph, CrewAI and custom frameworks."
   ],
   "how": [],
@@ -357,11 +355,11 @@
   "diagrams": [
    {
     "name": "architecture",
-    "title": "Sia: high-level flow",
+    "title": "Agentic AI platform: high-level flow",
     "caption": "Illustrative high-level sketch drawn from the public product description, not an internal architecture.",
     "illustrative": true,
-    "light": "/diagrams/sia/architecture-light.svg",
-    "dark": "/diagrams/sia/architecture-dark.svg",
+    "light": "/diagrams/agentic-ai-platform/architecture-light.svg",
+    "dark": "/diagrams/agentic-ai-platform/architecture-dark.svg",
     "width": 1030,
     "height": 142
    }
@@ -374,10 +372,10 @@
   "category": "ai",
   "featured": false,
   "oneLiner": "Agentic co-pilot for transcript evaluation and credit-transfer automation, where specialised agents parse documents, match credits and validate transfers.",
-  "org": "OneOrigin",
+  "org": null,
   "status": "Company product",
   "stack": [
-   "Agents on Sia"
+   "Agents on the agentic AI platform"
   ],
   "features": [],
   "role": "Technical Lead",
@@ -393,7 +391,7 @@
   "publicRepo": false,
   "problem": null,
   "built": [
-   "AI-powered co-pilot for transcript evaluation and credit-transfer automation, part of OneOrigin's EdTech platform; integrates with major CRM and student information systems."
+   "AI-powered co-pilot for transcript evaluation and credit-transfer automation, part of a higher-ed SaaS company's EdTech platform; integrates with major CRM and student information systems."
   ],
   "how": [],
   "outcome": null,
@@ -418,7 +416,7 @@
   "category": "ai",
   "featured": false,
   "oneLiner": "Agentic recruitment platform: agents screen candidates, schedule interviews, handle voice calls and transcripts, and score qualifications.",
-  "org": "OneOrigin",
+  "org": null,
   "status": "Company product",
   "stack": [],
   "features": [],
@@ -460,7 +458,7 @@
   "category": "ai",
   "featured": false,
   "oneLiner": "GraphRAG database MVP with hybrid vector and graph search, built with FastAPI, PostgreSQL 16 and Apache AGE, with 49+ API endpoints, multi-user RBAC and cost tracking.",
-  "org": "OneOrigin (README: 'for OneOrigin')",
+  "org": null,
   "status": "MVP, not updated since Dec 2025",
   "stack": [
    "Python 3.13",
@@ -490,7 +488,7 @@
   "links": {},
   "companyWork": false,
   "publicRepo": false,
-  "problem": "Replace Supabase with a database that has hybrid vector and graph search for OneOrigin.",
+  "problem": "Replace Supabase with a database that has hybrid vector and graph search.",
   "built": [
    "FastAPI backend with JWT auth, document upload and management, chunking and 1536-dim embeddings, vector search, graph layer with entity extraction, hybrid search, RBAC and admin controls, admin settings (AI models), cost tracking and Apache AGE Cypher queries: 49+ endpoints in 10 features.",
    "React admin frontend (TanStack Start)."
@@ -1198,7 +1196,7 @@
   "category": "edu",
   "featured": false,
   "oneLiner": "Undergraduate admissions application front end built with Vue 3 and Bootstrap 5, with form validation, internationalization and analytics.",
-  "org": "OneOrigin for ASU",
+  "org": "ASU",
   "status": "Live (apply.apps.asu.edu)",
   "stack": [
    "Vue 3",
@@ -1247,7 +1245,7 @@
   "category": "edu",
   "featured": false,
   "oneLiner": "Web work for the ASU and Starbucks program that offers eligible Starbucks partners their first bachelor's degree online.",
-  "org": "OneOrigin for ASU",
+  "org": "ASU",
   "status": "Live (starbucks.asu.edu)",
   "stack": [],
   "features": [],
@@ -1288,7 +1286,7 @@
   "category": "edu",
   "featured": false,
   "oneLiner": "Web work for the ASU and Uber program that offers eligible Uber drivers and their family members online degrees.",
-  "org": "OneOrigin for ASU",
+  "org": "ASU",
   "status": "Live (uber.asu.edu)",
   "stack": [],
   "features": [],
@@ -1329,7 +1327,7 @@
   "category": "edu",
   "featured": false,
   "oneLiner": "Full-stack internal ASU application connecting students with teaching and research assistants: applications, assignments and payroll.",
-  "org": "OneOrigin for ASU",
+  "org": "ASU",
   "status": "Internal",
   "stack": [],
   "features": [],

@@ -9,7 +9,7 @@ const grouped = projectsByCategory();
   <header class="page-h">
     <p class="meta up">{PROJECTS.length} projects &middot; {CATEGORIES.length} categories</p>
     <h1>Projects</h1>
-    <p class="lede">Apps, agentic systems, developer tools and the platforms behind them. Work done at OneOrigin is tagged.</p>
+    <p class="lede">Apps, agentic systems, developer tools and the platforms behind them.</p>
     <p class="legend">Year = first commit or start year where known. An em dash means the year is not published.</p>
     <nav class="jump" aria-label="Categories">
       {grouped.map(({ category, projects }) => <a href={`#${category.id}`}>{category.title} <span>{projects.length}</span></a>)}
