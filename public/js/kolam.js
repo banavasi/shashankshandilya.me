@@ -54,7 +54,8 @@
     x.beginPath(); x.arc(t.x, t.y, b ? 3 : 1.5 + rnd() * 1.4, 0, 2 * PI); rnd() < .72 || b ? x.fill() : x.stroke();
   }
   function step() { const o = ws; ws = []; ws = o.filter(tick).concat(ws); return ws.length > 0; } // children pushed during tick land in the fresh array
-  function run() { if (vis && !document.hidden) { step(); step(); } if (ws.length) raf = requestAnimationFrame(run); }
+  let lt = 0; const SLOW = 110; // ms per growth step (was 2 steps/frame, about 13x faster)
+  function run(n) { if (vis && !document.hidden && n - lt >= SLOW) { lt = n; step(); } if (ws.length) raf = requestAnimationFrame(run); }
   function draw(anim) { setup(); if (anim && !still) raf = requestAnimationFrame(run); else for (let i = 0; i < 9e3 && step(); i++); }
   draw(true);
   let to; addEventListener("resize", () => { clearTimeout(to); to = setTimeout(() => draw(false), 200); });
