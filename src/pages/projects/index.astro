@@ -1,31 +1,32 @@
 ---
 import Base from "../../layouts/Base.astro";
 import ProjectRow from "../../components/ProjectRow.astro";
-import { CATEGORIES, PROJECTS } from "../../data/projects";
-import { GITHUB_URL } from "../../data/site";
+import { CATEGORIES, PROJECTS, projectsByCategory } from "../../data/projects";
+
+const grouped = projectsByCategory();
 ---
-<Base title="Projects" description="Apps, open-source tools, AI systems and platforms Shashank Shandilya has built and maintained." preview={true}>
+<Base title="Projects" description="Apps, AI systems, developer tools, platforms and UI libraries Shashank Shandilya has built and maintained." preview={true}>
   <header class="page-h">
     <p class="meta up">{PROJECTS.length} projects &middot; {CATEGORIES.length} categories</p>
     <h1>Projects</h1>
-    <p class="lede">Things I&rsquo;ve built, maintained or shipped: apps, open-source tools, AI systems and client platforms. Public code is on GitHub.</p>
-    <nav class="jump" aria-label="Project categories">
-      {CATEGORIES.map((category) => <a href={`#cat-${category.id}`}>{category.title} <span>{PROJECTS.filter((p) => p.category === category.id).length}</span></a>)}
+    <p class="lede">Apps, agentic systems, developer tools and the platforms behind them. Work done at OneOrigin is tagged.</p>
+    <p class="legend">Year = first commit or start year where known. An em dash means the year is not published.</p>
+    <nav class="jump" aria-label="Categories">
+      {grouped.map(({ category, projects }) => <a href={`#${category.id}`}>{category.title} <span>{projects.length}</span></a>)}
     </nav>
   </header>
   <div class="plist">
     <div class="cols" aria-hidden="true"><span></span><span>Project</span><span>What it is</span><span>Year</span><span class="rl">Role</span><span>Stack</span><span></span></div>
-    {CATEGORIES.map((category) => (
-      <section aria-labelledby={`cat-${category.id}`}>
-        <div class="cat-h"><h2 id={`cat-${category.id}`}>{category.title}</h2><span class="n">{String(PROJECTS.filter((p) => p.category === category.id).length).padStart(2, "0")}</span><p>{category.blurb}</p></div>
+    {grouped.map(({ category, projects }) => (
+      <section id={category.id} aria-labelledby={`h-${category.id}`}>
+        <div class="cat-h"><h2 id={`h-${category.id}`}>{category.title}</h2><span class="n">{String(projects.length).padStart(2, "0")}</span><p>{category.blurb}</p></div>
         <ul class="prows">
-          {PROJECTS.filter((project) => project.category === category.id).map((project) => (
+          {projects.map((project) => (
             <li><ProjectRow project={project} /></li>
           ))}
         </ul>
       </section>
     ))}
   </div>
-  <p class="legend">More on GitHub: <a href={GITHUB_URL} rel="noopener noreferrer">github.com/banavasi</a></p>
   <div class="pv" aria-hidden="true"></div>
 </Base>

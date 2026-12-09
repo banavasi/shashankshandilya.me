@@ -21,4 +21,5 @@
     r.addEventListener("blur", hide);
   });
   addEventListener("scroll", hide, { passive: true });
+  addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
 })();

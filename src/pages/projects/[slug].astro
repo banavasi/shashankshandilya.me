@@ -26,7 +26,7 @@ const isExternal = (href: string) => href.startsWith("http");
 ---
 
 <Base title={project.name} description={project.oneLiner}>
-  <p class="crumbs"><a href="/projects/">Projects</a> / {category ? <a href={`/projects/#cat-${category.id}`}>{category.title}</a> : null}</p>
+  <p class="crumbs"><a href="/projects/">Projects</a> / {category ? <a href={`/projects/#${category.id}`}>{category.title}</a> : null}</p>
   <section class="ph-hero">
     <div>
       <span class="ic"><Icon name={iconFor(project)} size={24} /></span>

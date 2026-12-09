@@ -106,7 +106,7 @@ html.dark .btn.primary:hover{color:#0E0E0E}
 .page-h .lede{color:var(--muted)}
 .jump{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:var(--s5)}
 .jump a{font:500 var(--fs-meta)/1 var(--font-mono);color:var(--muted);text-decoration:none;display:inline-flex;gap:6px;align-items:center;min-height:32px}
-.jump a span{color:var(--muted)}
+.jump a span{color:var(--faint)}
 .jump a:hover{color:var(--text)}
 /* dense project list */
 .plist{--cols:20px minmax(200px,300px) minmax(0,1fr) 44px 84px 150px 16px}
