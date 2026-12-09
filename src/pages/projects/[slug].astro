@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import ProductPage from "../../components/ProductPage.astro";
 import { PROJECTS } from "../../data/projects";
+import { DEFAULT_DESCRIPTION } from "../../data/site";
 import type { Project } from "../../data/projects";
 
 export function getStaticPaths() {
@@ -13,8 +14,10 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const oneLiner = project.oneLiner.trim();
+const description = oneLiner.length < 50 ? DEFAULT_DESCRIPTION : oneLiner.length > 158 ? oneLiner.slice(0, 158).trimEnd() : oneLiner;
 ---
 
-<Base title={`${project.name} \u00B7 Projects`} description={project.oneLiner}>
+<Base title={`${project.name} \u00B7 Projects`} description={description}>
   <ProductPage project={project} />
 </Base>

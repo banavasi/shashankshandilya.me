@@ -10,9 +10,10 @@ interface Props {
   image?: string;
   pageType?: string;
   traceClear?: string;
+  extraScripts?: string[];
 }
 
-const { title, description = DEFAULT_DESCRIPTION, image = "/og.png", pageType = "website", traceClear = "main" } = Astro.props;
+const { title, description = DEFAULT_DESCRIPTION, image = "/og.png", pageType = "website", traceClear = "main", extraScripts = [] } = Astro.props;
 const site = Astro.site ?? new URL(SITE_URL);
 const canonical = new URL(Astro.url.pathname, site);
 const ogImage = new URL(image, site);
@@ -64,5 +65,6 @@ const personLd = PERSON_LD;
     <script is:inline src="/js/sky.js?v=3d091209" defer></script>
     <script is:inline src="/js/traces-grow.js?v=3d091209" defer></script>
     <script is:inline src="/js/mark.js?v=3d091209" defer></script>
+    {extraScripts.map((name) => <script is:inline src={`/js/${name}?v=3d091209`} defer></script>)}
   </body>
 </html>
