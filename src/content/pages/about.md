@@ -5,40 +5,18 @@ description: "About Shashank Shandilya, software engineer in the Phoenix area, A
 
 ## Hello
 
-Shashank Shandilya is a software engineer based in the Phoenix area, Arizona, USA.
+I'm Shashank Shandilya, a software engineer in the Phoenix area, Arizona. I build full-stack products and agentic systems, from interfaces and APIs to data pipelines and multi-agent orchestration.
 
-He is a Senior Tech Lead at Anton Intelligence, where he leads 5 engineers on an AI model in the pharma sector. He started that role in about August 2026.
+I'm a Senior Tech Lead at Anton Intelligence, where I lead 5 engineers on an AI model in the pharma sector. I started there in about August 2026.
 
-Before that, he was a software engineer at OneOrigin from June 2017 to about August 2026.
+Before that I spent about nine years at OneOrigin (June 2017 to about August 2026), growing from UI developer to Full-Stack & Agentic Systems Solution Architect. There I built enterprise platforms, led distributed teams and architected agentic AI solutions on OneOrigin's Sia platform, including a transcript-evaluation co-pilot and a recruitment platform.
 
-His projects are on GitHub, including Intermission, an iPhone app to track movies and series.
+## How I work
 
-<div class="note">
+I like to build full-stack systems with structural clarity: clean service boundaries, observable orchestration and reliable guardrails for autonomous agents. The result is software that is fast to evolve, resilient in production and aligned with real customer workflows.
 
-TODO: add personal story
+## Elsewhere
 
-</div>
+I publish small tools and experiments on <a href="https://github.com/banavasi" rel="noopener noreferrer">GitHub</a>, and I'm building <a href="/apps/intermission/">Intermission</a>, an iPhone app for tracking movies and series. You can find everything I've worked on on the <a href="/projects/">projects page</a>.
 
-<div class="note">
-
-TODO: add interests
-
-</div>
-
-## Photo
-
-<div class="note">
-
-TODO: add photo
-
-</div>
-
-## Contact
-
-<div class="note">
-
-TODO: add contact email
-
-</div>
-
-You can also find him on <a href="https://github.com/banavasi" rel="noopener noreferrer">GitHub</a>.
+[//]: # (TODO: personal story and interests, owner to provide)

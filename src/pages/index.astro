@@ -1,12 +1,14 @@
 ---
-import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Badge from "../components/Badge.astro";
-import { GITHUB_URL, SITE_NAME, isPublicRepoUrl } from "../data/site";
+import Icon from "../components/Icon.astro";
+import { GITHUB_URL, SITE_NAME } from "../data/site";
+import { PROJECTS } from "../data/projects";
 
-const apps = (await getCollection("apps")).sort((a, b) => a.data.order - b.data.order);
-const featured = apps.find((a) => a.id === "intermission") ?? apps[0];
+const featured = PROJECTS.filter((project) => project.featured);
+const isExternal = (href: string) => href.startsWith("http");
 ---
+
 <Base title={SITE_NAME} description="Shashank Shandilya - Software engineer in the Phoenix area. Senior Tech Lead at Anton Intelligence. Apps including Intermission.">
   <div class="container">
     <section class="hero">
@@ -16,28 +18,30 @@ const featured = apps.find((a) => a.id === "intermission") ?? apps[0];
       <p class="hero-tagline">Senior Tech Lead at Anton Intelligence, leading 5 engineers on an AI model in the pharma sector.</p>
       <p class="hero-copy">Shashank Shandilya is a software engineer based in the Phoenix area, Arizona. He is a Senior Tech Lead at Anton Intelligence, leading 5 engineers on an AI model in the pharma sector, after working as a software engineer at OneOrigin from June 2017 to about August 2026.</p>
       <p class="hero-actions">
-        <a class="btn" href="/apps/">Apps</a>
+        <a class="btn" href="/projects/">Projects</a>
         <a class="btn" href="/resume/">Resume</a>
         <a class="btn" href="/about/">About</a>
         <a class="btn" href={GITHUB_URL} rel="noopener noreferrer">GitHub</a>
       </p>
     </section>
 
-    {featured && (
     <section class="section" aria-labelledby="featured-heading">
-      <h2 id="featured-heading">Featured app</h2>
-      <article class="card featured">
-        {featured.data.status.startsWith("TODO:") ? <div class="note"><p>{featured.data.status}</p></div> : <Badge>{featured.data.status}</Badge>}
-        <h3 class="card-h"><a href={featured.data.pagePath ?? "/apps/"}>{featured.data.title}</a></h3>
-        <p>{featured.data.tagline}</p>
-        <p>{featured.data.description}</p>
-        <p class="row">
-          {featured.data.pagePath && <a class="btn" href={featured.data.pagePath}>View app</a>}
-          {isPublicRepoUrl(featured.data.repoUrl) && <a class="btn" href={featured.data.repoUrl} rel="noopener noreferrer">GitHub repo</a>}
-        </p>
-      </article>
+      <h2 id="featured-heading">Featured</h2>
+      <div class="featured-list">
+        {featured.map((project) => (
+          <article class="card featured">
+            <p class="icon"><Icon name={project.icon} size={24} /></p>
+            {project.status && <p><Badge>{project.status}</Badge></p>}
+            <h3 class="card-h">{project.href && !isExternal(project.href) ? <a href={project.href}>{project.name}</a> : project.name}</h3>
+            <p>{project.description}</p>
+            <p class="row">
+              {project.lang && <span class="tag">{project.lang}</span>}
+              {project.href && <a class="card-link" href={project.href} rel={isExternal(project.href) ? "noopener noreferrer" : undefined}>{project.linkLabel ?? "View"} &rarr;</a>}
+            </p>
+          </article>
+        ))}
+      </div>
     </section>
-    )}
 
     <section class="section" aria-labelledby="currently-heading">
       <h2 id="currently-heading">Currently</h2>
@@ -55,9 +59,12 @@ const featured = apps.find((a) => a.id === "intermission") ?? apps[0];
 .hero-role{font-size:var(--font-size-lg);font-weight:600;margin-bottom:var(--space-3)}
 .hero-tagline{font-size:var(--font-size-lg);margin-bottom:var(--space-4)}
 .hero-copy{max-width:60ch;margin-bottom:var(--space-6)}
-.hero-actions,.row{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+.hero-actions,.row{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}
 .section{margin-bottom:var(--space-7)}
 .section>h2{margin-bottom:var(--space-5)}
 .card-h{margin-block:var(--space-3)}
 .featured p{margin-bottom:var(--space-3)}
+.featured-list{display:grid;gap:var(--space-5)}
+.icon{color:var(--muted)}
+.card-link{display:inline-flex;align-items:center;min-height:44px;padding:var(--space-1) 0}
 </style>

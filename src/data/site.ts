@@ -4,7 +4,7 @@ export const TAGLINE = "Software engineer building full-stack products and agent
 export const GITHUB_URL = "https://github.com/banavasi";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/shashank-shandilya-v/";
 export const CONTACT_EMAIL = "contact@shashankshandilya.me";
-// TODO: add resume PDF and set RESUME_PDF_URL
+// TODO: set when a current resume PDF exists (the old PDF on the previous site is outdated: it still says OneOrigin 2025-Present)
 export const RESUME_PDF_URL = "";
 export const LOCATION = "Phoenix area, Arizona, USA";
 

@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Badge from "../components/Badge.astro";
+import Icon from "../components/Icon.astro";
+import { CATEGORIES, PROJECTS } from "../data/projects";
+
+const isExternal = (href: string) => href.startsWith("http");
+---
+
+<Base title="Projects" description="Projects by Shashank Shandilya: apps, AI and agentic systems, developer tools, platforms and education platforms.">
+  <div class="container-wide">
+    <PageHeader title="Projects" lede="Things I have built and worked on." />
+    {CATEGORIES.map((category) => (
+      <section class="section" aria-labelledby={`cat-${category.id}`}>
+        <h2 id={`cat-${category.id}`}>{category.title}</h2>
+        <p class="blurb">{category.blurb}</p>
+        <div class="grid">
+          {PROJECTS.filter((project) => project.category === category.id).map((project) => (
+            <article class="card">
+              <p class="icon"><Icon name={project.icon} size={24} /></p>
+              {project.status && <p><Badge>{project.status}</Badge></p>}
+              <h3 class="card-title">{project.name}</h3>
+              <p>{project.description}</p>
+              <p class="meta">
+                {project.lang && <span class="tag">{project.lang}</span>}
+                {project.href && (
+                  <a class="card-link" href={project.href} rel={isExternal(project.href) ? "noopener noreferrer" : undefined}>{project.linkLabel ?? "View"} &rarr;</a>
+                )}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>
+<style>
+.section{margin-bottom:var(--space-8)}
+.section>h2{margin-bottom:var(--space-3)}
+.blurb{color:var(--muted);margin-bottom:var(--space-6)}
+.card-title{margin-block:var(--space-3)}
+.icon{color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;margin-top:var(--space-4)}
+.card-link{display:inline-flex;align-items:center;min-height:44px;padding:var(--space-1) 0}
+.card>*+*{margin-top:var(--space-3)}
+</style>

@@ -1,63 +1,73 @@
 ---
-import { getCollection, render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
-import TodoNote from "../components/TodoNote.astro";
-import { GITHUB_URL, LOCATION, RESUME_PDF_URL, SITE_NAME } from "../data/site";
-
-const jobs = (await getCollection("experience")).sort((a, b) => a.data.order - b.data.order);
-const rendered = [];
-for (const job of jobs) { const { Content } = await render(job); rendered.push({ job, Content }); }
-const pages = await getCollection("pages");
-const skillsEntry = pages.find((e) => e.id === "skills" || e.id === "skills.md");
-const educationEntry = pages.find((e) => e.id === "education" || e.id === "education.md");
-const SkillsContent = skillsEntry ? (await render(skillsEntry)).Content : null;
-const EducationContent = educationEntry ? (await render(educationEntry)).Content : null;
+import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, LOCATION, RESUME_PDF_URL, SITE_NAME } from "../data/site";
+import { EXPERIENCE } from "../data/experience";
+import { SKILLS, SPOKEN_LANGUAGES } from "../data/skills";
+import { CERTIFICATIONS, EDUCATION } from "../data/education";
 ---
+
 <Base title="Resume" description="Resume of Shashank Shandilya, Senior Tech Lead at Anton Intelligence and software engineer in the Phoenix area.">
   <div class="container resume">
     <PageHeader title="Resume" lede="Software engineer in the Phoenix area, Arizona." />
     <section class="card header-card" aria-labelledby="resume-name">
       <h2 id="resume-name">{SITE_NAME}</h2>
       <p>{LOCATION}</p>
-      <p><a href={GITHUB_URL} rel="noopener noreferrer">GitHub: github.com/banavasi</a></p>
-      <TodoNote><p>TODO: add contact email</p></TodoNote>
-      <p class="no-print hint">Use your browser&rsquo;s Print (Save as PDF)</p>
+      <p><a href={GITHUB_URL} rel="noopener noreferrer">GitHub</a> &middot; <a href={LINKEDIN_URL} rel="noopener noreferrer">LinkedIn</a> &middot; <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
       {RESUME_PDF_URL ? (
         <p class="no-print"><a class="btn" href={RESUME_PDF_URL} rel="noopener noreferrer">Download PDF</a></p>
       ) : (
-        <>
-          <p class="no-print muted">A PDF version is coming soon. For now use your browser&rsquo;s Print / Save as PDF.</p>
-          <TodoNote><p>TODO: add resume PDF and set RESUME_PDF_URL</p></TodoNote>
-        </>
+        <p class="no-print muted">A PDF version is coming soon. For now use your browser&rsquo;s Print / Save as PDF.</p>
       )}
-    </section>
-
-    <section class="resume-section" aria-labelledby="summary-heading">
-      <h2 id="summary-heading">Summary</h2>
-      <TodoNote><p>TODO: add professional summary</p></TodoNote>
     </section>
 
     <section class="resume-section" aria-labelledby="experience-heading">
       <h2 id="experience-heading">Experience</h2>
-      {rendered.map(({ job, Content }) => (
+      {EXPERIENCE.map((job) => (
         <article class="card job">
-          <h3>{job.data.role} &middot; {job.data.company}</h3>
-          <p class="dates">{job.data.start} &ndash; {job.data.end}</p>
-          {job.data.location && <p>{job.data.location}</p>}
-          <div class="prose"><Content /></div>
+          <h3>{job.role} &middot; {job.company}</h3>
+          <p class="dates">{job.start} &ndash; {job.end}</p>
+          {job.summary && <p>{job.summary}</p>}
+          {job.highlights && (
+            <ul>
+              {job.highlights.map((item) => <li>{item}</li>)}
+            </ul>
+          )}
         </article>
       ))}
     </section>
 
     <section class="resume-section" aria-labelledby="skills-heading">
       <h2 id="skills-heading">Skills</h2>
-      {SkillsContent ? <div class="prose"><SkillsContent /></div> : <TodoNote><p>TODO: add skills list</p></TodoNote>}
+      {SKILLS.map((group) => (
+        <div class="skill-group">
+          <h3>{group.group}</h3>
+          <p>{group.items.join(", ")}</p>
+        </div>
+      ))}
+      <div class="skill-group">
+        <h3>Spoken languages</h3>
+        <p>{SPOKEN_LANGUAGES.join(", ")}</p>
+      </div>
     </section>
 
     <section class="resume-section" aria-labelledby="education-heading">
       <h2 id="education-heading">Education</h2>
-      {EducationContent ? <div class="prose"><EducationContent /></div> : <TodoNote><p>TODO: add education details</p></TodoNote>}
+      {EDUCATION.map((item) => (
+        <article class="card job">
+          <h3>{item.title}</h3>
+          <p>{item.place}</p>
+          <p class="dates">{item.period}</p>
+        </article>
+      ))}
+      <h3 class="cert-heading">Certifications</h3>
+      {CERTIFICATIONS.map((item) => (
+        <article class="card job">
+          <h3>{item.title}</h3>
+          <p>{item.issuer}</p>
+          <p class="dates">{item.period}</p>
+        </article>
+      ))}
     </section>
   </div>
 </Base>
@@ -67,7 +77,12 @@ const EducationContent = educationEntry ? (await render(educationEntry)).Content
 .resume-section{margin-bottom:var(--space-7)}
 .resume-section>h2{margin-bottom:var(--space-5)}
 .dates{font-family:var(--font-mono);font-size:var(--font-size-sm);color:var(--muted)}
-.job .prose{margin-top:var(--space-3)}
+.job>*+*{margin-top:var(--space-3)}
+.job ul{padding-left:var(--space-6)}
+.job li+li{margin-top:var(--space-2)}
+.skill-group{margin-bottom:var(--space-5)}
+.skill-group h3{margin-bottom:var(--space-2)}
+.cert-heading{margin-block:var(--space-6) var(--space-5)}
 @media print{
   .resume{font-size:11pt}
   .card,.btn,.note{box-shadow:none;background:#fff;color:#000}
