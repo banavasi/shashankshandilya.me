@@ -6,7 +6,7 @@ import Diagram from "./Diagram.astro";
 import PrevNext from "./PrevNext.astro";
 import Trace from "./Trace.astro";
 import { CATEGORIES, ledgerNo, neighbours } from "../data/projects";
-import type { Project } from "../data/projects";
+import type { Project, ProjectImage } from "../data/projects";
 
 interface Props {
   project: Project;
@@ -29,9 +29,11 @@ const linkItems = [
   project.links.appStore ? { href: project.links.appStore, label: "App Store", primary: false } : null,
 ].filter((item): item is { href: string; label: string; primary: boolean } => item !== null);
 
-const heroIndex = project.images.findIndex(
-  (image) => image.kind === "real-live-site" || (image.kind === "real" && image.caption !== "App icon"),
-);
+const isPlaceholderShot = (image: ProjectImage): boolean =>
+  image.kind === "real-live-site" || (image.kind === "real" && image.caption !== "App icon");
+const shotAlt = (image: ProjectImage): string => (isPlaceholderShot(image) ? "SCREENSHOT PLACEHOLDER" : image.caption);
+
+const heroIndex = project.images.findIndex((image) => isPlaceholderShot(image));
 const heroImage = heroIndex >= 0 ? project.images[heroIndex] : undefined;
 const galleryImages = project.images.filter((_, index) => index !== heroIndex);
 const hasGallery = galleryImages.length > 0 || project.sketches.length > 0;
@@ -73,10 +75,9 @@ const sectionNumber = (id: string) => {
 
 {heroImage ? (
   <figure class="fig hero-fig">
-    <img src={heroImage.src} width={heroImage.width} height={heroImage.height} alt={heroImage.caption} loading="eager" decoding="async" />
+    <img src={heroImage.src} width={heroImage.width} height={heroImage.height} alt={shotAlt(heroImage)} loading="eager" decoding="async" />
     <figcaption>
-      <span>{heroImage.caption}</span>
-      {heroImage.kind === "real-live-site" ? <span class="badge-live">SCREENSHOT PLACEHOLDER</span> : null}
+      {isPlaceholderShot(heroImage) ? <span class="badge-live">SCREENSHOT PLACEHOLDER</span> : <span>{heroImage.caption}</span>}
     </figcaption>
   </figure>
 ) : null}
@@ -140,10 +141,9 @@ const sectionNumber = (id: string) => {
           <h2 id="h-gallery"><span class="n">{sectionNumber("gallery")}</span>Gallery</h2>
           {galleryImages.map((image) => (
             <figure class="fig">
-              <img src={image.src} width={image.width} height={image.height} alt={image.caption} loading="lazy" decoding="async" />
+              <img src={image.src} width={image.width} height={image.height} alt={shotAlt(image)} loading="lazy" decoding="async" />
               <figcaption>
-                <span>{image.caption}</span>
-                {image.kind === "real-live-site" ? <span class="badge-live">SCREENSHOT PLACEHOLDER</span> : null}
+                {isPlaceholderShot(image) ? <span class="badge-live">SCREENSHOT PLACEHOLDER</span> : <span>{image.caption}</span>}
               </figcaption>
             </figure>
           ))}
