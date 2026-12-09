@@ -1,68 +1,142 @@
-/* Kolam tree (v3): an organic, tapering hairline tree that grows in from the page edges and corners.
-   Recursive forks, small leaf dots, an occasional madder bud. Stays out of the content column.
-   Vanilla canvas, no deps. Runs only while growing and while the tab is visible; no idle rAF.
-   Markup: <canvas class="kolam" aria-hidden="true" data-clear="main"></canvas> (data-clear = element whose box stays clear). */
+/* Tree art: delicate plum-style twigs that grow one twig at a time from the page edges and corners.
+   Technique adapted from ArtPlum.vue in antfu/antfu.me (MIT License, (c) Anthony Fu):
+   https://github.com/antfu/antfu.me/blob/main/src/components/ArtPlum.vue
+   A queue of pending steps; every frame takes the whole previous queue and runs each step, and each
+   step has a 50% chance to wait for a later frame (organic, uneven growth). A step draws one short
+   segment (up to ~6px) and may split into a left and a right twig, each turned by up to 15 degrees.
+   Plain JS, no deps.
+   Kept from this site: the --art-line colour, the clear text column (data-clear, default "main"),
+   dark mode, and reduced motion (a finished, random static frame). Twigs start on the outer edges and
+   in the corners and fade out before the text column. ?seed=n repeats a layout; ?static draws it at once.
+   Markup: <canvas class="kolam" aria-hidden="true" data-clear="main"></canvas> */
 (() => {
   const c = document.querySelector("canvas.kolam");
   if (!c || !c.getContext) return;
   const x = c.getContext("2d"), de = document.documentElement, q = new URLSearchParams(location.search);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches || q.has("static");
-  const seed0 = +(q.get("seed") || (Math.random() * 1e9) | 0), PI = Math.PI;
-  let W, H, A, B, rnd, ws, n, max, raf, vis = 1, ink, bud;
+  const seedParam = q.get("seed");
+  const seed0 = seedParam !== null && seedParam !== "" ? (+seedParam >>> 0) : ((Math.random() * 4294967296) >>> 0);
+  const PI = Math.PI, R15 = PI / 12;
+  let W, H, A, B, rnd, steps, prev, raf = 0, last = 0, segs = 0, budget = 0, ink, dpr = 1;
   const prng = s => () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
   const css = k => getComputedStyle(de).getPropertyValue(k).trim();
-  function setup() {
-    cancelAnimationFrame(raf);
-    const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
-    c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H);
-    const e = document.querySelector(c.dataset.clear || "main"), r = e.getBoundingClientRect(), s = getComputedStyle(e), m = W < 720 ? 3 : 10;
-    A = r.left + (parseFloat(s.paddingLeft) || 0) - m; B = r.right - (parseFloat(s.paddingRight) || 0) + m; // content column stays clear
-    if (W < 720 && !c.dataset.clear) { A = 100; B = W - 100; } // phones: small trees hug the edges (canvas is dimmed in CSS)
-    rnd = prng(seed0); n = 0; ink = css("--art-line"); bud = css("--art-dot");
-    max = Math.max(900, (H * (Math.max(A, 0) + Math.max(W - B, 0)) / 38) | 0); // segment budget scales with free margin
-    x.lineCap = "round"; ws = [];
-    const T = (px, py, a, life, w, g) => ws.push({ x: px, y: py, a, life, w, g, d: 0, cd: 8 + rnd() * 10 });
-    const side = (ex, dir, free) => { // dir +1 = left margin, -1 = right margin; every load picks new roots
-      if (free < 24) return; const f = a => dir > 0 ? a : PI - a, L = W < 720 ? .5 : 1, up = -PI / 2, dn = PI / 2;
-      const k = 2 + (rnd() * 4) | 0; // 2 to 5 trees per side
+  const STEP_MS = 1000 / 40;  // plum runs its queue at about 40 frames a second
+  const DEFER = 0.5;          // plum: 50% chance a pending step waits for the next frame
+  const PER_TICK = 11;         // max steps drawn per frame, tuned so a full tree finishes in about 8-14 s
+  const SEG = 6;              // plum: segment length is random up to 6px
+  const MIN_BRANCH = 30;      // plum: branch rate 0.8 for the first 30 segments, then 0.5
+
+  // distance from the text column for a point in a side margin (0 at the column edge, 1 at the screen edge)
+  function edgeFrac(px) {
+    if (px <= A) return A > 0 ? Math.max(0, (A - px) / A) : 0;
+    if (px >= B) return W - B > 0 ? Math.max(0, (px - B) / (W - B)) : 0;
+    return 0;
+  }
+
+  function roots() {
+    const phone = W < 720;
+    const add = (px, py, a) => { const counter = { value: 0 }; steps.push(() => step(px, py, a, counter)); };
+    // side edges: set off up or down the margin, leaning a little inward (left edge inward = angle 0, right edge inward = PI)
+    for (const side of ["L", "R"]) {
+      const ex = side === "L" ? -3 : W + 3;
+      const k = phone ? 2 : 2 + ((rnd() * 2) | 0);           // 2-3 roots per side on desktop
       for (let i = 0; i < k; i++) {
-        const r = rnd(), life = (40 + rnd() * 260) * L, w = 1.4 + rnd() * 1.4, a = rnd() * 2 * PI; // random length, so tips end anywhere
-        if (r < .2) T(ex + dir * rnd() * free * .8, H + 4, up + (rnd() - .5) * .9, life, w, up);          // rises from the bottom edge
-        else if (r < .4) T(ex + dir * rnd() * free * .8, -4, dn + (rnd() - .5) * .9, life, w, dn);       // hangs from the top edge
-        else if (r < .6) T(ex, H * rnd(), f((rnd() - .5) * 1.6), life, w, f((rnd() - .5) * 1.8));         // reaches in from the side edge
-        else T(ex + dir * (.1 + rnd() * .8) * free, H * rnd(), a, life * .7, w * .8, a + (rnd() - .5));   // sprouts anywhere in the margin, any direction
+        const down = rnd() < 0.5;
+        const lean = 0.25 + rnd() * 0.5;                     // radians toward the inside
+        const a = side === "L"
+          ? (down ? PI / 2 - lean : -PI / 2 + lean)
+          : (down ? PI / 2 + lean : -PI / 2 - lean);
+        add(ex, H * (0.04 + rnd() * 0.92), a);
       }
-    };
-    side(0, 1, A); side(W, -1, W - B);
-  }
-  function tick(t) { // one growth step for a tip; returns false when the tip is finished
-    const s = W < 720 ? 2.4 : 3.2;
-    t.a += (rnd() - .5) * .2 + Math.sin(t.g - t.a) * .018; // wander + gentle phototropism
-    if (t.x < A && t.x > A - 80 && Math.cos(t.a) > 0) t.a += (Math.sin(t.a) >= 0 ? 1 : -1) * .07;      // steer away from the content column
-    if (t.x > B && t.x < B + 80 && Math.cos(t.a) < 0) t.a += (Math.sin(t.a) >= 0 ? -1 : 1) * .07;
-    const nx = t.x + Math.cos(t.a) * s, ny = t.y + Math.sin(t.a) * s;
-    const out = nx < -12 || nx > W + 12 || ny < -12 || ny > H + 12, hit = nx > A && nx < B;
-    if (out || t.life <= 0 || hit || n >= max) { if (!out && t.life > -99) leaf(t); return false; }
-    x.strokeStyle = ink; x.lineWidth = t.w; x.beginPath(); x.moveTo(t.x, t.y); x.lineTo(nx, ny); x.stroke();
-    t.x = nx; t.y = ny; t.life--; n++; t.w = Math.max(.6, t.w * .9962); if (t.d > 1 && n % 23 === 0) { x.fillStyle = ink; x.beginPath(); x.arc(t.x, t.y, 1.2, 0, 6.3); x.fill(); }
-    if (--t.cd <= 0 && t.d < 7 && t.life > 10) { // fork: spawn a child, parent bends the other way
-      const da = .3 + rnd() * .5, sg = rnd() < .5 ? 1 : -1;
-      ws.push({ x: t.x, y: t.y, a: t.a + sg * da, life: t.life * (.55 + rnd() * .25), w: t.w * .75, g: t.g, d: t.d + 1, cd: 6 + rnd() * 9 });
-      t.a -= sg * da * .45; t.life *= .88; t.d++; t.w *= .88; t.cd = 7 + rnd() * 12;
     }
-    return true;
+    // top and bottom edges inside the two side margins: mostly along the edge, drifting a little into the page
+    for (const top of [true, false]) {
+      const ey = top ? -3 : H + 3;
+      const into = top ? 1 : -1;                              // +1: downward into the page
+      for (const leftSide of [true, false]) {
+        const lo = leftSide ? 0 : B, hi = leftSide ? A : W;
+        if (hi - lo < 18) continue;
+        const k = phone ? 1 : 1 + ((rnd() * 2) | 0);          // 1-2 roots per corner
+        for (let i = 0; i < k; i++) {
+          const px = lo + (0.1 + rnd() * 0.8) * (hi - lo);
+          const horiz = rnd() < 0.5 ? 0 : PI;                 // along the edge, either way
+          const drift = (0.35 + rnd() * 0.6) * into;          // tilt into the page
+          const a = horiz === 0 ? (top ? drift : -drift) : (top ? PI - drift : -PI + drift);
+          add(px, ey, a);
+        }
+      }
+    }
   }
-  function leaf(t) { // leaf / bud at a finished tip; ~1 in 20 is the madder accent
-    const b = rnd() < .05; x.fillStyle = b ? bud : ink; x.strokeStyle = ink; x.lineWidth = .8;
-    x.beginPath(); x.arc(t.x, t.y, b ? 3 : 1.5 + rnd() * 1.4, 0, 2 * PI); rnd() < .72 || b ? x.fill() : x.stroke();
+
+  // one plum step: draw a short segment, then maybe split left and/or right by up to 15 degrees
+  function step(px, py, rad, counter) {
+    if (segs >= budget) return;
+    const length = (0.35 + rnd() * 0.65) * SEG;
+    const nx = px + Math.cos(rad) * length, ny = py + Math.sin(rad) * length;
+    if (nx < -40 || nx > W + 40 || ny < -40 || ny > H + 40) return;
+    if (nx > A && nx < B) return;                           // never enter the text column
+    counter.value++;
+    // fade toward the text column: full strength in the outer part of the margin, gone before the column
+    const f = edgeFrac(nx);
+    const alpha = Math.min(1, Math.max(0, (f - 0.06) / 0.5));
+    if (alpha > 0.02) {
+      x.globalAlpha = alpha;
+      x.beginPath(); x.moveTo(px, py); x.lineTo(nx, ny); x.stroke();
+      x.globalAlpha = 1;
+    }
+    segs++;
+    let rate = counter.value <= MIN_BRANCH ? 0.8 : 0.5;   // shared per root, like plum's counter object
+    if (f < 0.3) rate *= 0.6;                                // fewer new twigs close to the text
+    if (rnd() < rate) steps.push(() => step(nx, ny, rad + rnd() * R15, counter));
+    if (rnd() < rate) steps.push(() => step(nx, ny, rad - rnd() * R15, counter));
   }
-  function step() { const o = ws; ws = []; ws = o.filter(tick).concat(ws); return ws.length > 0; } // children pushed during tick land in the fresh array
-  let lt = 0; const SLOW = 110; // ms per growth step (was 2 steps/frame, about 13x faster)
-  function run(now) { if (vis && !document.hidden && now - lt >= SLOW) { lt = now; step(); } if (ws.length) raf = requestAnimationFrame(run); }
-  function draw(anim) { setup(); if (anim && !still) raf = requestAnimationFrame(run); else for (let i = 0; i < 9e3 && step(); i++); }
+
+  function frame(now) {
+    raf = 0;
+    if (now - last >= STEP_MS) {
+      last = now;
+      const batch = steps; steps = [];
+      let ran = 0;
+      for (let i = 0; i < batch.length; i++) {
+        const fn = batch[i];
+        // only a few twigs advance per frame, and each has a 50% chance to wait (plum), so growth is visible twig by twig
+        if (ran < PER_TICK && rnd() >= DEFER) { fn(); ran++; }
+        else steps.push(fn);
+      }
+    }
+    if (steps.length && segs < budget) raf = requestAnimationFrame(frame);
+  }
+  function finish() {
+    let guard = 0;
+    while (steps.length && segs < budget && guard++ < 400000) steps.shift()();
+    steps = [];
+  }
+
+  function setup() {
+    cancelAnimationFrame(raf); raf = 0;
+    dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    x.clearRect(0, 0, W, H);
+    const e = document.querySelector(c.dataset.clear || "main") || de, r = e.getBoundingClientRect(), s = getComputedStyle(e), m = W < 720 ? 3 : 8;
+    A = r.left + (parseFloat(s.paddingLeft) || 0) - m; B = r.right - (parseFloat(s.paddingRight) || 0) + m; // text column stays clear
+    if (W < 720 && !c.dataset.clear) { A = Math.min(A, 70); B = Math.max(B, W - 70); }
+    rnd = prng(seed0); segs = 0; ink = css("--art-line") || "rgba(22,22,21,.10)";
+    const margin = Math.max(A, 0) + Math.max(W - B, 0);
+    budget = Math.max(600, Math.min(5200, (margin * H / 55) | 0));
+    x.lineCap = "round"; x.lineWidth = 0.8;                  // hairline
+    x.strokeStyle = ink;
+    steps = []; prev = [];
+    roots();
+  }
+
+  function draw(anim) {
+    setup();
+    if (anim && !still) { last = performance.now(); raf = requestAnimationFrame(frame); }
+    else finish();
+  }
   draw(true);
-  let to; addEventListener("resize", () => { clearTimeout(to); to = setTimeout(() => draw(false), 200); });
+  let to;
+  addEventListener("resize", () => { clearTimeout(to); to = setTimeout(() => draw(false), 200); });
+  // theme toggle: redraw the same finished layout in the new --art-line colour, without restarting the growth
   new MutationObserver(() => draw(false)).observe(de, { attributes: true, attributeFilter: ["class"] });
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && ws.length) { cancelAnimationFrame(raf); raf = requestAnimationFrame(run); } });
-  if (window.IntersectionObserver) new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis && ws.length) { cancelAnimationFrame(raf); raf = requestAnimationFrame(run); } }).observe(c);
 })();
