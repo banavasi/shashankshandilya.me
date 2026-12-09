@@ -26,10 +26,11 @@
       if (free < 24) return; const f = a => dir > 0 ? a : PI - a, L = W < 720 ? .5 : 1, up = -PI / 2, dn = PI / 2;
       const k = 2 + (rnd() * 4) | 0; // 2 to 5 trees per side
       for (let i = 0; i < k; i++) {
-        const r = rnd(), life = (90 + rnd() * 180) * L, w = 1.8 + rnd() * 1.2;
-        if (r < .35) T(ex + dir * rnd() * free * .8, H + 4, up + (rnd() - .5) * .9, life, w, up);          // rises from the bottom edge
-        else if (r < .6) T(ex + dir * rnd() * free * .8, -4, dn + (rnd() - .5) * .9, life, w, dn);       // hangs from the top edge
-        else T(ex, H * rnd(), f((rnd() - .5) * 1.6), life, w, f((rnd() - .5) * 1.8));                     // reaches in from the side edge
+        const r = rnd(), life = (40 + rnd() * 260) * L, w = 1.4 + rnd() * 1.4, a = rnd() * 2 * PI; // random length, so tips end anywhere
+        if (r < .2) T(ex + dir * rnd() * free * .8, H + 4, up + (rnd() - .5) * .9, life, w, up);          // rises from the bottom edge
+        else if (r < .4) T(ex + dir * rnd() * free * .8, -4, dn + (rnd() - .5) * .9, life, w, dn);       // hangs from the top edge
+        else if (r < .6) T(ex, H * rnd(), f((rnd() - .5) * 1.6), life, w, f((rnd() - .5) * 1.8));         // reaches in from the side edge
+        else T(ex + dir * (.1 + rnd() * .8) * free, H * rnd(), a, life * .7, w * .8, a + (rnd() - .5));   // sprouts anywhere in the margin, any direction
       }
     };
     side(0, 1, A); side(W, -1, W - B);
