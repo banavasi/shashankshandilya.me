@@ -15,7 +15,8 @@
 .sheet p{margin:0}
 .sheet .head{text-align:center;margin:0 0 6px -44px}
 .sheet h1{font:700 36px/1.1 var(--rf);font-variant:small-caps;letter-spacing:.035em;margin:0 0 2px}
-.sheet .role{font-style:italic;font-size:16.5px;margin:0 0 4px}
+.sheet .role{font:italic 500 16.5px/1.4 var(--rf);color:var(--text);margin:0 0 4px}
+.sheet .role::before{content:none}
 .sheet .contact{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}
 .sheet .contact span+span::before{content:"|";margin:0 .7em;color:var(--muted)}
 .sheet h2{font:700 17px/1.2 var(--rf);font-variant:small-caps;letter-spacing:.07em;margin:20px 0 8px;padding-bottom:2px;border-bottom:.8px solid var(--text);text-align:left;break-after:avoid}
@@ -71,6 +72,7 @@
   :root,html.dark{--bg:#fff;--surface:#fff;--text:#000;--muted:#3a3a3a;--line:#ccc;--line-strong:#888;--accent:#8F2C14}
   html,body{background:#fff!important;color:#000!important}
   .skip,.hdr,.ftr,canvas.sky,canvas.tg,.rtools,.draft{display:none!important}
+  body::before,body::after{display:none!important}
   main.wrap{max-width:none;padding:0;margin:0}
   .sheet{border:0;width:auto;min-height:0;margin:0;padding:0;font-size:10pt;line-height:1.28;text-align:justify}
   .sheet .head{margin-left:0}.sheet h1{font-size:23pt}.sheet .role{font-size:11pt}.sheet .contact{font-size:9pt;display:block;text-align:center}.sheet .contact span{display:inline}
