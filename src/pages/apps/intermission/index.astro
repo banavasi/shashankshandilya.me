@@ -1,48 +1,27 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import PageHeader from "../../../components/PageHeader.astro";
-import TodoNote from "../../../components/TodoNote.astro";
-const features = [
-  "Track movies and series",
-  "Trailers feed",
-  "Upcoming episodes",
-  "Per-episode watch progress",
-  "Watch-history import",
-];
+const features = ["Track movies and series", "Trailers feed", "Upcoming episodes", "Per-episode watch progress", "Watch-history import"];
 ---
-<Base title="Intermission" description="Intermission is an iPhone app to track movies and series, with trailers, upcoming episodes and episode progress." art="constellation">
-  <div class="container">
-    <PageHeader title="Intermission" accent="Intermission" kicker="~/apps/intermission" lede="Track movies and series, follow upcoming episodes, and keep episode progress in one place." />
-    <div class="prose">
-      <p><span class="tag">iPhone &middot; iOS 17+</span></p>
-      <p class="status">In beta on TestFlight.</p>
-      <TodoNote><p>TODO: confirm App Store status and add App Store URL</p></TodoNote>
-      <p class="row">
-        <a class="btn" href="/apps/intermission/support/">Support</a>
-        <a class="btn" href="/apps/intermission/privacy/">Privacy policy</a>
-      </p>
-
-      <h2>Features</h2>
-      <ul>
-        {features.map((feature) => <li>{feature}</li>)}
-      </ul>
-
-      <h2>Requirements</h2>
-      <p>Intermission needs an iPhone with iOS 17 or later.</p>
-
-      <h2>Screenshots</h2>
-      <TodoNote><p>TODO: add screenshots</p></TodoNote>
-
-      <h2>Help and privacy</h2>
-      <p><a href="/apps/intermission/support/">Support and FAQ &rarr;</a></p>
-      <p><a href="/apps/intermission/privacy/">Privacy policy &rarr;</a></p>
+<Base title="Intermission" description="Intermission is an iPhone app to track movies and series, with trailers, upcoming episodes and episode progress.">
+  <header class="page-h">
+    <p class="meta up">Apps / Intermission</p>
+    <h1>Intermission</h1>
+    <p class="lede">Track movies and series, follow upcoming episodes, and keep episode progress in one place.</p>
+  </header>
+  <div class="prose">
+    <p><span class="chip">iPhone &middot; iOS 17+</span></p>
+    <p><strong>In beta on TestFlight.</strong></p>
+    <div class="links">
+      <a class="btn" href="/apps/intermission/support/">Support</a>
+      <a class="btn" href="/apps/intermission/privacy/">Privacy policy</a>
     </div>
-
-    <p class="attribution">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    <h2>Features</h2>
+    <ul>{features.map((feature) => <li>{feature}</li>)}</ul>
+    <h2>Requirements</h2>
+    <p>Intermission needs an iPhone with iOS 17 or later.</p>
+    <h2>Help and privacy</h2>
+    <p><a href="/apps/intermission/support/">Support and FAQ &rarr;</a></p>
+    <p><a href="/apps/intermission/privacy/">Privacy policy &rarr;</a></p>
   </div>
+  <p class="muted">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
 </Base>
-<style>
-.status{font-weight:600}
-.row{display:flex;flex-wrap:wrap;gap:var(--space-3)}
-.attribution{font-size:var(--font-size-sm);color:var(--muted);margin-top:var(--space-7)}
-</style>

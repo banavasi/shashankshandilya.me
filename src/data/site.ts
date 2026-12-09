@@ -18,8 +18,8 @@ export function isPublicRepoUrl(url: string | undefined): url is string {
 }
 
 export const NAV = [
-  { label: "Home", href: "/" },
   { label: "Projects", href: "/projects/" },
   { label: "About", href: "/about/" },
   { label: "Resume", href: "/resume/" },
+  { label: "Apps", href: "/apps/" },
 ] as const;

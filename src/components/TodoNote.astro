@@ -1,16 +1,4 @@
 ---
-interface Props {
-  label?: string;
-}
-
-const { label } = Astro.props;
+/* Removed in Threshold v2: use a .todo block instead. */
 ---
-
-<div class="note" role="note">
-  {label && <p class="note-label">{label}</p>}
-  <slot>TODO: add content here</slot>
-</div>
-
-<style>
-  .note-label { font-weight: 600; margin-bottom: var(--space-2); }
-</style>
+<div class="todo" role="note"><slot>TODO: add content here</slot></div>

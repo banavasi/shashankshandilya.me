@@ -1,130 +1,57 @@
 ---
 import Base from "../layouts/Base.astro";
-import ProjectCard from "../components/ProjectCard.astro";
-import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, SITE_NAME } from "../data/site";
+import Mark from "../components/Mark.astro";
+import { GITHUB_URL, SITE_NAME } from "../data/site";
 import { PROJECTS } from "../data/projects";
-
 const featured = PROJECTS.filter((project) => project.featured);
 ---
-
-<Base
-  title={SITE_NAME}
-  description="Shashank Shandilya is a software engineer in the Phoenix area building full-stack products and agentic systems. Senior Tech Lead at Anton Intelligence."
->
-  <div class="container-wide">
-    <section class="hero enter stage-1">
-      <div class="hero-text">
-        <p class="kicker">~/home</p>
-        <h1>Hi, I&rsquo;m <span class="serif">Shashank.</span></h1>
-        <p class="lede">I build full-stack products and agentic systems.</p>
-        <p class="hero-copy">
-          I&rsquo;m a Senior Tech Lead at Anton Intelligence, leading 5 engineers on an AI
-          model in the pharma sector. Before that I spent about nine years at OneOrigin.
-        </p>
-        <p class="hero-links">
-          <a href="/projects/">Projects</a>
-          <a href="/about/">About</a>
-          <a href="/resume/">Resume</a>
-          <a href={GITHUB_URL} rel="noopener noreferrer">GitHub</a>
-          <a href={LINKEDIN_URL} rel="noopener noreferrer">LinkedIn</a>
-          <a href={`mailto:${CONTACT_EMAIL}`}>Email</a>
-        </p>
+<Base title={SITE_NAME} description="Shashank Shandilya is a software engineer in the Phoenix area building full-stack products and agentic systems. Senior Tech Lead at Anton Intelligence." kolam={true}>
+  <section class="hero">
+    <div>
+      <Mark id="mk-hero" animated={true} label="Shashank Shandilya" />
+      <p class="meta up">Phoenix area, Arizona</p>
+      <h1>Hi, I&rsquo;m <span class="serif">Shashank.</span></h1>
+      <p class="lede">I build full-stack products and agentic systems.</p>
+      <p class="copy">I&rsquo;m a Senior Tech Lead at Anton Intelligence, leading 5 engineers on an AI model in the pharma sector. Before that I spent about nine years at OneOrigin.</p>
+      <div class="now" aria-label="Currently">
+        <p><span class="tag">Now</span><span>Senior Tech Lead at <strong>Anton Intelligence</strong>, leading 5 engineers on an AI model in the pharma sector.</span></p>
+        <p><span class="tag">Building</span><span><a href="/apps/intermission/">Intermission</a>, an iPhone app for tracking movies and series.</span></p>
       </div>
-      <div class="avatar-frame">
-        <img
-          src="/images/avatar.png"
-          width="300"
-          height="411"
-          alt="Illustration of Shashank Shandilya wearing a cap, sunglasses and a circuit-pattern hoodie"
-          loading="eager"
-          decoding="async"
-        />
+      <div class="links">
+        <a class="btn primary" href="/projects/">See projects</a>
+        <a class="btn" href="/resume/">Resume</a>
+        <a class="btn" href={GITHUB_URL} rel="noopener noreferrer">GitHub</a>
       </div>
-    </section>
-
-    <section class="section enter stage-2" aria-labelledby="selected-heading">
-      <h2 id="selected-heading">Selected <span class="serif">projects</span></h2>
-      <div class="projects-grid" data-stagger>
-        {featured.map((project) => <ProjectCard project={project} />)}
-      </div>
-      <p class="section-link">
-        <a href="/projects/">All projects &rarr;</a>
-      </p>
-    </section>
-
-    <section class="section enter stage-3" aria-labelledby="currently-heading">
-      <h2 id="currently-heading">Currently</h2>
-      <p>Leading AI engineering at Anton Intelligence.</p>
-      <p>
-        Building <a href="/apps/intermission/">Intermission</a>, an iPhone app for tracking
-        movies and series.
-      </p>
-    </section>
-  </div>
+    </div>
+    <figure class="plate">
+      <img src="/images/avatar.png" width="300" height="411" alt="Illustration of Shashank Shandilya wearing a cap, sunglasses and a circuit-pattern hoodie" loading="eager" decoding="async" />
+    </figure>
+  </section>
+  <section class="sec plist" aria-labelledby="selected-heading">
+    <div class="sec-h"><h2 id="selected-heading">Selected work</h2><a class="meta" href="/projects/">All projects &rarr;</a></div>
+    <div class="cols" aria-hidden="true"><span></span><span>Project</span><span>What it is</span><span>Year</span><span class="rl">Role</span><span>Stack</span><span></span></div>
+    <ul class="prows">
+      {featured.map((project) => (
+        <li>
+          {project.href ? (
+            <a class="prow" href={project.href} rel={project.href.startsWith("http") ? "noopener noreferrer" : undefined}>
+              <span class="ic" aria-hidden="true"></span>
+              <span class="nm"><span class="t">{project.name}</span></span>
+              <span class="ds">{project.description}</span>
+              <span class="mt"><span class="yr"></span><span class="rl"></span><span class="st">{project.lang ?? ""}</span></span>
+              <svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17L17 7" /></svg>
+            </a>
+          ) : (
+            <div class="prow">
+              <span class="ic" aria-hidden="true"></span>
+              <span class="nm"><span class="t">{project.name}</span></span>
+              <span class="ds">{project.description}</span>
+              <span class="mt"><span class="yr"></span><span class="rl"></span><span class="st">{project.lang ?? ""}</span></span>
+              <span></span>
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
 </Base>
-
-<style>
-  .hero {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-    margin-bottom: var(--space-8);
-  }
-  .hero-text > * + * {
-    margin-top: var(--space-4);
-  }
-  .hero-copy {
-    max-width: 62ch;
-    color: var(--muted);
-  }
-  .hero-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-4);
-  }
-  .hero-links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-size: var(--font-size-sm);
-  }
-  .avatar-frame {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: var(--space-3);
-    width: min(300px, 100%);
-    flex-shrink: 0;
-  }
-  .avatar-frame img {
-    width: 100%;
-  }
-  @media (min-width: 48rem) {
-    .hero {
-      flex-direction: row;
-      align-items: flex-start;
-      justify-content: space-between;
-    }
-    .hero-text {
-      flex: 1;
-      min-width: 0;
-    }
-  }
-  .section {
-    margin-bottom: var(--space-8);
-  }
-  .section > h2 {
-    margin-bottom: var(--space-5);
-  }
-  .section > p + p {
-    margin-top: var(--space-3);
-  }
-  .section-link {
-    margin-top: var(--space-5);
-  }
-  .section-link a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-</style>

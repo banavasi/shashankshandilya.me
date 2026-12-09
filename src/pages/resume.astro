@@ -1,260 +1,79 @@
 ---
 import Base from "../layouts/Base.astro";
-import PageHeader from "../components/PageHeader.astro";
-import {
-  CONTACT_EMAIL,
-  GITHUB_URL,
-  LINKEDIN_URL,
-  LOCATION,
-  RESUME_PDF_URL,
-  SITE_NAME,
-} from "../data/site";
+import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, LOCATION, RESUME_PDF_URL, SITE_NAME } from "../data/site";
 import { EXPERIENCE } from "../data/experience";
 import { SKILLS, SPOKEN_LANGUAGES } from "../data/skills";
 import { CERTIFICATIONS, EDUCATION } from "../data/education";
-
 const anton = EXPERIENCE.filter((job) => job.company === "Anton Intelligence");
 const oneOrigin = EXPERIENCE.filter((job) => job.company === "OneOrigin");
 const cityon = EXPERIENCE.filter((job) => job.company === "cityon.net");
 ---
-
-<Base
-  title="Resume"
-  description="Resume of Shashank Shandilya, Senior Tech Lead at Anton Intelligence and software engineer in the Phoenix area."
->
-  <div class="container resume">
-    <PageHeader title="Resume" accent="Resume" kicker="~/resume" lede="Senior Tech Lead at Anton Intelligence. Before that, about nine years at OneOrigin." />
-
-    <section class="header-block" aria-label="Contact">
-      <p class="resume-name">{SITE_NAME}</p>
-      <p>{LOCATION}</p>
-      <p>
-        <a href={GITHUB_URL} rel="noopener noreferrer">GitHub</a> &middot;{" "}
-        <a href={LINKEDIN_URL} rel="noopener noreferrer">LinkedIn</a> &middot;{" "}
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-      </p>
-      {
-        RESUME_PDF_URL ? (
-          <p class="no-print">
-            <a class="btn" href={RESUME_PDF_URL} rel="noopener noreferrer">
-              Download PDF
-            </a>
-          </p>
-        ) : (
-          <p class="no-print muted">
-            A PDF version is coming soon. For now use your browser&rsquo;s Print / Save as
-            PDF.
-          </p>
-        )
-      }
-    </section>
-
-    <section class="resume-section" aria-labelledby="summary-heading">
-      <h2 id="summary-heading">Summary</h2>
-      <p>
-        Full-stack and agentic-systems engineer and team lead. Senior Tech Lead at Anton
-        Intelligence, leading 5 engineers on an AI model in the pharma sector; before that
-        about nine years at OneOrigin building enterprise platforms and agentic AI
-        solutions.
-      </p>
-    </section>
-
-    <section class="resume-section" aria-labelledby="experience-heading">
-      <h2 id="experience-heading">Experience</h2>
-
-      {
-        anton.map((job) => (
-          <article class="entry">
-            <h3>
-              {job.role}, {job.company}
-            </h3>
-            <p class="dates">
-              {job.start} &ndash; {job.end}
-            </p>
-            {job.summary && <p>{job.summary}</p>}
-            {job.highlights && (
-              <ul>
-                {job.highlights.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            )}
-          </article>
-        ))
-      }
-
-      <article class="entry">
-        <h3>OneOrigin, June 2017 &ndash; August 2026</h3>
-        <ol class="timeline">
-          {
-            oneOrigin.map((job) => (
-              <li class="timeline-item">
-                <h4>{job.role}</h4>
-                <p class="dates">
-                  {job.start} &ndash; {job.end}
-                </p>
-                {job.summary && <p>{job.summary}</p>}
-                {job.highlights && (
-                  <ul>
-                    {job.highlights.map((item) => (
-                      <li>{item}</li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))
-          }
-        </ol>
+<Base title="Resume" description="Resume of Shashank Shandilya, Senior Tech Lead at Anton Intelligence and software engineer in the Phoenix area.">
+  <header class="page-h">
+    <p class="meta up">Resume</p>
+    <h1>Resume</h1>
+    <p class="lede">Senior Tech Lead at Anton Intelligence. Before that, about nine years at OneOrigin.</p>
+  </header>
+  <section aria-label="Contact">
+    <p><strong>{SITE_NAME}</strong></p>
+    <p>{LOCATION}</p>
+    <p><a href={GITHUB_URL} rel="noopener noreferrer">GitHub</a> &middot; <a href={LINKEDIN_URL} rel="noopener noreferrer">LinkedIn</a> &middot; <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+    {RESUME_PDF_URL ? (
+      <p class="no-print"><a class="btn" href={RESUME_PDF_URL} rel="noopener noreferrer">Download PDF</a></p>
+    ) : (
+      <p class="no-print muted">A PDF version is coming soon. For now use your browser&rsquo;s Print / Save as PDF.</p>
+    )}
+  </section>
+  <section class="sec" aria-labelledby="summary-heading">
+    <div class="sec-h"><h2 id="summary-heading">Summary</h2></div>
+    <p class="copy">Full-stack and agentic-systems engineer and team lead. Senior Tech Lead at Anton Intelligence, leading 5 engineers on an AI model in the pharma sector; before that about nine years at OneOrigin building enterprise platforms and agentic AI solutions.</p>
+  </section>
+  <section class="sec" aria-labelledby="experience-heading">
+    <div class="sec-h"><h2 id="experience-heading">Experience</h2></div>
+    {anton.map((job) => (
+      <article>
+        <h3>{job.role}, {job.company}</h3>
+        <p class="meta">{job.start} &ndash; {job.end}</p>
+        {job.summary && <p>{job.summary}</p>}
+        {job.highlights && <ul>{job.highlights.map((item) => <li>{item}</li>)}</ul>}
       </article>
-
-      {
-        cityon.map((job) => (
-          <article class="entry">
-            <h3>
-              {job.role}, {job.company}
-            </h3>
-            <p class="dates">
-              {job.start} &ndash; {job.end}
-            </p>
-            {job.summary && <p>{job.summary}</p>}
-            {job.highlights && (
-              <ul>
-                {job.highlights.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            )}
-          </article>
-        ))
-      }
-    </section>
-
-    <section class="resume-section" aria-labelledby="skills-heading">
-      <h2 id="skills-heading">Skills</h2>
-      {
-        SKILLS.map((group) => (
-          <div class="skill-group">
-            <h3>{group.group}</h3>
-            <p>{group.items.join(", ")}</p>
-          </div>
-        ))
-      }
-      <div class="skill-group">
-        <h3>Spoken languages</h3>
-        <p>{SPOKEN_LANGUAGES.join(", ")}</p>
-      </div>
-    </section>
-
-    <section class="resume-section" aria-labelledby="education-heading">
-      <h2 id="education-heading">Education and Certifications</h2>
-      <h3 class="sub-heading">Education</h3>
-      {
-        EDUCATION.map((item) => (
-          <article class="entry">
-            <h4>{item.title}</h4>
-            <p>{item.place}</p>
-            <p class="dates">{item.period}</p>
-          </article>
-        ))
-      }
-      <h3 class="sub-heading">Certifications</h3>
-      {
-        CERTIFICATIONS.map((item) => (
-          <article class="entry">
-            <h4>{item.title}</h4>
-            <p>{item.issuer}</p>
-            <p class="dates">{item.period}</p>
-          </article>
-        ))
-      }
-    </section>
-  </div>
+    ))}
+    <article>
+      <h3>OneOrigin, June 2017 &ndash; August 2026</h3>
+      {oneOrigin.map((job) => (
+        <div>
+          <h4>{job.role}</h4>
+          <p class="meta">{job.start} &ndash; {job.end}</p>
+          {job.summary && <p>{job.summary}</p>}
+          {job.highlights && <ul>{job.highlights.map((item) => <li>{item}</li>)}</ul>}
+        </div>
+      ))}
+    </article>
+    {cityon.map((job) => (
+      <article>
+        <h3>{job.role}, {job.company}</h3>
+        <p class="meta">{job.start} &ndash; {job.end}</p>
+        {job.summary && <p>{job.summary}</p>}
+        {job.highlights && <ul>{job.highlights.map((item) => <li>{item}</li>)}</ul>}
+      </article>
+    ))}
+  </section>
+  <section class="sec" aria-labelledby="skills-heading">
+    <div class="sec-h"><h2 id="skills-heading">Skills</h2></div>
+    {SKILLS.map((group) => (
+      <div><h3>{group.group}</h3><p>{group.items.join(", ")}</p></div>
+    ))}
+    <div><h3>Spoken languages</h3><p>{SPOKEN_LANGUAGES.join(", ")}</p></div>
+  </section>
+  <section class="sec" aria-labelledby="education-heading">
+    <div class="sec-h"><h2 id="education-heading">Education and Certifications</h2></div>
+    <h3>Education</h3>
+    {EDUCATION.map((item) => (
+      <article><h4>{item.title}</h4><p>{item.place}</p><p class="meta">{item.period}</p></article>
+    ))}
+    <h3>Certifications</h3>
+    {CERTIFICATIONS.map((item) => (
+      <article><h4>{item.title}</h4><p>{item.issuer}</p><p class="meta">{item.period}</p></article>
+    ))}
+  </section>
 </Base>
-
-<style>
-  .header-block {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
-    padding: var(--space-5);
-    margin-bottom: var(--space-7);
-  }
-  .header-block > * + * {
-    margin-top: var(--space-3);
-  }
-  .resume-name {
-    font-family: var(--font-heading);
-    font-size: var(--font-size-lg);
-    font-weight: 600;
-  }
-  .resume-section {
-    margin-bottom: var(--space-7);
-  }
-  .resume-section > h2 {
-    margin-bottom: var(--space-5);
-  }
-  .entry {
-    margin-bottom: var(--space-6);
-  }
-  .entry > * + * {
-    margin-top: var(--space-3);
-  }
-  .dates {
-    font-family: var(--font-mono);
-    font-size: var(--font-size-sm);
-    color: var(--muted);
-  }
-  .entry ul,
-  .timeline-item ul {
-    padding-left: var(--space-6);
-  }
-  .entry li + li,
-  .timeline-item li + li {
-    margin-top: var(--space-2);
-  }
-  .timeline {
-    list-style: none;
-    padding: 0;
-    border-left: 1px solid var(--border);
-    margin-top: var(--space-4);
-  }
-  .timeline-item {
-    padding-left: var(--space-5);
-    padding-bottom: var(--space-5);
-  }
-  .timeline-item:last-child {
-    padding-bottom: 0;
-  }
-  .timeline-item > * + * {
-    margin-top: var(--space-2);
-  }
-  .skill-group {
-    margin-bottom: var(--space-5);
-  }
-  .skill-group h3 {
-    margin-bottom: var(--space-2);
-  }
-  .sub-heading {
-    margin-block: var(--space-5) var(--space-4);
-  }
-  @media print {
-    .resume {
-      font-size: 11pt;
-    }
-    .header-block,
-    .entry {
-      background: #ffffff;
-      color: #000000;
-      border: none;
-      break-inside: avoid;
-    }
-    a {
-      color: #000000;
-    }
-    a[href^="http"]::after {
-      content: " (" attr(href) ")";
-      font-size: 0.85em;
-      overflow-wrap: anywhere;
-    }
-  }
-</style>

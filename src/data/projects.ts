@@ -43,7 +43,7 @@ export const CATEGORIES: { id: CategoryId; title: string; blurb: string }[] = [
   { id: "edu", title: "Education platforms", blurb: "Web platforms I built for Arizona State University programs while at OneOrigin." },
 ];
 
-// Excluded on purpose: forks, private repos (personal-vault, nishaya-matrimony, hub, Hermes-factory), and trivial repos (logo, flat-designs, banavasi).
+// Excluded on purpose: forks, private repos, and trivial repos.
 export const PROJECTS: Project[] = [
   {
     name: "Intermission",

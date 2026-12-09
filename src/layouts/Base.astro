@@ -9,25 +9,16 @@ interface Props {
   description: string;
   image?: string;
   pageType?: string;
-  art?: "traces" | "constellation";
+  kolam?: boolean;
 }
 
-const {
-  title,
-  description,
-  image = "/og.png",
-  pageType = "website",
-  art = "traces",
-} = Astro.props;
-
+const { title, description, image = "/og.png", pageType = "website", kolam = false } = Astro.props;
 const site = Astro.site ?? new URL(SITE_URL);
 const canonical = new URL(Astro.url.pathname, site);
 const ogImage = new URL(image, site);
-const documentTitle =
-  title === SITE_NAME ? `${SITE_NAME} | ${TAGLINE}` : `${title} | ${SITE_NAME}`;
+const documentTitle = title === SITE_NAME ? SITE_NAME : `${title} | ${SITE_NAME}`;
 const ogImageAlt = `${SITE_NAME} - ${TAGLINE}`;
 ---
-
 <!doctype html>
 <html lang="en">
   <head>
@@ -51,21 +42,23 @@ const ogImageAlt = `${SITE_NAME} - ${TAGLINE}`;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfa" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0f11" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/inter-latin-wght-normal.woff2" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/instrument-serif-latin-400-italic.woff2" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F4F0" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E0E0E" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/fraunces-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/geist-normal.woff2" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
   <body>
-    <canvas class="bg-canvas" data-art={art} aria-hidden="true"></canvas>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip" href="#main">Skip to content</a>
     <SiteHeader />
-    <main id="main" tabindex="-1">
+    <main id="main" class="wrap">
       <slot />
     </main>
     <SiteFooter />
-    <script is:inline src="/js/bg.js" defer></script>
+    {/* TODO: when kolam is true, load /js/kolam.js (Home hero only, later ticket) */}
+    {kolam ? null : null}
   </body>
 </html>

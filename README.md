@@ -9,35 +9,31 @@ Phoenix area, Arizona, USA. Live at https://shashankshandilya.me
 - TypeScript and plain CSS (src/styles/global.css plus component-scoped
   styles). No Tailwind, no UI framework, no npm UI dependencies.
 - Tiny hand-written plain JavaScript in public/js/: theme.js for the
-  theme toggle and bg.js for the faint animated background. No other
-  JavaScript, no framework, no analytics, no tracking.
+  theme boot and the diamond theme reveal. No other JavaScript in this
+  foundation step, no framework, no analytics, no tracking.
 - Content: Astro content collection for the About page, and typed
   TypeScript data modules under src/data/ for structured lists.
 - Hosting: Cloudflare Pages, serving the static output in dist/.
 
 ## Design notes
 
-Quiet, typographic and mostly monochrome, with generous whitespace, a
-narrow reading column and one restrained teal accent used for links,
-focus rings and the active navigation item.
+Threshold v2: ink on paper. Near-black ink on off-white paper, a true
+black-grey dark mode, and one warm accent (madder). No cards, no
+gradients and no glows. Lists are dense hairline rows.
 
-- Light and dark theme. The default follows prefers-color-scheme with
-  pure CSS. The nav toggle (sun and moon SVG, aria-label "Toggle color
-  theme") stores the choice in localStorage and sets a data-theme
-  attribute on the html element. public/js/theme.js is loaded as a
-  small blocking external script in the head so there is no flash of
-  the wrong theme.
-- System font stacks only: a serif stack for headings, system-ui for
-  body text and ui-monospace for labels and dates. No web fonts.
-- Smooth page transitions use the CSS cross-document View Transitions
-  API (@view-transition in global.css), with short fade and slide rules
-  that are disabled under prefers-reduced-motion.
-- The background is a very low-contrast drifting dot grid drawn by
-  public/js/bg.js on one fixed canvas behind the content. It reads its
-  color from a CSS custom property, caps devicePixelRatio at 1.5,
-  targets about 30 fps, pauses when the tab is hidden, draws one
-  static frame when reduced motion is requested, and the page stays
-  fully readable if the file fails to load.
+- Light and dark theme. public/js/theme.js is loaded as a small
+  blocking external script in the head so there is no flash of the
+  wrong theme. It sets the dark class on the html element from
+  localStorage or prefers-color-scheme, and the toggle reveals the new
+  theme with a diamond clip-path (an instant swap under reduced
+  motion or without View Transitions support).
+- Self-hosted fonts from public/fonts/: Fraunces for display, Geist
+  for body and UI, and Geist Mono for meta, each with system fallback
+  stacks and font-display: swap.
+- The only decorative motion is the hand-drawn Mark that draws itself
+  in, the kolam halo on the Home hero only (added in a later step),
+  and the diamond theme reveal. All of it respects
+  prefers-reduced-motion.
 
 ## Commands
 

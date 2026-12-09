@@ -1,82 +1,47 @@
 ---
 import Base from "../layouts/Base.astro";
-import PageHeader from "../components/PageHeader.astro";
-import ProjectCard from "../components/ProjectCard.astro";
 import { CATEGORIES, PROJECTS } from "../data/projects";
 import { GITHUB_URL } from "../data/site";
 ---
-
-<Base
-  title="Projects"
-  description="Apps, open-source tools, AI systems and platforms Shashank Shandilya has built and maintained."
-  art="constellation"
->
-  <div class="container-wide">
-    <PageHeader
-      title="Projects"
-      kicker="~/projects"
-      lede={"Things I\u2019ve built, maintained or shipped: apps, open-source tools, AI systems and client platforms. Public code is on GitHub."}
-    />
-    <nav class="jump-list" aria-label="Project categories">
-      <ul>
-        {
-          CATEGORIES.map((category) => (
-            <li>
-              <a href={`#cat-${category.id}`}>{category.title}</a>
-            </li>
-          ))
-        }
-      </ul>
+<Base title="Projects" description="Apps, open-source tools, AI systems and platforms Shashank Shandilya has built and maintained.">
+  <header class="page-h">
+    <p class="meta up">{PROJECTS.length} projects &middot; {CATEGORIES.length} categories</p>
+    <h1>Projects</h1>
+    <p class="lede">Things I&rsquo;ve built, maintained or shipped: apps, open-source tools, AI systems and client platforms. Public code is on GitHub.</p>
+    <nav class="jump" aria-label="Project categories">
+      {CATEGORIES.map((category) => <a href={`#cat-${category.id}`}>{category.title} <span>{PROJECTS.filter((p) => p.category === category.id).length}</span></a>)}
     </nav>
-    {
-      CATEGORIES.map((category) => (
-        <section class="section" aria-labelledby={`cat-${category.id}`}>
-          <h2 id={`cat-${category.id}`}>{category.title}</h2>
-          <p class="blurb">{category.blurb}</p>
-          <div class="projects-grid">
-            {PROJECTS.filter((project) => project.category === category.id).map(
-              (project) => (
-                <ProjectCard project={project} />
-              ),
-            )}
-          </div>
-        </section>
-      ))
-    }
-    <p class="more">
-      More on GitHub: <a href={GITHUB_URL} rel="noopener noreferrer">github.com/banavasi</a>
-    </p>
+  </header>
+  <div class="plist">
+    <div class="cols" aria-hidden="true"><span></span><span>Project</span><span>What it is</span><span>Year</span><span class="rl">Role</span><span>Stack</span><span></span></div>
+    {CATEGORIES.map((category) => (
+      <section aria-labelledby={`cat-${category.id}`}>
+        <div class="cat-h"><h2 id={`cat-${category.id}`}>{category.title}</h2><span class="n">{String(PROJECTS.filter((p) => p.category === category.id).length).padStart(2, "0")}</span><p>{category.blurb}</p></div>
+        <ul class="prows">
+          {PROJECTS.filter((project) => project.category === category.id).map((project) => (
+            <li>
+              {project.href ? (
+                <a class="prow" href={project.href} rel={project.href.startsWith("http") ? "noopener noreferrer" : undefined}>
+                  <span class="ic" aria-hidden="true"></span>
+                  <span class="nm"><span class="t">{project.name}</span></span>
+                  <span class="ds">{project.description}</span>
+                  <span class="mt"><span class="yr"></span><span class="rl"></span><span class="st">{project.lang ?? ""}</span></span>
+                  <svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17L17 7" /></svg>
+                </a>
+              ) : (
+                <div class="prow">
+                  <span class="ic" aria-hidden="true"></span>
+                  <span class="nm"><span class="t">{project.name}</span></span>
+                  <span class="ds">{project.description}</span>
+                  <span class="mt"><span class="yr"></span><span class="rl"></span><span class="st">{project.lang ?? ""}</span></span>
+                  <span></span>
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </div>
+  <p class="legend">More on GitHub: <a href={GITHUB_URL} rel="noopener noreferrer">github.com/banavasi</a></p>
 </Base>
-
-<style>
-  .jump-list {
-    margin-bottom: var(--space-8);
-  }
-  .jump-list ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-4);
-    list-style: none;
-    padding: 0;
-  }
-  .jump-list a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-size: var(--font-size-sm);
-  }
-  .section {
-    margin-bottom: var(--space-8);
-  }
-  .section > h2 {
-    margin-bottom: var(--space-3);
-  }
-  .blurb {
-    color: var(--muted);
-    margin-bottom: var(--space-6);
-  }
-  .more {
-    color: var(--muted);
-  }
-</style>

@@ -1,165 +1,29 @@
 ---
-import Icon from "./Icon.astro";
-import { GITHUB_URL, LINKEDIN_URL, NAV, SITE_NAME } from "../data/site";
-
+import Mark from "./Mark.astro";
+import { GITHUB_URL, NAV } from "../data/site";
 const pathname = Astro.url.pathname;
-
 function isCurrent(href: string): boolean {
-  if (href === "/") return pathname === "/";
-  return pathname === href || pathname.startsWith(href);
+  return pathname === href || (href !== "/" && pathname.startsWith(href));
 }
 ---
-
-<header class="site-header no-print">
-  <div class="container-wide header-inner">
-    <a class="brand" href="/" aria-label={`${SITE_NAME} - home`}>
-      <span class="brand-mark" aria-hidden="true">
-        <svg width="34" height="34" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-          <path d="M44 18H26a8 8 0 0 0 0 16h12a8 8 0 0 1 0 16H20" />
-          <circle cx="44" cy="18" r="3" />
-          <circle cx="20" cy="50" r="3" />
-          <path d="M44 18h6M20 50h-6" stroke-width="2" />
-        </svg>
-      </span>
-      <span class="brand-text">
-        <span class="brand-name">{SITE_NAME}</span>
-        <span class="brand-mono" aria-hidden="true">~/shashank</span>
-      </span>
+<div class="wrap">
+  <header class="hdr">
+    <a class="brand" href="/" aria-label="Shashank Shandilya, home">
+      <Mark id="mk-header" animated={false} />
+      <span class="brand-name">shashank shandilya</span>
     </a>
-    <div class="header-right">
-      <nav class="site-nav" aria-label="Primary">
-        <ul class="nav-list">
-          {
-            NAV.map((item) => (
-              <li>
-                <a
-                  class="nav-link"
-                  href={item.href}
-                  aria-current={isCurrent(item.href) ? "page" : undefined}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-      <div class="header-actions">
-        <a class="pill" href={GITHUB_URL} rel="noopener noreferrer" aria-label="GitHub profile">
-          <Icon name="github" size={19} />
-        </a>
-        <a class="pill" href={LINKEDIN_URL} rel="noopener noreferrer" aria-label="LinkedIn profile">
-          <Icon name="linkedin" size={19} />
-        </a>
-        <button
-          id="theme-toggle"
-          class="pill theme-toggle"
-          type="button"
-          aria-label="Switch to dark theme"
-          aria-pressed="false"
-        >
-          <span class="icon-moon"><Icon name="moon" size={19} /></span>
-          <span class="icon-sun"><Icon name="sun" size={19} /></span>
-        </button>
-      </div>
-    </div>
-  </div>
-</header>
-
-<style>
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    border-bottom: 1px solid var(--line);
-    background: var(--header-bg);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
-    backdrop-filter: blur(14px) saturate(1.4);
-  }
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .site-header { background: var(--bg); }
-  }
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3) var(--space-5);
-    flex-wrap: wrap;
-    padding-block: var(--space-2);
-  }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-3);
-    min-height: 44px;
-    color: var(--ink);
-    text-decoration: none;
-  }
-  .brand-mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-    color: var(--accent);
-    flex-shrink: 0;
-    transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
-  }
-  .brand:hover .brand-mark, .brand:focus-visible .brand-mark {
-    border-color: var(--line-strong);
-    background: var(--accent-soft);
-  }
-  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-  .brand-name { font-weight: 700; letter-spacing: -0.03em; font-size: 1rem; }
-  .brand-mono {
-    font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted);
-  }
-  .header-right {
-    display: flex; align-items: center; gap: var(--space-3) var(--space-4); flex-wrap: wrap;
-  }
-  .nav-list {
-    display: flex; flex-wrap: wrap; align-items: center;
-    gap: var(--space-1); list-style: none; padding: 0;
-  }
-  .nav-link {
-    position: relative;
-    display: inline-flex; align-items: center; min-height: 44px;
-    padding: var(--space-2) var(--space-3);
-    color: var(--muted); text-decoration: none;
-    font-size: 0.92rem; font-weight: 550; border-radius: var(--radius-pill);
-    transition: color 180ms ease;
-  }
-  .nav-link::after {
-    content: ""; position: absolute; left: var(--space-3); right: var(--space-3);
-    bottom: 7px; height: 2px; border-radius: 999px; background: var(--accent);
-    transform: scaleX(0); transform-origin: 0 50%;
-    transition: transform 200ms ease;
-  }
-  .nav-link:hover, .nav-link:focus-visible { color: var(--ink); }
-  .nav-link:hover::after, .nav-link:focus-visible::after { transform: scaleX(1); }
-  .nav-link[aria-current="page"] { color: var(--accent); }
-  .nav-link[aria-current="page"]::after { transform: scaleX(1); }
-  .header-actions { display: flex; align-items: center; gap: var(--space-2); }
-  .icon-sun { display: none; }
-  .icon-moon { display: inline-flex; }
-  :global(:root[data-theme="dark"]) .icon-sun { display: inline-flex; }
-  :global(:root[data-theme="dark"]) .icon-moon { display: none; }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme="light"])) .icon-sun { display: inline-flex; }
-    :global(:root:not([data-theme="light"])) .icon-moon { display: none; }
-  }
-  @media (max-width: 40rem) {
-    .header-inner { align-items: flex-start; }
-    .header-right { width: 100%; justify-content: space-between; }
-    .nav-list { overflow-x: auto; flex-wrap: nowrap; max-width: 100%; }
-    .brand-mono { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .nav-link::after, .brand-mark { transition: none; }
-    .nav-link:hover::after, .nav-link:focus-visible::after { transform: scaleX(1); }
-  }
-  @media print { .site-header { display: none; } }
-</style>
+    <nav class="nav" aria-label="Primary">
+      {NAV.map((item) => (
+        <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>
+      ))}
+      <span class="sep" aria-hidden="true"></span>
+      <a class="gh icon-btn" href={GITHUB_URL} rel="noopener noreferrer" aria-label="GitHub">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+      </a>
+    </nav>
+    <button class="icon-btn toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+      <svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+      <svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+    </button>
+  </header>
+</div>

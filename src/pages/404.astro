@@ -1,27 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
-import PageHeader from "../components/PageHeader.astro";
 ---
-
 <Base title="Page not found" description="Page not found on Shashank Shandilya's website.">
-  <div class="container">
-    <PageHeader title="Page not found" accent="not" kicker="~/404" lede="That page does not exist or has moved." />
-    <p class="actions enter stage-2">
-      <a class="btn" href="/">Home</a>
-      <a class="btn" href="/projects/">Projects</a>
-    </p>
+  <header class="page-h">
+    <p class="meta up">404</p>
+    <h1>Page not found</h1>
+    <p class="lede">That page does not exist or has moved.</p>
+  </header>
+  <div class="links">
+    <a class="btn primary" href="/">Home</a>
+    <a class="btn" href="/projects/">Projects</a>
   </div>
 </Base>
-
-<style>
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
-  }
-  .actions a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-</style>
