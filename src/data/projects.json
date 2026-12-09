@@ -1088,7 +1088,7 @@
   "category": "ui",
   "featured": false,
   "oneLiner": "Vue 3 component registry implementing the ASU Rocket Design System, installed into projects through a CLI, with a shared ESLint config.",
-  "org": "ASU design system (employer context unknown)",
+  "org": "ASU",
   "status": "Active, open source",
   "stack": [
    "Vue 3",
