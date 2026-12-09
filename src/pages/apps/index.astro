@@ -1,37 +1,33 @@
 ---
-import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import PageHeader from "../../components/PageHeader.astro";
-import Badge from "../../components/Badge.astro";
-const apps = (await getCollection("apps")).sort((a, b) => a.data.order - b.data.order);
-const statusText = (s: string) => s;
+import Icon from "../../components/Icon.astro";
+import { PROJECTS, iconFor } from "../../data/projects";
+const apps = PROJECTS.filter((project) => project.category === "apps");
 ---
-<Base title="Apps" description="Apps and projects by Shashank Shandilya, including Intermission for iPhone.">
-  <div class="container">
-    <PageHeader title="Apps" lede="Projects and apps by Shashank Shandilya." />
-    <div class="nb-grid">
-      {apps.map((app) => (
-        <article class:list={["nb-card", `bg-${app.data.color}`]}>
-          {app.data.status.startsWith("TODO:") ? <div class="todo"><p>{app.data.status}</p></div> : <p><Badge color="white">{statusText(app.data.status)}</Badge></p>}
-          <h2 class="card-title">{app.data.pagePath ? <a href={app.data.pagePath}>{app.data.title}</a> : app.data.title}</h2>
-          {app.data.tagline.startsWith("TODO:") ? <div class="todo"><p>{app.data.tagline}</p></div> : <p class="tagline">{app.data.tagline}</p>}
-          {app.data.description !== app.data.tagline && (app.data.description.startsWith("TODO:") ? <div class="todo"><p>{app.data.description}</p></div> : <p>{app.data.description}</p>)}
-          {app.data.tags.length > 0 && <ul class="tags">{app.data.tags.map((t) => <li><Badge>{t}</Badge></li>)}</ul>}
-          <p class="links">
-            {app.data.pagePath && <a class="nb-btn" href={app.data.pagePath}>View app</a>}
-            {app.data.repoUrl && <a class="nb-btn alt" href={app.data.repoUrl} rel="noopener noreferrer">GitHub repo</a>}
-          </p>
-        </article>
-      ))}
-    </div>
-  </div>
+<Base title="Apps" description="Apps by Shashank Shandilya, including Intermission for iPhone.">
+  <header class="page-h">
+    <p class="meta up">Apps</p>
+    <h1>Apps</h1>
+    <p class="lede">Apps I&rsquo;m building.</p>
+  </header>
+  <section aria-labelledby="apps-list-heading">
+    <h2 id="apps-list-heading" class="vh">App list</h2>
+    <ul class="app-rows">
+      {apps.map((app) => {
+        const appIcon = app.images.find((image) => image.caption === "App icon");
+        const href = app.links.live && app.links.live.startsWith("/") ? app.links.live : `/projects/${app.slug}/`;
+        return (
+          <li>
+            <a class="app-row" href={href}>
+              <span class="app-ic" aria-hidden="true">{appIcon ? <img src={appIcon.src} width="40" height="40" alt="" loading="lazy" decoding="async" /> : <Icon name={iconFor(app)} size={22} />}</span>
+              <span class="app-main"><span class="app-name">{app.name}</span><span class="app-one">{app.oneLiner}</span></span>
+              {app.status ? <span class="org app-status">{app.status}</span> : null}
+              <svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17L17 7" /></svg>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+  <p class="legend"><a href="/projects/">See all projects &rarr;</a></p>
 </Base>
-<style>
-.card-title{margin-block:var(--space-3);font-size:var(--font-size-xl)}
-.card-title a{display:inline-flex;min-height:44px;align-items:center}
-.tagline{font-weight:700;margin-bottom:var(--space-3)}
-.tags{display:flex;flex-wrap:wrap;gap:var(--space-2);list-style:none;padding:0;margin-block:var(--space-3)}
-.links{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-4)}
-.alt{background:var(--color-white)}
-.nb-card>*+*{margin-top:var(--space-3)}
-</style>

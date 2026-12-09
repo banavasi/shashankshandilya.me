@@ -1,224 +1,29 @@
 ---
-import { NAV, SITE_NAME } from "../data/site";
-
+import Mark from "./Mark.astro";
+import { GITHUB_URL, NAV } from "../data/site";
 const pathname = Astro.url.pathname;
-
 function isCurrent(href: string): boolean {
-  if (href === "/") return pathname === "/";
-  return pathname === href || pathname.startsWith(href);
+  return pathname === href || (href !== "/" && pathname.startsWith(href));
 }
 ---
-
-<header class="site-header no-print">
-  <div class="container header-inner">
-    <a class="brand" href="/" aria-label={`${SITE_NAME} - home`}>
-      <span class="brand-mark" aria-hidden="true">SS</span>
-      <span class="brand-name">{SITE_NAME}</span>
+<div class="wrap">
+  <header class="hdr">
+    <a class="brand" href="/" aria-label="Shashank Shandilya, home">
+      <Mark id="mk-header" animated={pathname !== "/"} />
+      <span class="brand-name">shashank shandilya</span>
     </a>
-
-    <nav class="nav-desktop" aria-label="Primary">
-      <ul class="nav-list">
-        {
-          NAV.map((item) => (
-            <li>
-              <a
-                class="nav-link"
-                href={item.href}
-                aria-current={isCurrent(item.href) ? "page" : undefined}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+    <nav class="nav" aria-label="Primary">
+      {NAV.map((item) => (
+        <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>
+      ))}
+      <span class="sep" aria-hidden="true"></span>
+      <a class="gh icon-btn" href={GITHUB_URL} rel="noopener noreferrer" aria-label="GitHub">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+      </a>
     </nav>
-
-    <details class="nav-details">
-      <summary class="nav-summary">Menu</summary>
-      <nav aria-label="Primary">
-        <ul class="nav-list nav-list-mobile">
-          {
-            NAV.map((item) => (
-              <li>
-                <a
-                  class="nav-link"
-                  href={item.href}
-                  aria-current={isCurrent(item.href) ? "page" : undefined}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-    </details>
-  </div>
-</header>
-
-<style>
-  .site-header {
-    background: var(--color-cream);
-    border-bottom: var(--border-thick);
-    position: relative;
-    z-index: 10;
-  }
-
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
-    flex-wrap: wrap;
-    padding-block: var(--space-4);
-  }
-
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-3);
-    color: var(--color-ink);
-    text-decoration: none;
-    min-height: 44px;
-    min-width: 0;
-  }
-
-  .brand:hover {
-    color: var(--color-ink);
-  }
-
-  .brand-mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    background: var(--color-yellow);
-    border: var(--border);
-    box-shadow: var(--shadow-small);
-    font-family: var(--font-heading);
-    font-weight: 900;
-    font-size: 1rem;
-    flex-shrink: 0;
-  }
-
-  .brand-name {
-    font-family: var(--font-heading);
-    font-weight: 900;
-    font-size: var(--font-size-lg);
-    line-height: 1;
-    min-width: 0;
-    overflow-wrap: break-word;
-  }
-
-  .nav-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    list-style: none;
-    padding: 0;
-  }
-
-  .nav-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: var(--space-2) var(--space-4);
-    background: var(--color-white);
-    color: var(--color-ink);
-    border: var(--border);
-    box-shadow: 3px 3px 0 var(--color-ink);
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: var(--font-size-sm);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    text-decoration: none;
-    transition: transform 120ms ease, box-shadow 120ms ease;
-  }
-
-  .nav-link:hover {
-    color: var(--color-ink);
-    transform: translate(1px, 1px);
-    box-shadow: 2px 2px 0 var(--color-ink);
-  }
-
-  .nav-link[aria-current="page"] {
-    background: var(--color-yellow);
-  }
-
-  .nav-details {
-    display: none;
-  }
-
-  .nav-summary {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: var(--space-2) var(--space-4);
-    background: var(--color-yellow);
-    color: var(--color-ink);
-    border: var(--border);
-    box-shadow: 3px 3px 0 var(--color-ink);
-    font-family: var(--font-mono);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .nav-summary::-webkit-details-marker {
-    display: none;
-  }
-
-  @media (max-width: 42rem) {
-    .nav-desktop {
-      display: none;
-    }
-
-    .nav-details {
-      display: block;
-      position: relative;
-    }
-
-    .nav-details nav {
-      position: absolute;
-      right: 0;
-      top: calc(100% + var(--space-2));
-      background: var(--color-cream);
-      border: var(--border-thick);
-      box-shadow: var(--shadow);
-      padding: var(--space-3);
-      min-width: 12rem;
-      z-index: 20;
-    }
-
-    .nav-list-mobile {
-      flex-direction: column;
-      flex-wrap: nowrap;
-    }
-
-    .nav-list-mobile .nav-link {
-      width: 100%;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .nav-link {
-      transition: none;
-      transform: none;
-    }
-
-    .nav-link:hover {
-      transform: none;
-    }
-  }
-
-  @media print {
-    .site-header {
-      display: none;
-    }
-  }
-</style>
+    <button class="icon-btn toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+      <svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+      <svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+    </button>
+  </header>
+</div>

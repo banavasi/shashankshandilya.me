@@ -1,0 +1,31 @@
+---
+import { CATEGORIES, typeLabel } from "../data/projects";
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const category = CATEGORIES.find((item) => item.id === project.category);
+const firstYear = project.timeframe.first ? project.timeframe.first.slice(0, 4) : null;
+const lastYear = project.timeframe.last ? project.timeframe.last.slice(0, 4) : null;
+let timeframeLabel: string | null = null;
+if (firstYear && lastYear && firstYear !== lastYear) {
+  timeframeLabel = `${firstYear}\u2013${lastYear}`;
+} else if (project.year) {
+  timeframeLabel = project.year;
+} else if (firstYear) {
+  timeframeLabel = firstYear;
+} else if (lastYear) {
+  timeframeLabel = lastYear;
+}
+---
+
+<dl class="facts">
+  {project.role ? <Fragment><dt>Role</dt><dd>{project.role}</dd></Fragment> : null}
+  {timeframeLabel ? <Fragment><dt>Timeframe</dt><dd>{timeframeLabel}</dd></Fragment> : null}
+  <Fragment><dt>Type</dt><dd>{typeLabel(project)}</dd></Fragment>
+  {category ? <Fragment><dt>Category</dt><dd>{category.title}</dd></Fragment> : null}
+  {project.status ? <Fragment><dt>Status</dt><dd>{project.status}</dd></Fragment> : null}
+</dl>

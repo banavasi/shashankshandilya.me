@@ -1,53 +1,87 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import PageHeader from "../../../components/PageHeader.astro";
-import TodoNote from "../../../components/TodoNote.astro";
+import { CONTACT_EMAIL } from "../../../data/site";
 const LAST_UPDATED = "December 2026";
 ---
 <Base title="Intermission Privacy Policy" description="Draft privacy policy for Intermission, the iPhone app by Shashank Shandilya.">
-  <div class="container">
-    <PageHeader title="Intermission Privacy Policy" lede="Plain-language privacy policy for the Intermission iPhone app." />
-    <div class="draft" role="note"><p><strong>DRAFT</strong></p><p>Draft: needs the owner&rsquo;s review before publishing</p><p>Last updated: {LAST_UPDATED}</p></div>
-    <div class="prose">
-      <h2>Who we are</h2>
-      <p>Intermission is an iPhone app by Shashank Shandilya.</p>
-      <TodoNote><p>TODO: add contact email</p></TodoNote>
-      <h2>What we collect</h2>
-      <p>We collect your account email address (or the private relay email address if you use Sign in with Apple) and your name.</p>
-      <p>We also store the library and watch data you create, including your watchlist, watched titles, episode progress and imported titles.</p>
-      <p>This data is synced to our server.</p>
-      <p>Intermission also supports guest accounts.</p>
-      <h2>Where it is stored</h2>
-      <p>This data is synced to our server.</p>
-      <TodoNote><p>TODO: add hosting region and backup retention</p></TodoNote>
-      <h2>What we do NOT do</h2>
-      <ul>
-        <li>No advertising.</li>
-        <li>No tracking.</li>
-        <li>We do not sell your personal data.</li>
-      </ul>
-      <h2>Third-party content</h2>
-      <p>Movie and series information and artwork come from TMDB (The Movie Database).</p>
-      <p>Trailers are played from YouTube.</p>
-      <h2>Watch-history import</h2>
-      <p>Intermission includes watch-history import.</p>
-      <TodoNote><p>TODO: describe import sources, file handling and any service used to identify titles</p></TodoNote>
-      <h2>Account deletion</h2>
-      <p>You can delete your account from inside the app. Deleting your account removes your account and synced data from our server and includes revoking Sign in with Apple.</p>
-      <TodoNote><p>TODO: confirm data retention after deletion</p></TodoNote>
-      <h2>Children</h2>
-      <TodoNote><p>TODO: state the intended age audience</p></TodoNote>
-      <h2>Security</h2>
-      <TodoNote><p>TODO: describe security measures</p></TodoNote>
-      <h2>Changes to this policy</h2>
-      <p>If this policy changes, we will update this page and change the &ldquo;Last updated&rdquo; date above.</p>
-      <h2>Contact</h2>
-      <TodoNote><p>TODO: add contact email</p></TodoNote>
-      <p><a href="/apps/intermission/support/">Support &rarr;</a> &middot; <a href="/apps/intermission/">Back to Intermission &rarr;</a></p>
+  <header class="page-h">
+    <p class="meta up">Apps / Intermission / Privacy</p>
+    <h1>Intermission Privacy Policy</h1>
+    <p class="lede">Plain-language privacy policy for the Intermission iPhone app.</p>
+  </header>
+  <div class="body">
+    <nav class="toc" aria-label="On this page">
+      <a class="cur" href="#who">Who we are</a>
+      <a href="#collect">What we collect</a>
+      <a href="#stored">Where it is stored</a>
+      <a href="#not-do">What we do NOT do</a>
+      <a href="#third-party">Third-party content</a>
+      <a href="#import">Watch-history import</a>
+      <a href="#deletion">Account deletion</a>
+      <a href="#children">Children</a>
+      <a href="#security">Security</a>
+      <a href="#changes">Changes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div>
+      <div class="todo" role="note"><p><strong>DRAFT</strong></p><p>Draft: needs the owner&rsquo;s review before publishing</p><p>Last updated: {LAST_UPDATED}</p></div>
+      <section id="who" aria-labelledby="who-h">
+        <h2 id="who-h">Who we are</h2>
+        <p>Intermission is an iPhone app by Shashank Shandilya.</p>
+        <p>Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+      </section>
+      <section id="collect" aria-labelledby="collect-h">
+        <h2 id="collect-h">What we collect</h2>
+        <p>We collect your account email address (or the private relay email address if you use Sign in with Apple) and your name.</p>
+        <p>We also store the library and watch data you create, including your watchlist, watched titles, episode progress and imported titles.</p>
+        <p>This data is synced to our server.</p>
+        <p>Intermission also supports guest accounts.</p>
+      </section>
+      <section id="stored" aria-labelledby="stored-h">
+        <h2 id="stored-h">Where it is stored</h2>
+        <p>This data is synced to our server.</p>
+        <div class="todo" role="note"><p>TODO: add hosting region and backup retention</p></div>
+      </section>
+      <section id="not-do" aria-labelledby="not-do-h">
+        <h2 id="not-do-h">What we do NOT do</h2>
+        <ul>
+          <li>No advertising.</li>
+          <li>No tracking.</li>
+          <li>We do not sell your personal data.</li>
+        </ul>
+      </section>
+      <section id="third-party" aria-labelledby="third-party-h">
+        <h2 id="third-party-h">Third-party content</h2>
+        <p>Movie and series information and artwork come from TMDB (The Movie Database).</p>
+        <p>Trailers are played from YouTube.</p>
+      </section>
+      <section id="import" aria-labelledby="import-h">
+        <h2 id="import-h">Watch-history import</h2>
+        <p>Intermission includes watch-history import.</p>
+        <div class="todo" role="note"><p>TODO: describe import sources, file handling and any service used to identify titles</p></div>
+      </section>
+      <section id="deletion" aria-labelledby="deletion-h">
+        <h2 id="deletion-h">Account deletion</h2>
+        <p>You can delete your account from inside the app. Deleting your account removes your account and synced data from our server and includes revoking Sign in with Apple.</p>
+        <div class="todo" role="note"><p>TODO: confirm data retention after deletion</p></div>
+      </section>
+      <section id="children" aria-labelledby="children-h">
+        <h2 id="children-h">Children</h2>
+        <div class="todo" role="note"><p>TODO: state the intended age audience</p></div>
+      </section>
+      <section id="security" aria-labelledby="security-h">
+        <h2 id="security-h">Security</h2>
+        <div class="todo" role="note"><p>TODO: describe security measures</p></div>
+      </section>
+      <section id="changes" aria-labelledby="changes-h">
+        <h2 id="changes-h">Changes to this policy</h2>
+        <p>If this policy changes, we will update this page and change the &ldquo;Last updated&rdquo; date above.</p>
+      </section>
+      <section id="contact" aria-labelledby="contact-h">
+        <h2 id="contact-h">Contact</h2>
+        <p>Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+        <p><a href="/apps/intermission/support/">Support &rarr;</a> &middot; <a href="/apps/intermission/">Back to Intermission &rarr;</a></p>
+      </section>
     </div>
   </div>
 </Base>
-<style>
-.draft{border:4px solid var(--color-ink);background:var(--color-pink);box-shadow:var(--shadow-small);padding:var(--space-5);margin-bottom:var(--space-6);font-weight:700}
-.draft>*+*{margin-top:var(--space-2)}
-</style>

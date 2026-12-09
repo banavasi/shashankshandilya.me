@@ -9,28 +9,23 @@ interface Props {
   description: string;
   image?: string;
   pageType?: string;
+  kolam?: boolean;
+  preview?: boolean;
 }
 
-const {
-  title,
-  description,
-  image = "/og.png",
-  pageType = "website",
-} = Astro.props;
-
+const { title, description, image = "/og.png", pageType = "website", kolam = false, preview = false } = Astro.props;
 const site = Astro.site ?? new URL(SITE_URL);
 const canonical = new URL(Astro.url.pathname, site);
 const ogImage = new URL(image, site);
-const documentTitle =
-  title === SITE_NAME ? `${SITE_NAME} | ${TAGLINE}` : `${title} | ${SITE_NAME}`;
+const documentTitle = title === SITE_NAME ? SITE_NAME : `${title} | ${SITE_NAME}`;
 const ogImageAlt = `${SITE_NAME} - ${TAGLINE}`;
 ---
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline src="/js/theme.js"></script>
     <title>{documentTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -48,29 +43,23 @@ const ogImageAlt = `${SITE_NAME} - ${TAGLINE}`;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
-    <meta name="theme-color" content="#FFF8E7" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F4F0" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E0E0E" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/fraunces-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/geist-normal.woff2" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip" href="#main">Skip to content</a>
     <SiteHeader />
-    <main id="main" tabindex="-1">
+    <main id="main" class="wrap">
       <slot />
     </main>
     <SiteFooter />
+    {kolam ? <script is:inline src="/js/kolam.js" defer></script> : null}
+    {preview ? <script is:inline src="/js/preview.js" defer></script> : null}
   </body>
 </html>
-
-<style>
-  main {
-    display: block;
-    padding-block: var(--space-7) var(--space-8);
-  }
-
-  @media print {
-    main {
-      padding-block: 0;
-    }
-  }
-</style>

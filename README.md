@@ -5,103 +5,130 @@ Phoenix area, Arizona, USA. Live at https://shashankshandilya.me
 
 ## Stack
 
-- Astro (static output, no SSR adapter, no server runtime)
-- TypeScript, plain CSS only (global.css plus component-scoped styles)
-- No JavaScript frameworks, no client scripts, no analytics, no tracking
-- Content collections with Markdown, rendered with Astro's `render()` helper
-- Hosting: Cloudflare Pages (static files from `dist/`)
-- Node pinned to 22.23.4 in `.nvmrc`
+- Astro, static output only (no SSR adapter, no server runtime)
+- TypeScript and plain CSS (all of it in src/styles/global.css). No
+  Tailwind, no UI framework, no npm UI dependencies.
+- Tiny hand-written plain JavaScript in public/js/: theme.js (theme
+  boot and the diamond theme reveal, loaded as a blocking script in
+  the head), kolam.js (Home hero only) and preview.js (project-list
+  hover and focus preview). Together they stay under the 4.5 KB
+  minified budget. No framework, no analytics, no tracking.
+- Content: Astro content collection for the About page, and typed
+  TypeScript data modules under src/data/ for structured lists.
+- Hosting: Cloudflare Pages, serving the static output in dist/.
 
-## Local development
+## Design notes
 
-Run these commands from the repository root:
+Threshold v2: ink on paper. Near-black ink on off-white paper, a true
+black-grey dark mode, and one warm accent (madder). No cards, no
+gradients and no glows. Lists are dense hairline rows.
+
+- Light and dark theme. public/js/theme.js is loaded as a small
+  blocking external script in the head so there is no flash of the
+  wrong theme. It sets the dark class on the html element from
+  localStorage or prefers-color-scheme, and the toggle reveals the new
+  theme with a diamond clip-path (an instant swap under reduced
+  motion or without View Transitions support).
+- Self-hosted fonts from public/fonts/: Fraunces for display, Geist
+  for body and UI, and Geist Mono for meta, each with system fallback
+  stacks and font-display: swap.
+- The only decorative motion is the hand-drawn Mark that draws itself
+  in, the kolam halo on the Home hero only, and the diamond theme
+  reveal. All of it respects prefers-reduced-motion.
+- Routes: /, /projects/ plus one product page per project at
+  /projects/<slug>/ (generated from src/data/projects.json),
+  /about/, /resume/, /apps/, /apps/intermission/ with its privacy and
+  support subpages, and /404. The sitemap integration lists every
+  route, including all product pages, with trailing slashes.
+
+## Commands
+
+Run these from the repository root:
 
 ```sh
 npm ci          # install dependencies exactly from package-lock.json
 npm run dev     # local dev server
-npm run build   # type-check safe static build into dist/
-npm run check   # npx astro check (type and template check)
-npm run preview # preview the production build in dist/
+npm run build   # static build into dist/
+npm run check   # astro check (type and template check)
 ```
 
-`npm run build` must pass, and `npm run check` must report no errors.
-The build produces `dist/sitemap-index.xml` (from the sitemap integration
-configured in `astro.config.mjs`) and `dist/404.html` (from
-`src/pages/404.astro`).
+npm run build must pass and npm run check must report no errors. The
+build produces dist/sitemap-index.xml (from the sitemap integration in
+astro.config.mjs) and dist/404.html (from src/pages/404.astro).
 
 ## Where content lives
 
-| Location | What it holds |
-| --- | --- |
-| `src/content/apps/` | One Markdown file per app or project, with frontmatter for title, tagline, description, status, repo URL, page path, order, color and tags. Schema is in `src/content.config.ts` (`apps` collection). |
-| `src/content/experience/` | Job history entries for the resume page (`experience` collection). |
-| `src/content/pages/` | Long-form page copy, for example about, skills and education (`pages` collection). |
-| `src/data/site.ts` | Site-wide values: name, URL, tagline, GitHub URL, location and navigation. Edit names, links and navigation here. |
-| `src/pages/` | Route templates (`.astro` files). These read the collections above; you rarely need to edit them for copy changes. |
-| `src/layouts/`, `src/components/` | Shared layout and reusable components. |
-| `src/styles/global.css` | Global plain-CSS design tokens and base styles. |
-| `public/` | Static files copied verbatim to `dist/`, including `favicon.svg`, `og.png`, `_headers`, `_redirects` and `robots.txt`. |
+- src/data/projects.json: the staged project data (23 projects, in
+  display order). src/data/projects.ts imports it and exports the
+  typed Project list, CATEGORIES, PROJECTS (stable-sorted by category
+  order), projectBySlug, projectsByCategory, neighbours, SELECTED,
+  typeLabel, stackShort and iconFor. Content gaps in that data (empty
+  problem, how, outcome, year, images and stack fields, and the
+  company-work projects) are listed in docs/content-todo.md. To add a project, add one entry
+  to the JSON; add any new icon key to src/data/icons.ts first. Only
+  link to public URLs; see the rule below.
+- src/data/experience.ts: work history for the Resume page.
+- src/data/skills.ts: skill groups and spoken languages.
+- src/data/education.ts: education and certifications.
+- src/content/pages/about.md: the About page copy, rendered through
+  the pages content collection defined in src/content.config.ts.
+- src/data/site.ts: site-wide values such as the name, URL, tagline,
+  GitHub and LinkedIn URLs, contact email, navigation and
+  RESUME_PDF_URL. RESUME_PDF_URL stays empty until a current resume
+  PDF exists; while it is empty the Resume page says a PDF version is
+  coming soon and shows no download button.
+- src/pages/: route templates (.astro files).
+- src/layouts/ and src/components/: shared layout and components.
+- src/styles/global.css: global design tokens and base styles.
+- public/: static files copied verbatim to dist/, including
+  favicon.svg, og.png, images/avatar.png, _headers, _redirects and
+  robots.txt.
 
-To edit ordinary copy, change the Markdown file under `src/content/` and
-rebuild. To change site-wide facts such as the GitHub URL or navigation,
-edit `src/data/site.ts`.
+To edit ordinary copy, change the data module or Markdown file above
+and rebuild. Unknown facts are marked in source with a TODO comment
+and render nothing on the page, except the visible TODO notes on the
+Intermission privacy and support pages, which are shown as a quiet
+bordered note until the owner fills them in. Search for TODO in src/
+to find every gap.
 
-## How to add an app
-
-1. Add a Markdown file in `src/content/apps/`, for example
-   `src/content/apps/my-app.md`, with frontmatter that matches the `apps`
-   schema in `src/content.config.ts`: `title`, `tagline`, `description`,
-   `status` (`live`, `in-progress`, `coming-soon` or `private`),
-   `repoUrl` (optional), `pagePath` (optional), `order`, `color`
-   (`yellow`, `pink`, `blue`, `green` or `orange`), and `tags`.
-   The app then appears automatically on the apps index page.
-2. If the app needs its own detail page, create it under `src/pages/apps/`,
-   for example `src/pages/apps/my-app/index.astro`, and set `pagePath`
-   in the frontmatter to the matching URL, for example `/apps/my-app/`.
-   Intermission is the worked example: `src/content/apps/intermission.md`
-   plus `src/pages/apps/intermission/index.astro`, with privacy and
-   support pages beside it.
-3. Do not invent facts. For unknown details write a placeholder that
-   starts with `TODO:` in the Markdown, as below.
-
-## Finding placeholders
-
-Unfinished content is marked with `TODO:` so no gap ships as fake copy.
-List every placeholder before publishing:
-
-```sh
-grep -rn TODO src public
-```
-
-Placeholders also render with a dashed-border style on the site so they
-are visible in the browser, not just in the source.
+Rule: never link private repos. Only link to repositories and URLs
+that are public and listed in src/data/projects.json.
 
 ## Deploy on Cloudflare Pages
 
-The owner connects this GitHub repository in the Cloudflare dashboard.
-There is no deploy workflow, no GitHub Pages, and no wrangler config in
-this repo. Cloudflare Pages runs the build itself. There is no GitHub
-Actions workflow in this repo; an optional build-only CI example
-(`npm ci`, `astro check`, `npm run build`, no deploy, no secrets) is kept
-at `docs/ci.yml.example` and can be copied to `.github/workflows/ci.yml`
-later by someone whose GitHub token has the workflow scope.
+Cloudflare Pages auto-deploys on push to main. There is no deploy
+workflow and no wrangler config in this repo. docs/ci.yml.example is
+only an example build check; it is not a .github workflow and does not
+deploy anything.
 
-Use these exact settings in Cloudflare Pages:
+Use these settings in Cloudflare Pages:
 
-| Setting | Value |
-| --- | --- |
-| Framework preset | Astro |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-| Root directory | (leave empty) |
-| Production branch | `main` |
-| Environment variable | `NODE_VERSION` = `22.23.4` (same as `.nvmrc`) |
+- Framework preset: Astro
+- Build command: npm run build
+- Build output directory: dist
+- Root directory: leave empty
+- Production branch: main
+- Environment variable: NODE_VERSION set to the version in .nvmrc
 
-Then add the custom domains `shashankshandilya.me` and `www` under
-Cloudflare Pages, Custom domains, for this project.
+## CSP note
 
-Security and cache headers come from `public/_headers`, which Cloudflare
-Pages applies automatically from the output directory. Convenience
-redirects come from `public/_redirects` in the same way. Crawler rules
-live in `public/robots.txt` and point to
-`https://shashankshandilya.me/sitemap-index.xml`.
+public/_headers sets a strict Content-Security-Policy:
+default-src 'self'; script-src 'self'; style-src 'self';
+img-src 'self' data:; font-src 'self'; connect-src 'self';
+object-src 'none'; base-uri 'self'; form-action 'self';
+frame-ancestors 'none'. That is why the site has no inline script
+bodies, no inline style blocks in the built HTML, no style
+attributes and no external fonts, images, scripts or stylesheets:
+Astro is configured with inlineStylesheets 'never', and the only
+JavaScript is the small plain files in public/js/, loaded with
+<script is:inline src="/js/NAME.js"></script>, which the policy
+allows. Setting styles from JavaScript through CSSOM properties is
+allowed; setAttribute('style', ...) is not. Keep those files small
+and framework-free. public/_headers also sets cache rules for
+/_astro/*, /fonts/*, /js/*, /images/* and /diagrams/*.
+
+Security and cache headers come from public/_headers, which
+Cloudflare Pages applies automatically from the output directory.
+Redirects come from public/_redirects in the same way, and
+public/robots.txt points crawlers to
+https://shashankshandilya.me/sitemap-index.xml.

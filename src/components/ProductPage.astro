@@ -1,0 +1,162 @@
+---
+import Icon from "./Icon.astro";
+import Facts from "./Facts.astro";
+import InternalNote from "./InternalNote.astro";
+import Diagram from "./Diagram.astro";
+import PrevNext from "./PrevNext.astro";
+import { CATEGORIES, iconFor, neighbours } from "../data/projects";
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const category = CATEGORIES.find((item) => item.id === project.category);
+const adjacent = neighbours(project.slug);
+const isExternal = (href: string) => href.startsWith("http");
+
+const linkItems = [
+  project.links.live
+    ? { href: project.links.live, label: project.links.live.startsWith("/") ? "App page" : "Live site", primary: false }
+    : null,
+  project.links.repo
+    ? { href: project.links.repo, label: project.links.repoLabel ?? "Source on GitHub", primary: true }
+    : null,
+  project.links.npm ? { href: project.links.npm, label: "On npm", primary: false } : null,
+  project.links.appStore ? { href: project.links.appStore, label: "App Store", primary: false } : null,
+].filter((item): item is { href: string; label: string; primary: boolean } => item !== null);
+
+const heroIndex = project.images.findIndex(
+  (image) => image.kind === "real-live-site" || (image.kind === "real" && image.caption !== "App icon"),
+);
+const heroImage = heroIndex >= 0 ? project.images[heroIndex] : undefined;
+const galleryImages = project.images.filter((_, index) => index !== heroIndex);
+const hasGallery = galleryImages.length > 0 || project.sketches.length > 0;
+const hasStack = project.stack.length > 0 || project.diagrams.length > 0 || project.features.length > 0;
+
+type SectionDef = { id: string; label: string };
+const sections: SectionDef[] = [];
+if (project.problem) sections.push({ id: "problem", label: "Problem" });
+if (project.built.length) sections.push({ id: "built", label: "What I built" });
+if (project.how.length) sections.push({ id: "how", label: "How" });
+if (project.outcome) sections.push({ id: "outcome", label: "Outcome" });
+if (hasStack) sections.push({ id: "stack", label: "Stack and architecture" });
+if (hasGallery) sections.push({ id: "gallery", label: "Gallery" });
+const sectionNumber = (id: string) => {
+  const index = sections.findIndex((section) => section.id === id);
+  return index >= 0 ? String(index + 1).padStart(2, "0") : "";
+};
+---
+
+<p class="crumbs"><a href="/projects/">Projects</a> / {category ? <a href={`/projects/#${category.id}`}>{category.title}</a> : null}</p>
+
+<section class="ph-hero">
+  <div>
+    <span class="ic"><Icon name={iconFor(project)} size={24} /></span>
+    <h1>{project.name}</h1>
+    <p class="lede">{project.oneLiner}</p>
+    {project.companyWork ? <InternalNote project={project} /> : null}
+    {linkItems.length ? (
+      <div class="links">
+        {linkItems.map((item) => (
+          <a class={item.primary ? "btn primary" : "btn"} href={item.href} rel={isExternal(item.href) ? "noopener noreferrer" : undefined}>{item.label}</a>
+        ))}
+      </div>
+    ) : null}
+  </div>
+  <Facts project={project} />
+</section>
+
+{heroImage ? (
+  <figure class="hero-fig">
+    <div class="frame wide">
+      <img src={heroImage.src} width={heroImage.width} height={heroImage.height} alt={heroImage.caption} loading="eager" decoding="async" />
+    </div>
+    <figcaption>
+      <span>{heroImage.caption}</span>
+      {heroImage.kind === "real-live-site" ? <span class="badge-live">Live site, captured Dec 8, 2026</span> : null}
+    </figcaption>
+  </figure>
+) : null}
+
+{sections.length ? (
+  <div class="body">
+    <nav class="toc" aria-label="On this page">
+      {sections.map((section, index) => (
+        <a class={index === 0 ? "cur" : undefined} href={`#${section.id}`}>{section.label}</a>
+      ))}
+    </nav>
+    <div>
+      {project.problem ? (
+        <section id="problem" aria-labelledby="h-problem">
+          <h2 id="h-problem"><span class="n">{sectionNumber("problem")}</span>Problem</h2>
+          <p>{project.problem}</p>
+        </section>
+      ) : null}
+
+      {project.built.length ? (
+        <section id="built" aria-labelledby="h-built">
+          <h2 id="h-built"><span class="n">{sectionNumber("built")}</span>What I built</h2>
+          {project.built.map((item) => <p>{item}</p>)}
+        </section>
+      ) : null}
+
+      {project.how.length ? (
+        <section id="how" aria-labelledby="h-how">
+          <h2 id="h-how"><span class="n">{sectionNumber("how")}</span>How</h2>
+          {project.how.map((item) => <p>{item}</p>)}
+        </section>
+      ) : null}
+
+      {project.outcome ? (
+        <section id="outcome" aria-labelledby="h-outcome">
+          <h2 id="h-outcome"><span class="n">{sectionNumber("outcome")}</span>Outcome</h2>
+          <p>{project.outcome}</p>
+        </section>
+      ) : null}
+
+      {hasStack ? (
+        <section id="stack" aria-labelledby="h-stack">
+          <h2 id="h-stack"><span class="n">{sectionNumber("stack")}</span>Stack and architecture</h2>
+          {project.stack.length ? (
+            <ul class="stack">{project.stack.map((item) => <li>{item}</li>)}</ul>
+          ) : null}
+          {project.diagrams.map((diagram) => (
+            <Diagram title={diagram.title} caption={diagram.caption} light={diagram.light} dark={diagram.dark} width={diagram.width} height={diagram.height} illustrative={diagram.illustrative} />
+          ))}
+          {project.features.length ? (
+            <Fragment>
+              <h3 class="features-h">Notable features</h3>
+              <ul class="features">{project.features.map((feature) => <li>{feature}</li>)}</ul>
+            </Fragment>
+          ) : null}
+        </section>
+      ) : null}
+
+      {hasGallery ? (
+        <section id="gallery" aria-labelledby="h-gallery">
+          <h2 id="h-gallery"><span class="n">{sectionNumber("gallery")}</span>Gallery</h2>
+          <div class="gallery">
+            {galleryImages.map((image, index) => (
+              <figure class={index === 0 ? "gallery-item big" : "gallery-item"}>
+                <div class="frame">
+                  <img class="gal-img" src={image.src} width={image.width} height={image.height} alt={image.caption} loading="lazy" decoding="async" />
+                </div>
+                <figcaption>
+                  <span>{image.caption}</span>
+                  {image.kind === "real-live-site" ? <span class="badge-live">Live site, captured Dec 8, 2026</span> : null}
+                </figcaption>
+              </figure>
+            ))}
+            {project.sketches.map((sketch, index) => (
+              <Diagram title={sketch.title} caption={sketch.caption} light={sketch.light} dark={sketch.dark} width={sketch.width} height={sketch.height} illustrative={true} sketch={true} big={galleryImages.length === 0 && index === 0} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+    </div>
+  </div>
+) : null}
+
+{adjacent ? <PrevNext previous={adjacent.previous} next={adjacent.next} /> : null}

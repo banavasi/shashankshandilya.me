@@ -1,65 +1,73 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import Badge from "../../../components/Badge.astro";
-import TodoNote from "../../../components/TodoNote.astro";
-const features = [
-  { title: "Track movies and series" },
-  { title: "Trailers feed" },
-  { title: "Upcoming episodes" },
-  { title: "Per-episode watch progress" },
-  { title: "Watch-history import" },
+import Icon from "../../../components/Icon.astro";
+import type { IconKey } from "../../../data/icons";
+import { CONTACT_EMAIL } from "../../../data/site";
+const features: { label: string; icon: IconKey }[] = [
+  { label: "Track movies and series", icon: "phone" },
+  { label: "Trailers feed", icon: "sparkle" },
+  { label: "Upcoming episodes", icon: "route" },
+  { label: "Per-episode watch progress", icon: "chart" },
+  { label: "Watch-history import", icon: "download" },
 ];
 ---
 <Base title="Intermission" description="Intermission is an iPhone app to track movies and series, with trailers, upcoming episodes and episode progress.">
-  <div class="container">
-    <section class="hero nb-card bg-yellow">
-      <Badge color="pink">iPhone &middot; iOS 17+</Badge>
-      <h1 class="hero-title">Intermission</h1>
-      <p class="pitch">Track movies and series, follow upcoming episodes, and keep episode progress in one place.</p>
-      <TodoNote><p>TODO: confirm App Store status and add App Store URL</p></TodoNote>
-      <p class="row">
-        <a class="nb-btn" href="/apps/intermission/support/">Support</a>
-        <a class="nb-btn alt" href="/apps/intermission/privacy/">Privacy policy</a>
-      </p>
-    </section>
-
-    <section class="section" aria-labelledby="features-heading">
-      <h2 id="features-heading">Features</h2>
-      <div class="nb-grid">
-        {features.map((f, i) => (
-          <article class:list={["nb-card", i % 3 === 0 ? "bg-pink" : i % 3 === 1 ? "bg-blue" : "bg-green"]}>
-            <h3>{f.title}</h3>
-          </article>
-        ))}
+  <p class="crumbs"><a href="/apps/">Apps</a> / Intermission</p>
+  <section class="im-hero" aria-labelledby="im-h">
+    <div>
+      <img class="app" src="/images/intermission/intermission-icon.png" width="96" height="96" alt="Intermission app icon" />
+      <h1 id="im-h">Intermission</h1>
+      <p class="lede">Track movies and series, follow upcoming episodes, and keep episode progress in one place.</p>
+      <dl class="facts im-facts">
+        <dt>Status</dt><dd>In beta on TestFlight</dd>
+        <dt>Requires</dt><dd>iPhone &middot; iOS 17 or later</dd>
+      </dl>
+      <div class="links">
+        <a class="btn" href="/projects/intermission/">Project page</a>
+        <a class="btn" href="/apps/intermission/support/">Support</a>
+        <a class="btn" href="/apps/intermission/privacy/">Privacy policy</a>
       </div>
-    </section>
-
-    <section class="section nb-card bg-white" aria-labelledby="req-heading">
-      <h2 id="req-heading">Requirements</h2>
-      <p>Intermission needs an iPhone with iOS 17 or later.</p>
-    </section>
-
-    <section class="section" aria-labelledby="shots-heading">
-      <h2 id="shots-heading">Screenshots</h2>
-      <TodoNote><p>TODO: add screenshots</p></TodoNote>
-    </section>
-
-    <section class="section nb-card bg-orange" aria-labelledby="help-heading">
-      <h2 id="help-heading">Help and privacy</h2>
-      <p><a href="/apps/intermission/support/">Support and FAQ &rarr;</a></p>
-      <p><a href="/apps/intermission/privacy/">Privacy policy &rarr;</a></p>
-    </section>
-
-    <p class="attribution">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    </div>
+  </section>
+  <div class="body im-body">
+    <nav class="toc" aria-label="On this page">
+      <a class="cur" href="#features">Features</a>
+      <a href="#support">Support</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+    <div>
+      <section id="features" aria-labelledby="features-h">
+        <h2 id="features-h"><span class="n">01</span>Features</h2>
+        <ul class="prows plist-simple">
+          {features.map((feature) => (
+            <li class="prow"><span class="ic" aria-hidden="true"><Icon name={feature.icon} /></span><span class="nm">{feature.label}</span></li>
+          ))}
+        </ul>
+        <h3 class="features-h">Requirements</h3>
+        <p>Intermission needs an iPhone with iOS 17 or later.</p>
+      </section>
+      <section id="support" aria-labelledby="help-h">
+        <h2 id="help-h"><span class="n">02</span>Help and privacy</h2>
+        <ul class="prows plist-simple">
+          <li>
+            <a class="prow" href="/apps/intermission/support/">
+              <span class="ic" aria-hidden="true"><Icon name="mail" /></span>
+              <span class="nm"><span class="t">Support and FAQ</span></span>
+              <span class="ds">Contact: {CONTACT_EMAIL}</span>
+              <svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+            </a>
+          </li>
+          <li>
+            <a class="prow" href="/apps/intermission/privacy/" id="privacy">
+              <span class="ic" aria-hidden="true"><Icon name="shield" /></span>
+              <span class="nm"><span class="t">Privacy policy</span> <span class="org">Draft</span></span>
+              <span class="ds">Last updated December 2026</span>
+              <svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <p class="muted">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    </div>
   </div>
 </Base>
-<style>
-.hero{margin-bottom:var(--space-7)}
-.hero-title{font-size:var(--font-size-hero);margin-block:var(--space-4)}
-.pitch{font-size:var(--font-size-lg);font-weight:600;max-width:55ch;margin-bottom:var(--space-5)}
-.row{display:flex;flex-wrap:wrap;gap:var(--space-4);margin-top:var(--space-5)}
-.alt{background:var(--color-white)}
-.section{margin-bottom:var(--space-7)}
-.section>h2{margin-bottom:var(--space-5)}
-.attribution{font-size:var(--font-size-sm,0.875rem);margin-bottom:var(--space-7)}
-</style>

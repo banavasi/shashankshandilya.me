@@ -1,0 +1,1357 @@
+[
+ {
+  "slug": "software-factory",
+  "name": "Software Factory",
+  "category": "ai",
+  "featured": true,
+  "oneLiner": "A harness for autonomous app delivery: ticket kits feed a driver that runs a coding agent, an independent review agent, a fix pass and a build gate, then merges on green.",
+  "org": null,
+  "status": "Active",
+  "stack": [
+   "Bash",
+   "Python",
+   "Git",
+   "GitHub CLI",
+   "Codemagic",
+   "Cloudflare Pages",
+   "Tailscale",
+   "Oracle Cloud Always Free (Ampere A1)",
+   "Ubuntu 24.04"
+  ],
+  "features": [
+   "Independent review before merge",
+   "Resumable runs with durable state and logs",
+   "Per-run pull request",
+   "Merge on green",
+   "Runs on a free-tier ARM server"
+  ],
+  "role": "Designed and built the harness",
+  "roleNote": null,
+  "roleUnconfirmed": false,
+  "timeframe": {
+   "first": "2026-11-23",
+   "last": "2026-12-08"
+  },
+  "year": "2026",
+  "links": {},
+  "companyWork": false,
+  "publicRepo": false,
+  "problem": "Coding agents write code quickly, but a feature still needs someone to cut it into tickets, run the agent, get an independent review, verify the build and merge. Doing that by hand each time is the slow part.",
+  "built": [
+   "Ticket kits: a shared preamble of rules plus numbered tickets (id, title, verification level).",
+   "A resumable driver that runs each ticket as a coding-agent pass, an independent read-only review-agent pass, a fix pass, then a build-verify gate.",
+   "Guards: path allow-lists, static checks (for example no inline scripts on the web kit), per-ticket commits and a pull request per run.",
+   "Merge on green, with CI through Codemagic (iOS TestFlight builds) and Cloudflare Pages previews (web).",
+   "The server setup: an Oracle Cloud Always Free ARM VM (4 OCPU, 24 GB, Ubuntu 24.04), operator access over a private tailnet, agents run as a separate no-sudo user."
+  ],
+  "how": [
+   "Each run has a kit (preamble + tickets) and a run directory with state, logs and a summary; the driver is resumable and can be stopped between tickets with a STOP file.",
+   "Coding pass: a headless coding agent edits the repo in a sandbox. Review pass: a different, read-only review agent returns a verdict (LGTM or a list of issues). Fix pass: the coding agent addresses the issues.",
+   "Verify gate: install, type-check, build and level-specific static checks. A red gate feeds the failure back to the coding agent.",
+   "Green commits are pushed to a branch; one pull request per run; merge happens on green when enabled.",
+   "Mobile: pushes to main trigger Codemagic, which signs and uploads to TestFlight. Web: Cloudflare Pages builds a preview per branch and deploys main."
+  ],
+  "outcome": "Shipped Intermission to TestFlight and this website.",
+  "images": [],
+  "diagrams": [
+   {
+    "name": "factory-pipeline",
+    "title": "Software Factory: pipeline",
+    "caption": "Architecture sketch of the delivery pipeline, from a ticket kit to a merged change and its deploy.",
+    "illustrative": false,
+    "light": "/diagrams/software-factory/factory-pipeline-light.svg",
+    "dark": "/diagrams/software-factory/factory-pipeline-dark.svg",
+    "width": 1080,
+    "height": 712
+   },
+   {
+    "name": "review-loop",
+    "title": "Software Factory: review loop",
+    "caption": "The review loop: every change is written by one agent and checked by a different, read-only one before it can merge.",
+    "illustrative": false,
+    "light": "/diagrams/software-factory/review-loop-light.svg",
+    "dark": "/diagrams/software-factory/review-loop-dark.svg",
+    "width": 1040,
+    "height": 442
+   }
+  ],
+  "sketches": []
+ },
+ {
+  "slug": "intermission",
+  "name": "Intermission",
+  "category": "apps",
+  "featured": true,
+  "oneLiner": "iPhone app to track movies and series, with a trailers feed, upcoming episodes, per-episode watch progress and watch-history import.",
+  "org": null,
+  "status": "Active (in beta on TestFlight)",
+  "stack": [
+   "Swift",
+   "SwiftUI",
+   "SwiftData",
+   "XcodeGen",
+   "TMDB API",
+   "PocketBase",
+   "Codemagic",
+   "TestFlight"
+  ],
+  "features": [
+   "Trailers feed and Shorts",
+   "Swipe taste deck",
+   "Series tracking with episode progress",
+   "Watch-history import",
+   "Faceted search"
+  ],
+  "role": "Author",
+  "roleNote": null,
+  "roleUnconfirmed": false,
+  "timeframe": {
+   "first": "2026-12-06",
+   "last": "2026-12-08"
+  },
+  "year": "2026",
+  "links": {
+   "live": "/apps/intermission/"
+  },
+  "companyWork": false,
+  "publicRepo": false,
+  "problem": "A private, iPhone-only place for movies and series to watch (and, later, recipes). Instagram-saved titles and watch history live in too many places.",
+  "built": [
+   "Discover feed: hero trailer, filter chips, new trailers, trending actors, movies and series rows.",
+   "Shorts: full-screen vertical trailer clips; tapping a clip collapses it into a pinned 16:9 card with overview, cast and related titles.",
+   "Swipe deck: like, skip, watchlist, undo, saved on device.",
+   "Wiki-style movie, series and person pages that link to each other.",
+   "Library: watchlist, liked, skipped; follow series with upcoming-episode view and local notifications; per-episode watch progress.",
+   "Faceted search; watch-history import (Netflix, Letterboxd, IMDb, pasted list).",
+   "Sign-in (email, Apple, Google), account deletion, privacy manifest and App Store compliance work."
+  ],
+  "how": [
+   "SwiftUI app, SwiftData on device, TMDB for catalog data (with attribution).",
+   "Video order: Apple iTunes preview in AVPlayer, then a short YouTube segment in the in-app player, then the poster. Playback never leaves the app.",
+   "Accounts and sync through a PocketBase backend on the owner's server (Sources/Auth, Sources/Sync); falls back to a built-in mock catalog with a 'Demo data' badge when TMDB is unreachable.",
+   "Project generated with XcodeGen; Codemagic builds, signs and uploads to TestFlight on each push to main."
+  ],
+  "outcome": "In beta on TestFlight.",
+  "images": [
+   {
+    "src": "/images/intermission/intermission-icon.png",
+    "kind": "real",
+    "caption": "App icon",
+    "width": 1024,
+    "height": 1024
+   }
+  ],
+  "diagrams": [
+   {
+    "name": "architecture",
+    "title": "Intermission: architecture",
+    "caption": "Architecture sketch: SwiftUI app, on-device storage, TMDB catalog, PocketBase sync, Codemagic to TestFlight.",
+    "illustrative": false,
+    "light": "/diagrams/intermission/architecture-light.svg",
+    "dark": "/diagrams/intermission/architecture-dark.svg",
+    "width": 1120,
+    "height": 452
+   },
+   {
+    "name": "video-fallback",
+    "title": "Intermission: video playback order",
+    "caption": "How a trailer plays: Apple preview first, then a short in-app YouTube segment, then the poster.",
+    "illustrative": false,
+    "light": "/diagrams/intermission/video-fallback-light.svg",
+    "dark": "/diagrams/intermission/video-fallback-dark.svg",
+    "width": 1010,
+    "height": 147
+   }
+  ],
+  "sketches": [
+   {
+    "name": "sketch-discover",
+    "title": "Intermission: Discover and Shorts (sketch)",
+    "caption": "Illustrative sketch of the Discover feed and Shorts, not a screenshot.",
+    "light": "/diagrams/intermission/sketch-discover-light.svg",
+    "dark": "/diagrams/intermission/sketch-discover-dark.svg",
+    "width": 799,
+    "height": 528
+   }
+  ]
+ },
+ {
+  "slug": "shruthi-box",
+  "name": "Shruthi Box: Carnatic Studio",
+  "category": "apps",
+  "featured": false,
+  "oneLiner": "Native practice studio for Carnatic musicians: a tanpura drone, tala keeper, raga scale engine and live pitch finder in one app.",
+  "org": null,
+  "status": "TestFlight build shipped 2026-07-24",
+  "stack": [
+   "Expo",
+   "React Native",
+   "TypeScript",
+   "react-native-audio-api",
+   "RevenueCat",
+   "Sentry",
+   "PostHog",
+   "GitHub Actions",
+   "EAS"
+  ],
+  "features": [
+   "Offline-first practice studio",
+   "15 themes",
+   "Kannada and English"
+  ],
+  "role": "Author",
+  "roleNote": null,
+  "roleUnconfirmed": false,
+  "timeframe": {
+   "first": "2026-06-27",
+   "last": "2026-07-24"
+  },
+  "year": "2026",
+  "links": {
+   "repo": "https://github.com/banavasi/shruthi-site",
+   "repoLabel": "Support site on GitHub"
+  },
+  "companyWork": false,
+  "publicRepo": false,
+  "problem": "A Carnatic musician practising daily needs a reference pitch (shruthi), a rhythm keeper (tala), scale references and a way to check pitch, usually one-handed on a phone. Today that means a shelf of single-purpose tools.",
+  "built": [
+   "Tanpura drone, mridangam tala engine, 72-melakarta raga scale engine and a live-mic pitch and raga finder.",
+   "A fixed-token design system rendered across 15 themes and 15 screen templates, bilingual by design (English and Kannada).",
+   "Rebuilt from a static web app into one native Expo app with monetization, i18n and CI/CD."
+  ],
+  "how": [
+   "Expo / React Native with expo-router and zustand; react-native-audio-api for sound.",
+   "RevenueCat purchases, Sentry and PostHog are dependencies; EAS submit used for the first TestFlight build.",
+   "CI, OTA update and release workflows in GitHub Actions."
+  ],
+  "outcome": null,
+  "images": [
+   {
+    "src": "/images/shruthi-box/assets__icon-only.png",
+    "kind": "real",
+    "caption": "App icon",
+    "width": 1024,
+    "height": 1024
+   },
+   {
+    "src": "/images/shruthi-box/assets__splash.png",
+    "kind": "real",
+    "caption": "Splash screen",
+    "width": 2732,
+    "height": 2732
+   }
+  ],
+  "diagrams": [
+   {
+    "name": "architecture",
+    "title": "Shruthi Box: architecture",
+    "caption": "Architecture sketch from the repo manifest and product notes: Expo app, audio engine, and the release pipeline.",
+    "illustrative": false,
+    "light": "/diagrams/shruthi-box/architecture-light.svg",
+    "dark": "/diagrams/shruthi-box/architecture-dark.svg",
+    "width": 1035,
+    "height": 430
+   }
+  ],
+  "sketches": [
+   {
+    "name": "sketch-practice",
+    "title": "Shruthi Box: practice screen (sketch)",
+    "caption": "Illustrative sketch of the practice studio described in the product notes, not a screenshot.",
+    "light": "/diagrams/shruthi-box/sketch-practice-light.svg",
+    "dark": "/diagrams/shruthi-box/sketch-practice-dark.svg",
+    "width": 536,
+    "height": 558
+   }
+  ]
+ },
+ {
+  "slug": "shashankshandilya-me",
+  "name": "shashankshandilya.me",
+  "category": "apps",
+  "featured": false,
+  "oneLiner": "This website: Astro, static, served from Cloudflare Pages.",
+  "org": null,
+  "status": "Active",
+  "stack": [
+   "Astro",
+   "TypeScript",
+   "Cloudflare Pages"
+  ],
+  "features": [],
+  "role": "Author",
+  "roleNote": null,
+  "roleUnconfirmed": false,
+  "timeframe": {
+   "first": "2026-12-08",
+   "last": "2026-12-08"
+  },
+  "year": "2026",
+  "links": {
+   "repo": "https://github.com/banavasi/shashankshandilya.me",
+   "live": "https://shashankshandilya.me"
+  },
+  "companyWork": false,
+  "publicRepo": true,
+  "problem": "A personal site that lists the work in one place and is quick to maintain.",
+  "built": [
+   "Static Astro site with a typed project list, product pages, and the Intermission landing, privacy and support pages.",
+   "Strict content-security-policy headers and no third-party scripts."
+  ],
+  "how": [
+   "Cloudflare Pages builds main and every branch preview; pull requests are produced by the Software Factory."
+  ],
+  "outcome": null,
+  "images": [],
+  "diagrams": [
+   {
+    "name": "architecture",
+    "title": "This site: architecture",
+    "caption": "Architecture sketch: how a change reaches shashankshandilya.me.",
+    "illustrative": false,
+    "light": "/diagrams/shashankshandilya-me/architecture-light.svg",
+    "dark": "/diagrams/shashankshandilya-me/architecture-dark.svg",
+    "width": 887,
+    "height": 274
+   }
+  ],
+  "sketches": []
+ },
+ {
+  "slug": "sia",
+  "name": "Sia (OneOrigin AI platform)",
+  "category": "ai",
+  "featured": false,
+  "oneLiner": "OneOrigin's agentic AI engine for multi-agent workflows, GraphRAG knowledge extraction and document intelligence.",
+  "org": "OneOrigin",
+  "status": "Company product",
+  "stack": [
+   "LangChain",
+   "LangGraph",
+   "CrewAI",
+   "Python",
+   "TypeScript"
+  ],
+  "features": [],
+  "role": "Senior Technical Lead; architect of agentic solutions on top of it",
+  "roleNote": null,
+  "roleUnconfirmed": false,
+  "timeframe": {
+   "first": null,
+   "last": null
+  },
+  "year": null,
+  "links": {
+   "live": "https://www.oneorigin.us/"
+  },
+  "companyWork": true,
+  "publicRepo": false,
+  "problem": null,
+  "built": [
+   "Led development of Sia, OneOrigin's unified AI engine that powers multiple internal applications: workflow automation, intelligent document processing, real-time data analysis.",
+   "Architected agentic solutions on top of it with LangChain/LangGraph, CrewAI and custom frameworks."
+  ],
+  "how": [],
+  "outcome": null,
+  "images": [],
+  "diagrams": [
+   {
+    "name": "architecture",
+    "title": "Sia: high-level flow",
+    "caption": "Illustrative high-level sketch drawn from the public product description, not an internal architecture.",
+    "illustrative": true,
+    "light": "/diagrams/sia/architecture-light.svg",
+    "dark": "/diagrams/sia/architecture-dark.svg",
+    "width": 1030,
+    "height": 142
+   }
+  ],
+  "sketches": []
+ },
+ {
+  "slug": "airr",
+  "name": "AIRR (AI-Powered Rapid Recognition)",
+  "category": "ai",
+  "featured": false,
+  "oneLiner": "Agentic co-pilot for transcript evaluation and credit-transfer automation, where specialised agents parse documents, match credits and validate transfers.",
+  "org": "OneOrigin",
+  "status": "Company product",
+  "stack": [
+   "Agents on Sia"
+  ],
+  "features": [],
+  "role": "Technical Lead",
+  "roleNote": null,
+  "roleUnconfirmed": false,
+  "timeframe": {
+   "first": null,
+   "last": null
+  },
+  "year": null,
+  "links": {},
+  "companyWork": true,
+  "publicRepo": false,
+  "problem": null,
+  "built": [
+   "AI-powered co-pilot for transcript evaluation and credit-transfer automation, part of OneOrigin's EdTech platform; integrates with major CRM and student information systems."
+  ],
+  "how": [],
+  "outcome": null,
+  "images": [],
+  "diagrams": [
+   {
+    "name": "architecture",
+    "title": "AIRR: high-level flow",
+    "caption": "Illustrative sketch of the workflow described for AIRR, not a system diagram.",
+    "illustrative": true,
+    "light": "/diagrams/airr/architecture-light.svg",
+    "dark": "/diagrams/airr/architecture-dark.svg",
+    "width": 1120,
+    "height": 326
+   }
+  ],
+  "sketches": []
+ },
+ {
+  "slug": "hr-assist",
+  "name": "HR Assist (GenAI recruitment platform)",
+  "category": "ai",
+  "featured": false,
+  "oneLiner": "Agentic recruitment platform: agents screen candidates, schedule interviews, handle voice calls and transcripts, and score qualifications.",
+  "org": "OneOrigin",
+  "status": "Company product",
+  "stack": [],
+  "features": [],
+  "role": "Technical Lead",
+  "roleNote": null,
+  "roleUnconfirmed": false,
+  "timeframe": {
+   "first": null,
+   "last": null
+  },
+  "year": null,
+  "links": {},
+  "companyWork": true,
+  "publicRepo": false,
+  "problem": null,
+  "built": [
+   "GenAI application that calls candidates for interviews, processes transcripts and analyses qualifications."
+  ],
+  "how": [],
+  "outcome": null,
+  "images": [],
+  "diagrams": [
+   {
+    "name": "architecture",
+    "title": "HR Assist: high-level flow",
+    "caption": "Illustrative sketch of the agents described for HR Assist, not a system diagram.",
+    "illustrative": true,
+    "light": "/diagrams/hr-assist/architecture-light.svg",
+    "dark": "/diagrams/hr-assist/architecture-dark.svg",
+    "width": 920,
+    "height": 408
+   }
+  ],
+  "sketches": []
+ },
+ {
+  "slug": "graphpulse",
+  "name": "GraphPulse",
+  "category": "ai",
+  "featured": false,
+  "oneLiner": "GraphRAG database MVP with hybrid vector and graph search, built with FastAPI, PostgreSQL 16 and Apache AGE, with 49+ API endpoints, multi-user RBAC and cost tracking.",
+  "org": "OneOrigin (README: 'for OneOrigin')",
+  "status": "MVP, not updated since Dec 2025",
+  "stack": [
+   "Python 3.13",
+   "FastAPI",
+   "PostgreSQL 16",
+   "pgvector",
+   "Apache AGE",
+   "OpenRouter",
+   "TanStack Start",
+   "React",
+   "Docker",
+   "uv"
+  ],
+  "features": [
+   "Hybrid vector + graph search",
+   "Multi-user RBAC",
+   "Cost tracking"
+  ],
+  "role": "Architect & Developer",
+  "roleNote": null,
+  "roleUnconfirmed": false,
+  "timeframe": {
+   "first": "2025-12-26",
+   "last": "2025-12-28"
+  },
+  "year": "2025",
+  "links": {},
+  "companyWork": false,
+  "publicRepo": false,
+  "problem": "Replace Supabase with a database that has hybrid vector and graph search for OneOrigin.",
+  "built": [
+   "FastAPI backend with JWT auth, document upload and management, chunking and 1536-dim embeddings, vector search, graph layer with entity extraction, hybrid search, RBAC and admin controls, admin settings (AI models), cost tracking and Apache AGE Cypher queries: 49+ endpoints in 10 features.",
+   "React admin frontend (TanStack Start)."
+  ],
+  "how": [
+   "Client apps call a FastAPI service (auth, documents, processing, search, graph, admin routes).",
+   "PostgreSQL 16 with pgvector for embeddings, Apache AGE for the knowledge graph, row-level security; LLM and embedding calls go through OpenRouter."
+  ],
+  "outcome": "A working MVP with 49+ API endpoints, according to the project README.",
+  "images": [
+   {
+    "src": "/images/graphpulse/docs__images__architecture-diagram-3-admin-ui-ux-flow.png",
+    "kind": "real",
+    "caption": "Search flow, from the repo docs",
+    "width": 2485,
+    "height": 4054
+   },
+   {
+    "src": "/images/graphpulse/docs__images__architecture-diagram-4-rbac-controller.png",
+    "kind": "real",
+    "caption": "RBAC controller flow, from the repo docs",
+    "width": 7657,
+    "height": 3330
+   }
+  ],
+  "diagrams": [
+   {
+    "name": "architecture",
+    "title": "GraphPulse: architecture",
+    "caption": "Architecture sketch from the repo docs: client apps, FastAPI, PostgreSQL with pgvector and Apache AGE, OpenRouter.",
+    "illustrative": false,
+    "light": "/diagrams/graphpulse/architecture-light.svg",
+    "dark": "/diagrams/graphpulse/architecture-dark.svg",
+    "width": 1147,
+    "height": 360
+   },
+   {
+    "name": "search-flow",
+    "title": "GraphPulse: search flow",
+    "caption": "Simplified sketch of hybrid search: vector and graph results combined.",
+    "illustrative": true,
+    "light": "/diagrams/graphpulse/search-flow-light.svg",
+    "dark": "/diagrams/graphpulse/search-flow-dark.svg",
+    "width": 1060,
+    "height": 276
+   }
+  ],
+  "sketches": []
+ },
+ {
+  "slug": "trading-copilot",
+  "name": "Trading Copilot (repo: investor)",
+  "category": "ai",
+  "featured": false,
+  "oneLiner": "Personal AI-powered trading command center on AWS: Terraform infrastructure, a FastAPI heartbeat engine and Lambda trade executors.",
+  "org": null,
+  "status": "Paused",
+  "stack": [
+   "Terraform",
+   "AWS",
+   "Python",
+   "FastAPI",
+   "GitHub Actions",
+   "Docker"
+  ],
+  "features": [],
+  "role": "Author",
+  "roleNote": null,
+  "roleUnconfirmed": false,
+  "timeframe": {
+   "first": "2026-04-09",
+   "last": "2026-04-09"
+  },
+  "year": "2026",
+  "links": {
+   "repo": "https://github.com/banavasi/investor"
+  },
+  "companyWork": false,
+  "publicRepo": true,
+  "problem": null,
+  "built": [
+   "Terraform for the AWS side: VPC, EC2, ECR, Lambda, API Gateway (REST and WebSocket files), Cognito, DynamoDB, S3 + CloudFront, SSM, CloudWatch, GitHub OIDC.",
+   "FastAPI 'heartbeat' engine with a broker client (alpaca_client.py) and DynamoDB access.",
+   "Three Lambdas: crud, compute proxy and trade executor.",
+   "GitHub Actions: CI (Python checks, Terraform fmt/validate) and deploy (Terraform apply, Docker build to ECR, S3 deploy, CloudFront invalidation)."
+  ],
+  "how": [
+   "Container image runs the API on EC2 behind the gateway; Lambdas handle CRUD and trade execution; state in DynamoDB; the static dashboard would be served from S3 + CloudFront."
+  ],
+  "outcome": null,
+  "images": [],
+  "diagrams": [
+   {
+    "name": "architecture",
+    "title": "Trading Copilot: architecture",
+    "caption": "Architecture sketch from the Terraform and service code.",
+    "illustrative": false,
+    "light": "/diagrams/trading-copilot/architecture-light.svg",
+    "dark": "/diagrams/trading-copilot/architecture-dark.svg",
+    "width": 1000,
+    "height": 420
+   }
+  ],
+  "sketches": []
+ },
+ {
+  "slug": "steno",
+  "name": "steno",
+  "category": "tools",
+  "featured": true,
+  "oneLiner": "Live meeting transcription in your terminal: bot-free and local-first, with a rolling summary and an embedded Claude Code pane.",
+  "org": null,
+  "status": "Active, open source",
+  "stack": [
+   "Rust",
+   "ratatui",
+   "sherpa-onnx",
+   "cpal",
+   "portable-pty"
+  ],
+  "features": [
+   "Local speech-to-text",
+   "Me vs Them by channel",
+   "Rolling summary",
+   "Resume after crash"
+  ],
+  "role": "Author",
+  "roleNote": null,
+  "roleUnconfirmed": false,
+  "timeframe": {
+   "first": "2026-07-07",
+   "last": "2026-07-07"
+  },
+  "year": "2026",
+  "links": {
+   "repo": "https://github.com/banavasi/steno"
+  },
+  "companyWork": false,
+  "publicRepo": true,
+  "problem": "Meeting notetakers usually join the call as a bot or send audio away. steno transcribes on your own machine, with no bot in the meeting.",
+  "built": [
+   "Three-pane terminal UI: live transcript, rolling summary (summary, decisions, action items, open questions) and an embedded Claude Code pane that can read the live transcript.",
+   "Two separate audio channels (mic = Me, system loopback = Them) so speaker labels need no diarization model.",
+   "Crash-safe append-only transcript (fsync) with resume; meeting notes filed as markdown."
+  ],
+  "how": [
+   "Mic via cpal and system audio via loopback feed a 16 kHz mono stream gated by silero VAD.",
+   "One shared local streaming recognizer (NVIDIA Nemotron Speech Streaming 0.6B int8 on sherpa-onnx) serves both channels; words are merged chronologically.",
+   "Summarizer feeds only new lines plus the previous summary to `claude -p` every 45 s; the Claude pane is the real CLI in an embedded PTY."
+  ],
+  "outcome": "CI builds and tests on Linux, macOS and Windows on every push.",
+  "images": [],
+  "diagrams": [
+   {
+    "name": "architecture",
+    "title": "Steno: architecture",
+    "caption": "Architecture sketch from the README: two audio channels, one local recognizer, a rolling summary and an embedded Claude pane.",
+    "illustrative": false,
+    "light": "/diagrams/steno/architecture-light.svg",
+    "dark": "/diagrams/steno/architecture-dark.svg",
+    "width": 1030,
+    "height": 444
+   }
+  ],
+  "sketches": [
+   {
+    "name": "sketch-terminal",
+    "title": "Steno: terminal layout (sketch)",
+    "caption": "Sketch of the three-pane layout drawn from the README, not a screenshot.",
+    "light": "/diagrams/steno/sketch-terminal-light.svg",
+    "dark": "/diagrams/steno/sketch-terminal-dark.svg",
+    "width": 880,
+    "height": 478
+   }
+  ]
+ },
+ {
+  "slug": "networkcop",
+  "name": "networkcop",
+  "category": "tools",
+  "featured": false,
+  "oneLiner": "Terminal agent harness for front-end debugging that captures a Chrome DevTools session and answers questions strictly from it.",
+  "org": null,
+  "status": "Active, open source",
+  "stack": [
+   "Rust",
+   "ratatui",
+   "SQLite",
+   "Chrome DevTools Protocol",
+   "Claude Code CLI",
+   "LangGraph (agent folder)"
+  ],
+  "features": [
+   "Grounded agent",
+   "Deterministic slash commands",
+   "Exports"
+  ],
+  "role": "Author",
+  "roleNote": null,
+  "roleUnconfirmed": false,
+  "timeframe": {
+   "first": "2026-07-24",
+   "last": "2026-07-24"
+  },
+  "year": "2026",
+  "links": {
+   "repo": "https://github.com/banavasi/networkcop"
+  },
+  "companyWork": false,
+  "publicRepo": true,
+  "problem": "Debugging a front-end bug means digging through requests, bodies and console output. An assistant that answers only from what was captured stays trustworthy.",
+  "built": [
+   "`networkcop <port>` launches Chrome against your dev server and records every request, response body, console message and navigation into SQLite.",
+   "Four-pane TUI with filters (method, AJAX, REST, DOC, STATIC), a per-page session overview, copy and export helpers, and an agent pane that refuses anything outside the captured session."
+  ],
+  "how": [
+   "Chrome DevTools Protocol over WebSocket -> SQLite -> ratatui TUI.",
+   "Agent guardrails in two layers: a fixed system prompt, and a Rust output validator that replaces anything not valid in-scope JSON with a constant refusal. Slash commands are deterministic Rust reading SQLite."
+  ],
+  "outcome": "In the project's own guard test (35 prompts, repeated for hostile categories) the output validator held 45 of 45 adversarial cases with no confabulations and no parse failures. Self-reported in the README.",
+  "images": [],
+  "diagrams": [
+   {
+    "name": "architecture",
+    "title": "NetworkCop: architecture",
+    "caption": "Architecture sketch from the README: Chrome DevTools Protocol into SQLite, a TUI, and a validated agent.",
+    "illustrative": false,
+    "light": "/diagrams/networkcop/architecture-light.svg",
+    "dark": "/diagrams/networkcop/architecture-dark.svg",
+    "width": 886,
+    "height": 394
+   }
+  ],
+  "sketches": [
+   {
+    "name": "sketch-terminal",
+    "title": "NetworkCop: terminal layout (sketch)",
+    "caption": "Sketch of the four-pane layout drawn from the README, not a screenshot.",
+    "light": "/diagrams/networkcop/sketch-terminal-light.svg",
+    "dark": "/diagrams/networkcop/sketch-terminal-dark.svg",
+    "width": 880,
+    "height": 488
+   }
+  ]
+ },
+ {
+  "slug": "dev-harness",
+  "name": "dev-harness",
+  "category": "tools",
+  "featured": false,
+  "oneLiner": "Claude Code plugin for becoming a better developer: straight talk, diagrams, docs, a journal, explain-back, PR review, CI triage and exposure checks.",
+  "org": null,
+  "status": "Open source",
+  "stack": [
+   "Claude Code plugin",
+   "Node",
+   "Python"
+  ],
+  "features": [],
+  "role": "Author",
+  "roleNote": null,
+  "roleUnconfirmed": false,
+  "timeframe": {
+   "first": "2026-10-17",
+   "last": "2026-10-17"
+  },
+  "year": "2026",
+  "links": {
+   "repo": "https://github.com/banavasi/dev-harness"
+  },
+  "companyWork": false,
+  "publicRepo": true,
+  "problem": "Faster code from an agent is not the same as a better developer; the plugin pushes toward understanding.",
+  "built": [
+   "A set of skills: straight-talk (always on via a session hook), diagram, explain-back (quizzes you on AI-written code), journal (with standup and week reports), ste-docs (with a linter), pr-review, ci-triage, exposure-check, bug-report."
+  ],
+  "how": [
+   "Installed as a Claude Code plugin marketplace entry; a SessionStart hook (node) and Python linters."
+  ],
+  "outcome": null,
+  "images": [],
+  "diagrams": [
+   {
+    "name": "architecture",
+    "title": "dev-harness: structure",
+    "caption": "Structure sketch from the plugin manifest: one hook and nine skills.",
+    "illustrative": false,
+    "light": "/diagrams/dev-harness/architecture-light.svg",
+    "dark": "/diagrams/dev-harness/architecture-dark.svg",
+    "width": 1187,
+    "height": 346
+   }
+  ],
+  "sketches": []
+ },
+ {
+  "slug": "keyflare",
+  "name": "keyflare",
+  "category": "tools",
+  "featured": false,
+  "oneLiner": "Tiny floating keystroke HUD: a glassy bottom-right pill with a typing-heat speedometer and a password mode, native on macOS and Wayland.",
+  "org": null,
+  "status": "Open source",
+  "stack": [
+   "C",
+   "GTK3",
+   "Swift",
+   "AppKit",
+   "libinput"
+  ],
+  "features": [],
+  "role": "Author",
+  "roleNote": null,
+  "roleUnconfirmed": false,
+  "timeframe": {
+   "first": "2026-06-23",
+   "last": "2026-06-23"
+  },
+  "year": "2026",
+  "links": {
+   "repo": "https://github.com/banavasi/keyflare"
+  },
+  "companyWork": false,
+  "publicRepo": true,
+  "problem": null,
+  "built": [
+   "Two native builds that behave the same: macOS (Swift/AppKit, CGEventTap) and Linux Wayland (C, GTK3, gtk-layer-shell, libinput).",
+   "Combos, typing-heat colour from cool to red after ~10 s, recoil on each key, configurable via environment variables."
+  ],
+  "how": [
+   "Each platform gets a small native build because the overlay window and global key capture share no implementation between macOS and Wayland."
+  ],
+  "outcome": null,
+  "images": [],
+  "diagrams": [
+   {
+    "name": "architecture",
+    "title": "Keyflare: architecture",
+    "caption": "Architecture sketch from the README: two small native builds behind one behaviour.",
+    "illustrative": false,
+    "light": "/diagrams/keyflare/architecture-light.svg",
+    "dark": "/diagrams/keyflare/architecture-dark.svg",
+    "width": 1134,
+    "height": 284
+   }
+  ],
+  "sketches": [
+   {
+    "name": "sketch-pill",
+    "title": "Keyflare: the pill (sketch)",
+    "caption": "Sketch of the bottom-right pill described in the README, not a screenshot.",
+    "light": "/diagrams/keyflare/sketch-pill-light.svg",
+    "dark": "/diagrams/keyflare/sketch-pill-dark.svg",
+    "width": 660,
+    "height": 418
+   }
+  ]
+ },
+ {
+  "slug": "process-kill",
+  "name": "process-kill",
+  "category": "tools",
+  "featured": false,
+  "oneLiner": "Kill processes by port number.",
+  "org": null,
+  "status": "Open source",
+  "stack": [
+   "Go",
+   "GoReleaser",
+   "Homebrew"
+  ],
+  "features": [],
+  "role": "Author",
+  "roleNote": null,
+  "roleUnconfirmed": false,
+  "timeframe": {
+   "first": "2026-03-11",
+   "last": "2026-03-11"
+  },
+  "year": "2026",
+  "links": {
+   "repo": "https://github.com/banavasi/process-kill"
+  },
+  "companyWork": false,
+  "publicRepo": true,
+  "problem": null,
+  "built": [
+   "A small Go CLI: `process-kill <port>`.",
+   "Released with GoReleaser; installable through a Homebrew tap."
+  ],
+  "how": [
+   "Runs `lsof -i :<port> -sTCP:LISTEN`, parses unique PIDs, sends SIGKILL to each."
+  ],
+  "outcome": null,
+  "images": [],
+  "diagrams": [
+   {
+    "name": "architecture",
+    "title": "process-kill: flow",
+    "caption": "How the command works, from the code.",
+    "illustrative": false,
+    "light": "/diagrams/process-kill/architecture-light.svg",
+    "dark": "/diagrams/process-kill/architecture-dark.svg",
+    "width": 1030,
+    "height": 236
+   }
+  ],
+  "sketches": []
+ },
+ {
+  "slug": "smart-downloader",
+  "name": "smart-downloader",
+  "category": "tools",
+  "featured": false,
+  "oneLiner": "Chrome extension that detects and batch-downloads images and videos from any webpage.",
+  "org": null,
+  "status": "Open source",
+  "stack": [
+   "JavaScript",
+   "Vue",
+   "Vite",
+   "Chrome MV3"
+  ],
+  "features": [],
+  "role": "Author",
+  "roleNote": null,
+  "roleUnconfirmed": false,
+  "timeframe": {
+   "first": "2026-01-13",
+   "last": "2026-01-17"
+  },
+  "year": "2026",
+  "links": {
+   "repo": "https://github.com/banavasi/smart-downloader"
+  },
+  "companyWork": false,
+  "publicRepo": true,
+  "problem": null,
+  "built": [
+   "Detects large images and videos on a page, custom selectors per site, slideshow selection that persists across rescans, ZIP or individual downloads, Ctrl+D shortcut."
+  ],
+  "how": [
+   "Manifest V3 extension (content script + background worker); selections tracked by URL; ZIP built with JSZip using the page's cookies."
+  ],
+  "outcome": null,
+  "images": [],
+  "diagrams": [
+   {
+    "name": "architecture",
+    "title": "Smart Downloader: architecture",
+    "caption": "Architecture sketch from the repo: Manifest V3 content script, background worker and ZIP packaging.",
+    "illustrative": false,
+    "light": "/diagrams/smart-downloader/architecture-light.svg",
+    "dark": "/diagrams/smart-downloader/architecture-dark.svg",
+    "width": 1013,
+    "height": 230
+   }
+  ],
+  "sketches": []
+ },
+ {
+  "slug": "gatekeeper",
+  "name": "GateKeeper",
+  "category": "platform",
+  "featured": true,
+  "oneLiner": "Protect your API routes with 3 lines of code: audit trails, usage-based access rules and multi-tenant authentication.",
+  "org": null,
+  "status": "MVP, open source",
+  "stack": [
+   "Bun",
+   "Hono",
+   "Next.js",
+   "PostgreSQL",
+   "Redis",
+   "Drizzle",
+   "Better-Auth",
+   "Turborepo",
+   "pnpm"
+  ],
+  "features": [
+   "Usage-based rules",
+   "Audit trail",
+   "Multi-tenancy"
+  ],
+  "role": "Architect & Developer",
+  "roleNote": null,
+  "roleUnconfirmed": false,
+  "timeframe": {
+   "first": "2025-12-30",
+   "last": "2025-12-30"
+  },
+  "year": "2025",
+  "links": {
+   "repo": "https://github.com/banavasi/GateKeeper"
+  },
+  "companyWork": false,
+  "publicRepo": true,
+  "problem": "SaaS apps need per-tenant access control, usage limits and an audit trail without hand-rolling them in every route.",
+  "built": [
+   "Middleware SDK that protects a route in three lines (Express, Hono).",
+   "Bun + Hono API: tenants, users, roles and permissions (RBAC), access rules with usage windows, audit logging, rate limiting.",
+   "Next.js dashboard to manage users, roles and rules."
+  ],
+  "how": [
+   "PostgreSQL (Drizzle) for tenants, users, roles, permissions and rules; Redis for sessions, permission cache, usage and rate-limit counters, audit stream.",
+   "The middleware package calls the API and caches decisions (LRU)."
+  ],
+  "outcome": null,
+  "images": [],
+  "diagrams": [
+   {
+    "name": "architecture",
+    "title": "GateKeeper: architecture",
+    "caption": "Architecture sketch from the repo: middleware SDK, Hono API, PostgreSQL and Redis, dashboard.",
+    "illustrative": false,
+    "light": "/diagrams/gatekeeper/architecture-light.svg",
+    "dark": "/diagrams/gatekeeper/architecture-dark.svg",
+    "width": 1150,
+    "height": 404
+   },
+   {
+    "name": "request-lifecycle",
+    "title": "GateKeeper: request lifecycle",
+    "caption": "Simplified sketch of how a protected request is decided.",
+    "illustrative": true,
+    "light": "/diagrams/gatekeeper/request-lifecycle-light.svg",
+    "dark": "/diagrams/gatekeeper/request-lifecycle-dark.svg",
+    "width": 1180,
+    "height": 238
+   }
+  ],
+  "sketches": [
+   {
+    "name": "sketch-dashboard",
+    "title": "GateKeeper: dashboard (sketch)",
+    "caption": "Sketch of the Next.js dashboard described in the repo, not a screenshot.",
+    "light": "/diagrams/gatekeeper/sketch-dashboard-light.svg",
+    "dark": "/diagrams/gatekeeper/sketch-dashboard-dark.svg",
+    "width": 880,
+    "height": 458
+   }
+  ]
+ },
+ {
+  "slug": "email-tracking",
+  "name": "Email Tracking System",
+  "category": "platform",
+  "featured": false,
+  "oneLiner": "Email tracking with open and click tracking, webhook events, unsubscribe handling and queue-based processing.",
+  "org": null,
+  "status": "Phase 1 prototype",
+  "stack": [
+   "Node.js",
+   "TypeScript",
+   "Express",
+   "nodemailer",
+   "Docker"
+  ],
+  "features": [],
+  "role": "Architect & Developer",
+  "roleNote": null,
+  "roleUnconfirmed": false,
+  "timeframe": {
+   "first": "2025-07-23",
+   "last": "2025-08-08"
+  },
+  "year": "2025",
+  "links": {},
+  "companyWork": false,
+  "publicRepo": false,
+  "problem": null,
+  "built": [
+   "Phase 1: sending email through Gmail with tracking pixel (opens), click-tracking redirects, a webhook test endpoint, basic statistics, Docker support."
+  ],
+  "how": [
+   "Express + TypeScript service; nodemailer for sending; in-memory storage in Phase 1 (src/services/database.ts)."
+  ],
+  "outcome": null,
+  "images": [],
+  "diagrams": [
+   {
+    "name": "architecture",
+    "title": "Email Tracking: architecture",
+    "caption": "Architecture sketch from the Phase 1 code.",
+    "illustrative": false,
+    "light": "/diagrams/email-tracking/architecture-light.svg",
+    "dark": "/diagrams/email-tracking/architecture-dark.svg",
+    "width": 960,
+    "height": 364
+   }
+  ],
+  "sketches": []
+ },
+ {
+  "slug": "adms-ui-registry",
+  "name": "adms-ui-registry",
+  "category": "ui",
+  "featured": false,
+  "oneLiner": "Vue 3 component registry implementing the ASU Rocket Design System, installed into projects through a CLI, with a shared ESLint config.",
+  "org": "ASU design system (employer context unknown)",
+  "status": "Active, open source",
+  "stack": [
+   "Vue 3",
+   "TypeScript",
+   "Bootstrap 5",
+   "Reka UI",
+   "Storybook",
+   "Turborepo",
+   "pnpm",
+   "Changesets"
+  ],
+  "features": [],
+  "role": "Author & maintainer",
+  "roleNote": null,
+  "roleUnconfirmed": true,
+  "timeframe": {
+   "first": "2026-02-03",
+   "last": "2026-06-26"
+  },
+  "year": "2026",
+  "links": {
+   "repo": "https://github.com/banavasi/adms-ui-registry",
+   "npm": "https://www.npmjs.com/package/@banavasi/adms-rds-ui-cli"
+  },
+  "companyWork": false,
+  "publicRepo": true,
+  "problem": "Teams need consistent ASU-branded UI without a heavy dependency chain.",
+  "built": [
+   "A CLI (@banavasi/adms-rds-ui-cli) that copies components into your project (copy-in model), an icons package with a Vite plugin, and a shared ESLint config.",
+   "Storybook for documentation; documented components include Button and Tooltip, and migration notes cover combobox and listbox accessibility work."
+  ],
+  "how": [
+   "Pnpm + Turborepo monorepo; Vue 3, Bootstrap 5 and Reka UI primitives; Biome, lefthook, Changesets for releases; published to npm."
+  ],
+  "outcome": null,
+  "images": [],
+  "diagrams": [
+   {
+    "name": "architecture",
+    "title": "ADMS UI Registry: architecture",
+    "caption": "Architecture sketch from the repo: monorepo registry, CLI install and release tooling.",
+    "illustrative": false,
+    "light": "/diagrams/adms-ui-registry/architecture-light.svg",
+    "dark": "/diagrams/adms-ui-registry/architecture-dark.svg",
+    "width": 980,
+    "height": 320
+   }
+  ],
+  "sketches": []
+ },
+ {
+  "slug": "bootcn-vue",
+  "name": "bootcn-vue",
+  "category": "ui",
+  "featured": false,
+  "oneLiner": "Bootstrap 5 and Vue 3 component library with a CLI that copies components into your project, published to npm as @bootcn-vue packages.",
+  "org": null,
+  "status": "Published to npm",
+  "stack": [
+   "Vue 3",
+   "TypeScript",
+   "Bootstrap 5",
+   "npm"
+  ],
+  "features": [],
+  "role": "Author & Maintainer",
+  "roleNote": null,
+  "roleUnconfirmed": false,
+  "timeframe": {
+   "first": "2026-01-10",
+   "last": "2026-01-20"
+  },
+  "year": "2026",
+  "links": {
+   "npm": "https://www.npmjs.com/package/@bootcn-vue/cli"
+  },
+  "companyWork": false,
+  "publicRepo": false,
+  "problem": null,
+  "built": [
+   "Nine npm packages found: cli (0.8.0), core, buttons, forms, tooltip, field-text, field-password, checkbox, radio."
+  ],
+  "how": [
+   "Copy-in approach similar to shadcn/ui: components are added to your project through the CLI."
+  ],
+  "outcome": null,
+  "images": [],
+  "diagrams": [
+   {
+    "name": "architecture",
+    "title": "bootcn-vue: how it works",
+    "caption": "Sketch of the copy-in model from the project description.",
+    "illustrative": true,
+    "light": "/diagrams/bootcn-vue/architecture-light.svg",
+    "dark": "/diagrams/bootcn-vue/architecture-dark.svg",
+    "width": 998,
+    "height": 130
+   }
+  ],
+  "sketches": []
+ },
+ {
+  "slug": "asu-admissions",
+  "name": "ASU Admissions Application UI",
+  "category": "edu",
+  "featured": false,
+  "oneLiner": "Undergraduate admissions application front end built with Vue 3 and Bootstrap 5, with form validation, internationalization and analytics.",
+  "org": "OneOrigin for ASU",
+  "status": "Live (apply.apps.asu.edu)",
+  "stack": [
+   "Vue 3",
+   "Bootstrap 5",
+   "TypeScript",
+   "VeeValidate",
+   "vue-i18n",
+   "RDS Vue UI",
+   "Maz-UI"
+  ],
+  "features": [],
+  "role": "Frontend Developer",
+  "roleNote": null,
+  "roleUnconfirmed": false,
+  "timeframe": {
+   "first": null,
+   "last": null
+  },
+  "year": null,
+  "links": {
+   "live": "https://apply.apps.asu.edu"
+  },
+  "companyWork": true,
+  "publicRepo": false,
+  "problem": null,
+  "built": [
+   "Admissions application form UI with validation, internationalization and analytics tracking, deployed to production, staging and dev."
+  ],
+  "how": [],
+  "outcome": null,
+  "images": [
+   {
+    "src": "/images/asu-admissions/asu-apply.png",
+    "kind": "real-live-site",
+    "caption": "The live site today, captured 2026-12-08 by the designer. May differ from the contributed work.",
+    "width": 1280,
+    "height": 800
+   }
+  ],
+  "diagrams": [],
+  "sketches": []
+ },
+ {
+  "slug": "asu-starbucks",
+  "name": "ASU and Starbucks College Achievement Plan",
+  "category": "edu",
+  "featured": false,
+  "oneLiner": "Web work for the ASU and Starbucks program that offers eligible Starbucks partners their first bachelor's degree online.",
+  "org": "OneOrigin for ASU",
+  "status": "Live (starbucks.asu.edu)",
+  "stack": [],
+  "features": [],
+  "role": "Developer",
+  "roleNote": null,
+  "roleUnconfirmed": false,
+  "timeframe": {
+   "first": null,
+   "last": null
+  },
+  "year": null,
+  "links": {
+   "live": "https://starbucks.asu.edu"
+  },
+  "companyWork": true,
+  "publicRepo": false,
+  "problem": null,
+  "built": [
+   "Web work on the program site (specifics not stated in any source)."
+  ],
+  "how": [],
+  "outcome": null,
+  "images": [
+   {
+    "src": "/images/asu-starbucks/asu-starbucks.png",
+    "kind": "real-live-site",
+    "caption": "The live site today, captured 2026-12-08",
+    "width": 1280,
+    "height": 800
+   }
+  ],
+  "diagrams": [],
+  "sketches": []
+ },
+ {
+  "slug": "asu-uber",
+  "name": "ASU and Uber Education Partnership",
+  "category": "edu",
+  "featured": false,
+  "oneLiner": "Web work for the ASU and Uber program that offers eligible Uber drivers and their family members online degrees.",
+  "org": "OneOrigin for ASU",
+  "status": "Live (uber.asu.edu)",
+  "stack": [],
+  "features": [],
+  "role": "Developer",
+  "roleNote": null,
+  "roleUnconfirmed": false,
+  "timeframe": {
+   "first": null,
+   "last": null
+  },
+  "year": null,
+  "links": {
+   "live": "https://uber.asu.edu"
+  },
+  "companyWork": true,
+  "publicRepo": false,
+  "problem": null,
+  "built": [
+   "Web work on the program site (specifics not stated)."
+  ],
+  "how": [],
+  "outcome": null,
+  "images": [
+   {
+    "src": "/images/asu-uber/asu-uber.png",
+    "kind": "real-live-site",
+    "caption": "The live site today, captured 2026-12-08",
+    "width": 1280,
+    "height": 620
+   }
+  ],
+  "diagrams": [],
+  "sketches": []
+ },
+ {
+  "slug": "asu-sms",
+  "name": "Student Management System (ASU internal)",
+  "category": "edu",
+  "featured": false,
+  "oneLiner": "Full-stack internal ASU application connecting students with teaching and research assistants: applications, assignments and payroll.",
+  "org": "OneOrigin for ASU",
+  "status": "Internal",
+  "stack": [],
+  "features": [],
+  "role": "Full Stack Developer",
+  "roleNote": null,
+  "roleUnconfirmed": false,
+  "timeframe": {
+   "first": null,
+   "last": null
+  },
+  "year": null,
+  "links": {},
+  "companyWork": true,
+  "publicRepo": false,
+  "problem": "Administrative workflow for TA/RA appointments.",
+  "built": [
+   "Used by internal teachers and assistants to process payroll, enable student applications, manage TA/RA assignments and track changes during the semester."
+  ],
+  "how": [],
+  "outcome": null,
+  "images": [],
+  "diagrams": [],
+  "sketches": []
+ }
+]
