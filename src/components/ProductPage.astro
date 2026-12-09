@@ -29,11 +29,12 @@ const linkItems = [
   project.links.appStore ? { href: project.links.appStore, label: "App Store", primary: false } : null,
 ].filter((item): item is { href: string; label: string; primary: boolean } => item !== null);
 
-const isPlaceholderShot = (image: ProjectImage): boolean =>
-  image.kind === "real-live-site" || (image.kind === "real" && image.caption !== "App icon");
-const shotAlt = (image: ProjectImage): string => (isPlaceholderShot(image) ? "SCREENSHOT PLACEHOLDER" : image.caption);
+const imageCaption = (image: ProjectImage): string => {
+  const caption = image.caption.trim();
+  return caption.length ? caption : `${project.name}: image`;
+};
 
-const heroIndex = project.images.findIndex((image) => isPlaceholderShot(image));
+const heroIndex = project.images.findIndex((image) => image.caption.trim() !== "App icon");
 const heroImage = heroIndex >= 0 ? project.images[heroIndex] : undefined;
 const galleryImages = project.images.filter((_, index) => index !== heroIndex);
 const hasGallery = galleryImages.length > 0 || project.sketches.length > 0;
@@ -75,9 +76,9 @@ const sectionNumber = (id: string) => {
 
 {heroImage ? (
   <figure class="fig hero-fig">
-    <img src={heroImage.src} width={heroImage.width} height={heroImage.height} alt={shotAlt(heroImage)} loading="eager" decoding="async" />
+    <img src={heroImage.src} width={heroImage.width} height={heroImage.height} alt={imageCaption(heroImage)} loading="eager" decoding="async" />
     <figcaption>
-      {isPlaceholderShot(heroImage) ? <span class="badge-live">SCREENSHOT PLACEHOLDER</span> : <span>{heroImage.caption}</span>}
+      <span>{imageCaption(heroImage)}</span>
     </figcaption>
   </figure>
 ) : null}
@@ -141,9 +142,9 @@ const sectionNumber = (id: string) => {
           <h2 id="h-gallery"><span class="n">{sectionNumber("gallery")}</span>Gallery</h2>
           {galleryImages.map((image) => (
             <figure class="fig">
-              <img src={image.src} width={image.width} height={image.height} alt={shotAlt(image)} loading="lazy" decoding="async" />
+              <img src={image.src} width={image.width} height={image.height} alt={imageCaption(image)} loading="lazy" decoding="async" />
               <figcaption>
-                {isPlaceholderShot(image) ? <span class="badge-live">SCREENSHOT PLACEHOLDER</span> : <span>{image.caption}</span>}
+                <span>{imageCaption(image)}</span>
               </figcaption>
             </figure>
           ))}

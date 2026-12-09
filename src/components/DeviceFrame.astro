@@ -10,16 +10,15 @@ interface Props {
 }
 
 const { kind, icon, label, url } = Astro.props;
-const placeholder = kind === "terminal" ? "PREVIEW PLACEHOLDER" : "SCREENSHOT PLACEHOLDER";
 ---
 <div class="dev" aria-hidden="true">
   {kind === "phone" && (
-    <div class="phone"><div class="screen"><span class="ico"><Icon name={icon} size={24} /></span><span class="ph-tag">{placeholder}</span></div></div>
+    <div class="phone"><div class="screen"><span class="ico"><Icon name={icon} size={24} /></span></div></div>
   )}
   {kind === "browser" && (
-    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>{url ?? label}</span></div><div class="screen"><span class="ico"><Icon name={icon} size={24} /></span><span class="ph-tag">{placeholder}</span></div></div>
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>{url ?? label}</span></div><div class="screen"><span class="ico"><Icon name={icon} size={24} /></span></div></div>
   )}
   {kind === "terminal" && (
-    <div class="term"><div class="bar">{label}</div><div class="screen"><span class="ico"><Icon name={icon} size={24} /></span><span class="ph-tag">{placeholder}</span></div></div>
+    <div class="term"><div class="bar">{label}</div><div class="screen"><span class="ico"><Icon name={icon} size={24} /></span></div></div>
   )}
 </div>

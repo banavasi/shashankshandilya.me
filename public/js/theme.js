@@ -6,7 +6,8 @@
   let saved = null; try { saved = localStorage.getItem("theme"); } catch (e) {}
   const s = p === "light" || p === "dark" ? p : saved === "light" || saved === "dark" ? saved : "dark";
   de.classList.toggle("dark", s === "dark");
-  const setThemeColor = () => { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", de.classList.contains("dark") ? "#1A1612" : "#F3EBDD"); };
+  const setThemeColor = () => { let m = document.querySelector('meta[name="theme-color"]'); if (!m) { m = document.createElement("meta"); m.setAttribute("name", "theme-color"); (document.head || de).appendChild(m); } m.setAttribute("content", de.classList.contains("dark") ? "#1A1612" : "#F3EBDD"); };
+  setThemeColor();
   const sync = () => { setThemeColor(); document.querySelectorAll(".toggle").forEach(b => { const d = de.classList.contains("dark"); b.setAttribute("aria-pressed", String(d)); b.setAttribute("aria-label", d ? "Switch to light theme" : "Switch to dark theme"); }); };
   addEventListener("DOMContentLoaded", sync);
   const flip = () => { const go = () => { de.classList.toggle("dark"); try { localStorage.setItem("theme", de.classList.contains("dark") ? "dark" : "light"); } catch (e) {} sync(); };

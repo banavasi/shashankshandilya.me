@@ -22,7 +22,7 @@ const intermissionIcon = intermission?.images.find((image) => image.caption === 
       <section class="log" aria-labelledby="nowh">
         <h2 id="nowh">now.log <small>(sample timestamps)</small></h2>
         <ol>
-          <li><time>[09:41]</time><b class="lv">now</b><span>Senior Tech Lead at <strong>Anton Intelligence</strong>, working on an AI model in the pharma sector.<span class="tags"><b>[platform]</b><b>[ci/cd]</b><b>[azure]</b></span></span></li>
+          <li><time>[09:41]</time><b class="lv">now</b><span>Senior Tech Lead at Anton Intelligence, working on an AI model in the pharma sector.<span class="tags"><b>[platform]</b><b>[ci/cd]</b><b>[azure]</b></span></span></li>
           <li><time>[09:41]</time><b class="lv">build</b><span><a href={intermission?.links.live ?? "/apps/intermission/"}>{intermissionIcon ? <img src={intermissionIcon.src} width="18" height="18" alt="" loading="lazy" decoding="async" /> : null}Intermission</a>, an iPhone app for tracking movies and series. In beta on TestFlight.</span></li>
           <li class="ok"><time>[09:42]</time><b class="lv">review</b><span><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>passed qa. Approved by a human.</span></li>
         </ol>
