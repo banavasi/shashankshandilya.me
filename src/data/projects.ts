@@ -150,6 +150,21 @@ export const SELECTED: string[] = [
   "gatekeeper",
 ];
 
+const NO_STAMP_STATUSES = new Set([
+  "Company product",
+  "Internal",
+  "Paused",
+  "Phase 1 prototype",
+  "MVP, not updated since Dec 2025",
+]);
+
+export function showStamp(p: Project): boolean {
+  if (p.companyWork) return false;
+  const status = (p.status ?? "").trim();
+  if (!status || NO_STAMP_STATUSES.has(status)) return false;
+  return /active|beta|live|open source|published|shipped|testflight/i.test(status) || p.publicRepo;
+}
+
 export function typeLabel(p: Project): string {
   if (p.companyWork) return p.org ? `Company work \u00B7 ${p.org}` : "Company work";
   if (p.publicRepo) return "Open source";

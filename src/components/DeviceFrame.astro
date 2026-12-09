@@ -7,18 +7,22 @@ interface Props {
   icon: IconKey;
   label: string;
   url?: string;
+  command?: string;
+  image?: string;
+  imageAlt?: string;
 }
 
-const { kind, icon, label, url } = Astro.props;
+const { kind, icon, label, url, command, image, imageAlt } = Astro.props;
+const cmd = (command ?? label).toLowerCase();
 ---
 <div class="dev" aria-hidden="true">
   {kind === "phone" && (
-    <div class="phone"><div class="screen"><span class="ico"><Icon name={icon} size={24} /></span></div></div>
+    <div class="phone"><div class="screen idle-phone">{image ? <img class="idle-img" src={image} width="64" height="64" alt={imageAlt ?? ""} loading="lazy" decoding="async" /> : <span class="ico"><Icon name={icon} size={24} /></span>}<span class="idle-name">{label}</span></div></div>
   )}
   {kind === "browser" && (
-    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>{url ?? label}</span></div><div class="screen"><span class="ico"><Icon name={icon} size={24} /></span></div></div>
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>{url ?? label}</span></div><div class="screen idle-web"><div class="skel"><span class="sk sk-nav"></span><span class="sk sk-hero"></span><span class="sk sk-line"></span><span class="sk sk-line sk-w64"></span><span class="sk-row"><span class="sk sk-card"></span><span class="sk sk-card"></span></span></div></div></div>
   )}
   {kind === "terminal" && (
-    <div class="term"><div class="bar">{label}</div><div class="screen"><span class="ico"><Icon name={icon} size={24} /></span></div></div>
+    <div class="term"><div class="bar">{label}</div><div class="screen idle-term"><span class="term-line"><span>$ {cmd}</span><i class="caret caret-term"></i></span></div></div>
   )}
 </div>

@@ -48,7 +48,7 @@ const browserUrl: Record<string, string> = {
     <div class="sg sg-2">
       {phoneApps.map((p) => (
         <div class="item">
-          <DeviceFrame kind="phone" icon={iconFor(p)} label={p.name} />
+          <DeviceFrame kind="phone" icon={iconFor(p)} label={p.name} image={appIcon(p)?.src} imageAlt={appIcon(p) ? `${p.name} app icon` : undefined} />
           <div class="card card-w216">
             <a class="t" href={captionHref(p)}>{appIcon(p) ? <img src={appIcon(p)!.src} width="28" height="28" alt="" loading="lazy" decoding="async" /> : <span class="ico"><Icon name={iconFor(p)} size={16} /></span>}{p.name}</a>
             <p>{firstSentence(p)}</p>
@@ -83,7 +83,7 @@ const browserUrl: Record<string, string> = {
       <div class="sg sg-5">
         {machineApps.map((p) => (
           <div class="item">
-            <DeviceFrame kind="terminal" icon={iconFor(p)} label={p.name} />
+            <DeviceFrame kind="terminal" icon={iconFor(p)} label={p.name} command={p.slug} />
             <div class="card card-w200">
               <a class="t" href={captionHref(p)}><span class="ico"><Icon name={iconFor(p)} size={16} /></span>{p.name}</a>
               <p>{firstSentence(p)}</p>
@@ -97,7 +97,7 @@ const browserUrl: Record<string, string> = {
   </div>
 
   <aside class="apps-more" aria-label="More work">
-    <p>Agentic systems, platforms, libraries and company work are in projects.</p>
-    <a class="btn primary" href="/projects/">$ see all projects</a>
+    <p>Agentic systems, platforms, libraries and company work live on the projects page.</p>
+    <a class="btn primary btn-lit" href="/projects/">$ see all projects &rarr;</a>
   </aside>
 </Base>
