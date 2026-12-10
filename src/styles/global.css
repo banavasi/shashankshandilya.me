@@ -211,11 +211,11 @@ figure.fig img{display:block;width:100%;height:auto}figure.fig figcaption{margin
 .idle-name{font:600 13px/1.4 var(--f-ui);color:var(--ink);letter-spacing:.01em;overflow-wrap:anywhere}
 .idle-web{background:var(--surface);align-items:stretch;justify-content:flex-start;text-align:left}
 .skel{display:flex;flex-direction:column;gap:10px;width:100%}
-.sk{display:block;height:10px;border-radius:4px;background:var(--line)}
-.sk-nav{width:45%;height:12px;background:var(--line-strong)}
-.sk-hero{height:64px;background:var(--line)}
-.sk-line{width:82%}.sk-w64{width:64%}
-.sk-row{display:flex;gap:10px}.sk-card{flex:1;height:44px}
+.wf{display:block;height:10px;border-radius:4px;background:var(--line)}
+.wf-nav{width:45%;height:12px;background:var(--line-strong)}
+.wf-hero{height:64px;background:var(--line)}
+.wf-line{width:82%}.wf-w64{width:64%}
+.wf-row{display:flex;gap:10px}.wf-card{flex:1;height:44px}
 .idle-term{background:var(--sunk);align-items:flex-start;justify-content:flex-start;text-align:left}
 .term-line{display:flex;align-items:center;font:500 13px/1.5 var(--f-ui);color:var(--ink)}
 .caret-term{width:.55em;height:1.05em}
