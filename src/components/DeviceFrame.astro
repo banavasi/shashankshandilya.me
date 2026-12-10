@@ -17,12 +17,12 @@ const cmd = (command ?? label).toLowerCase();
 ---
 <div class="dev" aria-hidden="true">
   {kind === "phone" && (
-    <div class="phone"><div class="screen idle-phone">{image ? <img class="idle-img" src={image} width="64" height="64" alt={imageAlt ?? ""} loading="lazy" decoding="async" /> : <span class="ico"><Icon name={icon} size={24} /></span>}<span class="idle-name">{label}</span></div></div>
+    <div class="phone"><div class="screen idle-phone">{image ? <img class="idle-img" src={image} width="64" height="64" alt={imageAlt ?? ""} loading="lazy" decoding="async" /> : <span class="ico"><Icon name={icon} size={24} /></span>}<span class="idle-name">{label}</span><span class="ph-tag">SCREENSHOT NOT SUPPLIED</span></div></div>
   )}
   {kind === "browser" && (
-    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>{url ?? label}</span></div><div class="screen idle-web"><div class="skel"><span class="wf wf-nav"></span><span class="wf wf-hero"></span><span class="wf wf-line"></span><span class="wf wf-line wf-w64"></span><span class="wf-row"><span class="wf wf-card"></span><span class="wf wf-card"></span></span></div></div></div>
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>{url ?? label}</span></div><div class="screen idle-web"><div class="wframe"><span class="wf wf-nav"></span><span class="wf wf-hero"></span><span class="wf wf-line"></span><span class="wf wf-line wf-w64"></span><span class="wf-row"><span class="wf wf-card"></span><span class="wf wf-card"></span></span></div><span class="ph-tag">SCREENSHOT NOT SUPPLIED</span></div></div>
   )}
   {kind === "terminal" && (
-    <div class="term"><div class="bar">{label}</div><div class="screen idle-term"><span class="term-line"><span>$ {cmd}</span><i class="caret caret-term"></i></span></div></div>
+    <div class="term"><div class="bar">{label}</div><div class="screen idle-term"><span class="term-line"><span>$ {cmd}</span><i class="caret caret-term"></i></span><span class="ph-tag">PREVIEW NOT SUPPLIED</span></div></div>
   )}
 </div>
