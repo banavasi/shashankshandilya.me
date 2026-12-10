@@ -45,13 +45,13 @@ const githubLabel = GITHUB_URL.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/
 <div class="tl-zone"><i class="track"></i><i class="rail"></i>
 <section aria-labelledby="r-exp"><h2 id="r-exp">Experience</h2><ol class="tl">
 {anton.map((job) => (
-  <li class="co live"><div class="eh"><span><b>{job.company}</b><span class="nowtag"><i></i>Now</span></span><span class="dt">{job.start} &ndash; {job.end}<span class="dur" data-from={ym(job.start)}>4 mo</span></span></div><div class="er"><span>{job.role}</span></div>{job.highlights && <ul>{job.highlights.map((h) => <li>{h}</li>)}</ul>}</li>
+  <li class="co live"><div class="eh"><span><b>{job.company}</b><span class="nowtag"><i></i>Now</span></span><span class="dt">{job.start} &ndash; {job.end}<span class="dur" data-from={ym(job.start)}>4 mo</span></span></div><div class="er"><span>{job.role}</span></div>{!job.highlights && job.summary && <p>{job.summary}</p>}{job.highlights && <ul>{job.highlights.map((h) => <li>{h}</li>)}</ul>}</li>
 ))}
 <li class="co"><div class="eh"><b>OneOrigin</b><span class="dt">Jun 2017 &ndash; Aug 2026<span class="dur" data-from="2017-06" data-to="2026-08" data-approx="1">&asymp; 9 yr 2 mo</span></span></div><p class="prog">{progression}</p></li>
 {oneOrigin.map((job) => (
   <li class={job.role === "Technical Team Lead" ? "sub pb-print" : "sub"}><div class="er"><span>{job.role}</span><span class="dt">{job.start} &ndash; {job.end}<span class="dur" data-from={ym(job.start)} data-to={ym(job.end)} data-approx="1"></span></span></div>
-    {job.highlights && <ul>{job.highlights.map((h) => <li>{h}{METRIC.test(h) && !/Led an 8-engineer team|Mentored 10\+ engineers/.test(h) ? <span class="tc" title="Carried over from the previous site; not verified. Confirm or remove.">to confirm</span> : null}</li>)}</ul>}
-    {job.summary && <p>{job.summary}{METRIC.test(job.summary) && !/Mentored 10\+ engineers/.test(job.summary) ? <span class="tc" title="Carried over from the previous site; not verified. Confirm or remove.">to confirm</span> : null}</p>}
+    {job.highlights && <ul>{job.highlights.map((h) => <li>{h}{METRIC.test(h) ? <span class="tc" title="Carried over from the previous site; not verified. Confirm or remove.">to confirm</span> : null}</li>)}</ul>}
+    {job.summary && <p>{job.summary}{METRIC.test(job.summary) ? <span class="tc" title="Carried over from the previous site; not verified. Confirm or remove.">to confirm</span> : null}</p>}
   </li>
 ))}
 {others.map((job) => (
