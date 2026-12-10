@@ -1,5 +1,5 @@
 ---
-import Icon from "./Icon.astro";
+import { ledgerNo } from "../data/projects";
 import type { Project } from "../data/projects";
 
 interface Props {
@@ -8,15 +8,16 @@ interface Props {
 }
 
 const { previous, next } = Astro.props;
+const shortName = (name: string) => name.replace(/ \(.*\)$/, "");
 ---
 
 <nav class="pn" aria-label="More projects">
   <a href={`/projects/${previous.slug}/`}>
-    <span class="meta up"><span class="flip"><Icon name="arrow-right" size={18} /></span> Previous</span>
-    <b>{previous.name}</b>
+    <span class="meta up">&larr; Previous &middot; &#8470; {ledgerNo(previous.slug) ?? ""}</span>
+    <b>{shortName(previous.name)}</b>
   </a>
   <a href={`/projects/${next.slug}/`}>
-    <span class="meta up">Next <Icon name="arrow-right" size={18} /></span>
-    <b>{next.name}</b>
+    <span class="meta up">Next &middot; &#8470; {ledgerNo(next.slug) ?? ""} &rarr;</span>
+    <b>{shortName(next.name)}</b>
   </a>
 </nav>

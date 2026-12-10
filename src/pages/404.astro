@@ -1,12 +1,17 @@
 ---
 import Base from "../layouts/Base.astro";
+import Trace from "../components/Trace.astro";
 ---
-<Base title="Page not found" description="Page not found on Shashank Shandilya's website.">
+<Base title="Page not found" description="Page not found. Return home or browse projects by Shashank Shandilya, senior platform engineer.">
   <header class="page-h">
-    <p class="meta up">404</p>
-    <h1>Page not found</h1>
-    <p class="lede">That page does not exist or has moved.</p>
+    <div>
+      <p class="prompt"><span class="u">shashank@anton</span><span class="c">:</span><span class="p">~</span><span class="c">$</span><span class="cmd">ls /missing-page</span><i class="caret" aria-hidden="true"></i></p>
+      <h1 class="display">Page not found</h1>
+      <p class="out">404</p>
+      <p class="lede">That page does not exist or has moved.</p>
+    </div>
   </header>
+  <Trace jog={42} />
   <div class="links">
     <a class="btn primary" href="/">Home</a>
     <a class="btn" href="/projects/">Projects</a>

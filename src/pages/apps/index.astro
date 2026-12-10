@@ -1,37 +1,103 @@
 ---
 import Base from "../../layouts/Base.astro";
+import DeviceFrame from "../../components/DeviceFrame.astro";
 import Icon from "../../components/Icon.astro";
-import { iconFor, projectsByCategory } from "../../data/projects";
+import Trace from "../../components/Trace.astro";
+import { iconFor, projectBySlug } from "../../data/projects";
+import type { Project } from "../../data/projects";
 
-// antfu.me/projects style: faint dot-grid background (art="grid"), huge outlined category headings behind the
-// lists, and a compact 3-column icon list. Our own content and categories.
-const grouped = projectsByCategory();
+function firstSentence(p: Project): string {
+  const first = p.oneLiner.split(/(?<=[.:])\s/)[0] ?? p.oneLiner;
+  return first.replace(/:$/, ".");
+}
+function isOn(p: Project): boolean {
+  return /active|beta|live|open source|published/i.test(p.status ?? "");
+}
+function captionHref(p: Project): string {
+  return p.links.live && p.links.live.startsWith("/") ? p.links.live : `/projects/${p.slug}/`;
+}
+function appIcon(p: Project) {
+  return p.images.find((image) => image.caption === "App icon") ?? null;
+}
+
+const phoneSlugs = ["intermission", "shruthi-box"];
+const browserSlugs = ["shashankshandilya-me", "smart-downloader"];
+const machineSlugs = ["steno", "networkcop", "keyflare", "process-kill", "dev-harness"];
+
+const phoneApps = phoneSlugs.map((slug) => projectBySlug(slug)).filter((p): p is Project => p !== undefined);
+const browserApps = browserSlugs.map((slug) => projectBySlug(slug)).filter((p): p is Project => p !== undefined);
+const machineApps = machineSlugs.map((slug) => projectBySlug(slug)).filter((p): p is Project => p !== undefined);
+
+const browserUrl: Record<string, string> = {
+  "shashankshandilya-me": "shashankshandilya.me",
+  "smart-downloader": "Chrome extension",
+};
 ---
-<Base title="Apps" description="Apps, AI systems, developer tools, platforms and UI libraries Shashank Shandilya has built." art="grid">
-  <header class="page-h apps-intro">
-    <p class="meta up">Apps</p>
-    <h1>Apps</h1>
-    <p class="lede">Everything I&rsquo;ve built, grouped by kind.</p>
+<Base title="Apps" description="Apps and tools you can open or install: iPhone apps, a website and Chrome extension, and terminal tools by Shashank Shandilya.">
+  <header class="page-h">
+    <div>
+      <p class="prompt"><span class="u">shashank@anton</span><span class="c">:</span><span class="p">~</span><span class="c">$</span><span class="cmd">ls apps/</span><i class="caret" aria-hidden="true"></i></p>
+      <h1 class="display path">Apps</h1>
+      <p class="out">things you can open or install</p>
+      <p class="lede">Each app, shown in the device it runs on.</p>
+    </div>
   </header>
-  <div class="agrid-wrap">
-    {grouped.map(({ category, projects }) => (
-      <section class="agrid-sec" id={category.id} aria-labelledby={`ah-${category.id}`}>
-        <h2 class="agrid-big" aria-hidden="true">{category.title}</h2>
-        <h2 id={`ah-${category.id}`} class="vh">{category.title}</h2>
-        <ul class="agrid">
-          {projects.map((p) => {
-            const appIcon = p.images.find((image) => image.caption === "App icon");
-            return (
-              <li>
-                <a class="agi" href={`/projects/${p.slug}/`}>
-                  <span class="agi-ic" aria-hidden="true">{appIcon ? <img src={appIcon.src} width="28" height="28" alt="" loading="lazy" decoding="async" /> : <Icon name={iconFor(p)} size={24} />}</span>
-                  <span class="agi-tx"><span class="agi-name">{p.name}</span><span class="agi-one">{p.oneLiner}</span></span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-    ))}
+
+  <section class="shelf shelf-phone" aria-labelledby="s-phone">
+    <div class="shelf-h"><h2 id="s-phone">On your phone</h2><p>iPhone apps, shipped through TestFlight.</p></div>
+    <div class="sg sg-2">
+      {phoneApps.map((p) => (
+        <div class="item">
+          <DeviceFrame kind="phone" icon={iconFor(p)} label={p.name} image={appIcon(p)?.src} imageAlt={appIcon(p) ? `${p.name} app icon` : undefined} />
+          <div class="card card-w216">
+            <a class="t" href={captionHref(p)}>{appIcon(p) ? <img src={appIcon(p)!.src} width="28" height="28" alt="" loading="lazy" decoding="async" /> : <span class="ico"><Icon name={iconFor(p)} size={16} /></span>}{p.name}</a>
+            <p>{firstSentence(p)}</p>
+            <span class={isOn(p) ? "status on" : "status"}>{p.status}</span>
+          </div>
+        </div>
+      ))}
+      <div class="ledge"><Trace jog={46} /></div>
+    </div>
+  </section>
+
+  <section class="shelf shelf-web" aria-labelledby="s-web">
+    <div class="shelf-h"><h2 id="s-web">In the browser</h2><p>A website and a Chrome extension.</p></div>
+    <div class="sg sg-2">
+      {browserApps.map((p) => (
+        <div class="item">
+          <DeviceFrame kind="browser" icon={iconFor(p)} label={p.name} url={browserUrl[p.slug] ?? p.name} />
+          <div class="card card-w440">
+            <a class="t" href={captionHref(p)}><span class="ico"><Icon name={iconFor(p)} size={16} /></span>{p.name}</a>
+            <p>{firstSentence(p)}</p>
+            <span class={isOn(p) ? "status on" : "status"}>{p.status}</span>
+          </div>
+        </div>
+      ))}
+      <div class="ledge"><Trace jog={62} /></div>
+    </div>
+  </section>
+
+  <div class="small">
+    <section class="shelf shelf-mac" aria-labelledby="s-mac">
+      <div class="shelf-h"><h2 id="s-mac">On your machine</h2><p>Terminal and desktop tools, open source on GitHub.</p></div>
+      <div class="sg sg-5">
+        {machineApps.map((p) => (
+          <div class="item">
+            <DeviceFrame kind="terminal" icon={iconFor(p)} label={p.name} command={p.slug} />
+            <div class="card card-w200">
+              <a class="t" href={captionHref(p)}><span class="ico"><Icon name={iconFor(p)} size={16} /></span>{p.name}</a>
+              <p>{firstSentence(p)}</p>
+              <span class={isOn(p) ? "status on" : "status"}>{p.status}</span>
+            </div>
+          </div>
+        ))}
+        <div class="ledge"><Trace jog={28} /></div>
+      </div>
+    </section>
   </div>
+
+  <aside class="apps-more" aria-label="More work">
+    <p>Agentic systems, platforms, libraries and company work live on the projects page.</p>
+    <a class="btn primary btn-lit" href="/projects/">$ see all projects &rarr;</a>
+  </aside>
 </Base>

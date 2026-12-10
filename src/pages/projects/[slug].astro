@@ -13,8 +13,55 @@ interface Props {
 }
 
 const { project } = Astro.props;
+
+const MAX_DESCRIPTION = 158;
+const MIN_DESCRIPTION = 50;
+
+const cleanText = (value: string): string => value.replace(/`/g, "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim();
+
+const firstSentence = (value: string): string => {
+  const cleaned = cleanText(value);
+  const match = cleaned.match(/^.*?[.!?](?=\s|$)/);
+  return (match ? match[0] : cleaned).trim();
+};
+
+const truncateAtWord = (value: string, max: number): string => {
+  if (value.length <= max) return value;
+  let cut = value.slice(0, max);
+  const nextChar = value.charAt(max);
+  if (nextChar !== "" && nextChar !== " " && !cut.endsWith(" ")) {
+    const lastSpace = cut.lastIndexOf(" ");
+    if (lastSpace > 0) cut = cut.slice(0, lastSpace);
+  }
+  return cut.trimEnd().replace(/[\s,;:\u2010-\u2015-]+$/, "").trimEnd();
+};
+
+let description = cleanText(project.oneLiner);
+
+if (description.length < MIN_DESCRIPTION) {
+  const extras: string[] = [];
+  for (const item of project.built) extras.push(firstSentence(item));
+  if (project.problem) extras.push(firstSentence(project.problem));
+  if (project.stack.length) extras.push(`Built with ${project.stack.join(", ")}.`);
+  if (project.features.length) extras.push(firstSentence(project.features[0]));
+  for (const extra of extras) {
+    if (description.length >= MIN_DESCRIPTION || !extra) continue;
+    if (extra === description) continue;
+    description = description ? `${description} ${extra}` : extra;
+  }
+  if (description.length < MIN_DESCRIPTION && project.stack.length) {
+    const stackText = `Stack: ${project.stack.join(", ")}`;
+    description = description ? `${description} - ${stackText}.` : stackText;
+  }
+  if (description.length < MIN_DESCRIPTION) {
+    const nameText = `${project.name}: ${cleanText(project.oneLiner)}`;
+    if (nameText.length > description.length) description = nameText;
+  }
+}
+
+description = truncateAtWord(description, MAX_DESCRIPTION);
 ---
 
-<Base title={project.name} description={project.oneLiner}>
+<Base title={`${project.name} \u00B7 Projects`} description={description}>
   <ProductPage project={project} />
 </Base>

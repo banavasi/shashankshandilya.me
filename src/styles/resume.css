@@ -10,14 +10,15 @@
 .draft b{color:var(--accent);font-weight:600;letter-spacing:.06em}
 .sheet{position:relative;width:min(816px,100%);min-height:1056px;margin:0 auto var(--s8);background:var(--surface);border:1px solid var(--line-strong);padding:56px 56px 64px 100px;
   font:500 15.5px/1.4 var(--rf);color:var(--text);text-align:justify;hyphens:auto;-webkit-hyphens:auto;font-kerning:normal;font-variant-ligatures:common-ligatures;text-rendering:optimizeLegibility}
-.sheet a{color:inherit;text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:.18em}
+.sheet a{color:inherit;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:.18em}
 .sheet a:hover{color:var(--accent);text-decoration-color:var(--accent)}
 .sheet p{margin:0}
 .sheet .head{text-align:center;margin:0 0 6px -44px}
 .sheet h1{font:700 36px/1.1 var(--rf);font-variant:small-caps;letter-spacing:.035em;margin:0 0 2px}
-.sheet .role{font-style:italic;font-size:16.5px;margin:0 0 4px}
+.sheet .role{font:italic 500 16.5px/1.4 var(--rf);color:var(--text);margin:0 0 4px}
+.sheet .role::before{content:none}
 .sheet .contact{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}
-.sheet .contact span+span::before{content:"|";margin:0 .7em;color:var(--line-strong)}
+.sheet .contact span+span::before{content:"|";margin:0 .7em;color:var(--muted)}
 .sheet h2{font:700 17px/1.2 var(--rf);font-variant:small-caps;letter-spacing:.07em;margin:20px 0 8px;padding-bottom:2px;border-bottom:.8px solid var(--text);text-align:left;break-after:avoid}
 .sheet .sum{margin-top:2px}
 .eh,.er{display:flex;justify-content:space-between;gap:var(--s4);align-items:baseline;text-align:left}
@@ -33,6 +34,7 @@
 .sk{margin:0 0 3px;font-size:14.5px;line-height:1.38;text-align:left;hyphens:manual}
 .sk b{font-weight:700}
 .tc{font:500 10px/1 var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--accent);border:1px solid currentColor;border-radius:3px;padding:2px 4px;margin-left:.5em;white-space:nowrap;vertical-align:.1em;font-style:normal;hyphens:none}
+.tc,.draft{display:none!important}
 .nowtag{display:inline-flex;align-items:center;gap:6px;font:500 11px/1 var(--font-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-left:.7em;font-style:normal;vertical-align:.05em}
 .nowtag i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
 /* timeline */
@@ -58,19 +60,20 @@
 @media (max-width:720px){
   :root{--rx:-26px}
   .rtools{margin-top:var(--s4)}
-  .sheet{border-inline:0;border-radius:0;padding:28px 18px 40px 44px;font-size:15px;text-align:left;min-height:0;margin-inline:calc(-1*var(--pad));width:calc(100% + 2*var(--pad))}
+  .sheet{border-inline:0;border-radius:0;padding:28px 18px 40px 44px;font-size:15px;text-align:left;min-height:0;margin-inline:auto;width:100%;max-width:100%}
   .sheet .head{margin-left:-26px}.sheet h1{font-size:30px}
   .eh,.er{display:block}.dt{text-align:left;display:block}
   .eh .dt,.er .dt{font-size:13.5px}
 }
 /* reduced motion: everything static and fully drawn */
-@media (prefers-reduced-motion:reduce){.tl li.live::after{animation:none;opacity:0}.tl-zone.tl-js .rail{transition:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.tl li.live::after{opacity:0}.tl-zone.tl-js .rail{transition:none}}
 /* print: clean 1–2 page Letter */
 @page{size:letter;margin:.5in .55in}
 @media print{
-  :root,html.dark{--bg:#fff;--surface:#fff;--text:#000;--muted:#3a3a3a;--faint:#666;--line:#ccc;--line-strong:#888;--accent:#8F2C14}
+  :root,html.dark{--bg:#fff;--surface:#fff;--text:#000;--muted:#3a3a3a;--line:#ccc;--line-strong:#888;--accent:#8F2C14}
   html,body{background:#fff!important;color:#000!important}
-  .skip,.hdr,.ftr,canvas.kolam,.rtools,.draft,.pv{display:none!important}
+  .skip,.hdr,.ftr,canvas.sky,canvas.tg,.rtools,.draft{display:none!important}
+  body::before,body::after{display:none!important}
   main.wrap{max-width:none;padding:0;margin:0}
   .sheet{border:0;width:auto;min-height:0;margin:0;padding:0;font-size:10pt;line-height:1.28;text-align:justify}
   .sheet .head{margin-left:0}.sheet h1{font-size:23pt}.sheet .role{font-size:11pt}.sheet .contact{font-size:9pt;display:block;text-align:center}.sheet .contact span{display:inline}
@@ -79,6 +82,12 @@
   .sheet a{text-decoration:none}
   :root{--rx:-.2in}
   .tl>li,.tl-edu>li{padding-bottom:6pt;break-inside:avoid;opacity:1!important}
+  /* positioned items can still fragment in Chrome, so make entries static in print */
+  .tl>li,.tl-edu>li{position:static}
+  .sheet ul li,.sheet .sk,.sheet .eh,.sheet .er,.sheet .plain li{break-inside:avoid}
+  .sheet h2,.sheet .eh,.sheet .er{break-after:avoid;page-break-after:avoid}
+  /* Chrome ignores break-inside:avoid on timeline entries, so start page 2 at this entry (keeps it whole) */
+  .tl>li.pb-print{break-before:page;page-break-before:always}
   .tl>li::before,.tl-edu>li::before{border-color:#000!important;background:#fff!important;transform:none!important}
   .tl li.live::before{background:#000!important;border-color:#000!important}
   .tl li.live::after{display:none}
@@ -87,3 +96,16 @@
   .tl li.active .dt{color:#000}
 }
 .pj{text-align:left}
+/* v3 overrides */
+.sheet{background:var(--surface);border-color:var(--line);box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(60,40,20,.35)}
+.dark .sheet{box-shadow:none}
+.track{background:repeating-linear-gradient(var(--line-strong) 0 4px,transparent 4px 7px)}
+.rail{background:var(--accent);width:1.5px}
+.tl>li::before,.tl-edu>li::before{border-color:var(--line-strong)}
+.tl-zone.all .tl>li::before,.tl-zone.all .tl-edu>li::before,.tl>li.in::before,.tl-edu>li.in::before{border-color:var(--accent)}
+.tl>li.co>.eh::before{content:"";position:absolute;left:calc(var(--rx) + 5px);width:calc(-1 * var(--rx) - 18px);top:calc(.5em + 4px);height:1.25px;background:var(--accent);opacity:.7}
+.sheet h2{border-bottom-color:var(--accent)}
+.sheet h1,.sheet h2,.sheet h3{font-synthesis:weight style small-caps;font-variant-ligatures:common-ligatures}
+.sheet,.sheet *{font-feature-settings:normal}
+/* v3 polish: 320px fit */
+@media (max-width:720px){.dt{white-space:normal}.dur{white-space:normal}.sheet ul{overflow-wrap:anywhere}.rtools .actions{flex-wrap:wrap}.rtools .btn{min-height:44px}}

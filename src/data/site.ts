@@ -8,9 +8,21 @@ export const CONTACT_EMAIL = "contact@shashankshandilya.me";
 export const RESUME_PDF_URL = "";
 export const LOCATION = "Phoenix area, Arizona, USA";
 
+export const SITE_TITLE = "Shashank Shandilya \u00B7 Senior Platform Engineer & AI-native Full-Stack Engineer";
+export const DEFAULT_DESCRIPTION = "Senior platform and AI-native full-stack engineer: CI/CD, Azure Bicep, release engineering, supply-chain security, MCP, agent orchestration and LLM evals.";
+export const PERSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Shashank Shandilya",
+  jobTitle: "Senior Platform Engineer",
+  url: "https://shashankshandilya.me",
+  sameAs: ["https://github.com/banavasi"],
+  knowsAbout: ["CI/CD", "Infrastructure as code - Azure Bicep", "Release engineering", "Supply-chain security", "React - TypeScript", "MCP", "Agent orchestration", "LLM evals", "RAG", "LLMOps"],
+} as const;
+
 export const NAV = [
   { label: "Projects", href: "/projects/" },
-  { label: "About", href: "/about/" },
-  { label: "Resume", href: "/resume/" },
   { label: "Apps", href: "/apps/" },
+  { label: "Resume", href: "/resume/" },
+  { label: "About", href: "/about/" },
 ] as const;

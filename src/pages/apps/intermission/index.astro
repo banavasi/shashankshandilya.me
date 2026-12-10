@@ -11,7 +11,8 @@ const features: { label: string; icon: IconKey }[] = [
   { label: "Watch-history import", icon: "download" },
 ];
 ---
-<Base title="Intermission" description="Intermission is an iPhone app to track movies and series, with trailers, upcoming episodes and episode progress.">
+<Base title={"Intermission \u00B7 Apps"} description="Intermission is an iPhone app to track movies and series, with trailers, upcoming episodes and episode progress.">
+  <p class="prompt"><span class="u">shashank@anton</span><span class="c">:</span><span class="p">~</span><span class="c">$</span><span class="cmd">ls apps/intermission/</span><i class="caret" aria-hidden="true"></i></p>
   <p class="crumbs"><a href="/apps/">Apps</a> / Intermission</p>
   <section class="im-hero" aria-labelledby="im-h">
     <div>
@@ -38,9 +39,9 @@ const features: { label: string; icon: IconKey }[] = [
     <div>
       <section id="features" aria-labelledby="features-h">
         <h2 id="features-h"><span class="n">01</span>Features</h2>
-        <ul class="prows plist-simple">
+        <ul class="featrows">
           {features.map((feature) => (
-            <li class="prow"><span class="ic" aria-hidden="true"><Icon name={feature.icon} /></span><span class="nm">{feature.label}</span></li>
+            <li class="featrow"><span class="ic" aria-hidden="true"><Icon name={feature.icon} /></span><span class="nm">{feature.label}</span></li>
           ))}
         </ul>
         <h3 class="features-h">Requirements</h3>
@@ -48,9 +49,9 @@ const features: { label: string; icon: IconKey }[] = [
       </section>
       <section id="support" aria-labelledby="help-h">
         <h2 id="help-h"><span class="n">02</span>Help and privacy</h2>
-        <ul class="prows plist-simple">
+        <ul class="featrows">
           <li>
-            <a class="prow" href="/apps/intermission/support/">
+            <a class="featrow" href="/apps/intermission/support/">
               <span class="ic" aria-hidden="true"><Icon name="mail" /></span>
               <span class="nm"><span class="t">Support and FAQ</span></span>
               <span class="ds">Contact: {CONTACT_EMAIL}</span>
@@ -58,7 +59,7 @@ const features: { label: string; icon: IconKey }[] = [
             </a>
           </li>
           <li>
-            <a class="prow" href="/apps/intermission/privacy/" id="privacy">
+            <a class="featrow" href="/apps/intermission/privacy/" id="privacy">
               <span class="ic" aria-hidden="true"><Icon name="shield" /></span>
               <span class="nm"><span class="t">Privacy policy</span> <span class="org">Draft</span></span>
               <span class="ds">Last updated December 2026</span>

@@ -1,0 +1,29 @@
+---
+import { showStamp } from "../data/projects";
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+  number: string;
+}
+
+const { project, number } = Astro.props;
+const href = `/projects/${project.slug}/`;
+const appIcon = project.images.find((image) => image.caption === "App icon");
+const shortName = project.name.replace(/ \(.*\)$/, "");
+const tags = project.stack.slice(0, 3);
+const statusOn = /active|beta|live|open source|published/i.test(project.status ?? "");
+const stamp = showStamp(project);
+---
+
+<a class="lrow" href={href}>
+  <span class="no">{number}</span>
+  <span>
+    <span class="nm">{appIcon ? <img src={appIcon.src} width="24" height="24" alt="" loading="lazy" decoding="async" /> : null}{shortName}{stamp ? <span class="stamp" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>approved by human</span> : null}</span>
+    <span class="ds">{project.oneLiner}</span>
+    {tags.length > 0 ? <span class="tags">{tags.map((tag) => <b>[{tag.toLowerCase()}]</b>)}</span> : null}
+  </span>
+  <span class={statusOn ? "status st on" : "status st"}>{project.status ?? <span>&mdash;</span>}</span>
+  <span class="yr">{project.year ? project.year : <span title="Year not published">&mdash;</span>}</span>
+  <span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17L17 7" /></svg></span>
+</a>

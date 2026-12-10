@@ -20,12 +20,13 @@ if (firstYear && lastYear && firstYear !== lastYear) {
 } else if (lastYear) {
   timeframeLabel = lastYear;
 }
+const statusOn = /active|beta|live|open source|published/i.test(project.status ?? "");
 ---
 
-<dl class="facts">
+<dl class="spec">
   {project.role ? <Fragment><dt>Role</dt><dd>{project.role}</dd></Fragment> : null}
   {timeframeLabel ? <Fragment><dt>Timeframe</dt><dd>{timeframeLabel}</dd></Fragment> : null}
   <Fragment><dt>Type</dt><dd>{typeLabel(project)}</dd></Fragment>
   {category ? <Fragment><dt>Category</dt><dd>{category.title}</dd></Fragment> : null}
-  {project.status ? <Fragment><dt>Status</dt><dd>{project.status}</dd></Fragment> : null}
+  {project.status ? <Fragment><dt>Status</dt><dd><span class={statusOn ? "status on" : "status"}>{project.status}</span></dd></Fragment> : null}
 </dl>

@@ -1,33 +1,31 @@
 ---
 import Base from "../../layouts/Base.astro";
-import ProjectChip from "../../components/ProjectChip.astro";
-import { CATEGORIES, PROJECTS, projectsByCategory } from "../../data/projects";
+import CategoryBus from "../../components/CategoryBus.astro";
+import LedgerRow from "../../components/LedgerRow.astro";
+import { CATEGORIES, PROJECTS, ledgerNo, projectsByCategory } from "../../data/projects";
 
 const grouped = projectsByCategory();
-let n = 0;
+const romans = ["I.", "II.", "III.", "IV.", "V.", "VI."];
 ---
-<Base title="Projects" description="Apps, AI systems, developer tools, platforms and UI libraries Shashank Shandilya has built and maintained." preview={true}>
+<Base title="Projects" description="Apps, AI systems, developer tools, platforms and UI libraries Shashank Shandilya has built and maintained." extraScripts={["filter.js"]}>
   <header class="page-h">
-    <p class="meta up">{PROJECTS.length} projects &middot; {CATEGORIES.length} categories</p>
-    <h1>Projects</h1>
-    <p class="lede">Apps, agentic systems, developer tools and the platforms behind them.</p>
-    <p class="legend">Year = first commit or start year where known. An em dash means the year is not published.</p>
-    <nav class="jump" aria-label="Categories">
-      {grouped.map(({ category, projects }) => <a href={`#${category.id}`}>{category.title} <span>{projects.length}</span></a>)}
-    </nav>
+    <div>
+      <p class="prompt"><span class="u">shashank@anton</span><span class="c">:</span><span class="p">~</span><span class="c">$</span><span class="cmd">ls -l projects/</span><i class="caret" aria-hidden="true"></i></p>
+      <h1 class="display path">Projects</h1>
+      <p class="out">{PROJECTS.length} projects in {CATEGORIES.length} categories</p>
+      <p class="lede">Apps, agentic systems, developer tools and the platforms behind them, numbered in one running index.</p>
+    </div>
   </header>
-  <div class="board">
-    {grouped.map(({ category, projects }) => (
-      <section class="bus" id={category.id} aria-labelledby={`h-${category.id}`}>
-        <div class="cat-h"><h2 id={`h-${category.id}`}>{category.title}</h2><span class="n">{String(projects.length).padStart(2, "0")}</span><p>{category.blurb}</p></div>
-        <ul class="chips">
-          {projects.map((project) => (
-            <li>{(n += 1, null)}<ProjectChip project={project} index={n} /></li>
-          ))}
-        </ul>
-      </section>
-    ))}
-  </div>
-  <div class="pv" aria-hidden="true"></div>
-  <script is:inline src="/js/traces.js?v=3c96d7d0" defer></script>
+  <CategoryBus />
+  <p class="legend"><span class="count" aria-live="polite">{PROJECTS.length} shown</span> &middot; Year = first commit or start year where known. An em dash means not published. The stamp on hover is a design motif for human-in-the-loop work, not a certification.</p>
+  {grouped.map(({ category, projects }, index) => (
+    <section class="lsec" id={category.id} aria-labelledby={`h-${category.id}`}>
+      <div class="cat-h"><span class="n">{romans[index]}</span><h2 id={`h-${category.id}`}>{category.title}</h2><p>{category.blurb}</p></div>
+      <ol class="ledger" role="list">
+        {projects.map((project) => (
+          <li><LedgerRow project={project} number={ledgerNo(project.slug) ?? ""} /></li>
+        ))}
+      </ol>
+    </section>
+  ))}
 </Base>

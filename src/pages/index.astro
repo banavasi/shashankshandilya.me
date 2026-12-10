@@ -1,45 +1,51 @@
 ---
 import Base from "../layouts/Base.astro";
-import Mark from "../components/Mark.astro";
 import Icon from "../components/Icon.astro";
-import { GITHUB_URL, SITE_NAME } from "../data/site";
-import ProjectRow from "../components/ProjectRow.astro";
-import { PROJECTS, SELECTED, projectBySlug } from "../data/projects";
+import LedgerRow from "../components/LedgerRow.astro";
+import { DEFAULT_DESCRIPTION, SITE_TITLE } from "../data/site";
+import { PROJECTS, SELECTED, ledgerNo, projectBySlug } from "../data/projects";
 import type { Project } from "../data/projects";
 const featured = SELECTED.map((slug) => projectBySlug(slug)).filter((p): p is Project => p !== undefined);
 const intermission = projectBySlug("intermission");
 const intermissionIcon = intermission?.images.find((image) => image.caption === "App icon") ?? intermission?.images[0];
 ---
-<Base title={SITE_NAME} description="Shashank Shandilya is a software engineer in the Phoenix area building full-stack products and agentic systems. Senior Tech Lead at Anton Intelligence." preview={true} art="trees">
-  <section class="hero">
+<Base title={SITE_TITLE} description={DEFAULT_DESCRIPTION}>
+  <section class="hero" aria-labelledby="hi">
     <div>
-      <Mark id="mk-hero" animated={true} label="Shashank Shandilya" />
-      <p class="meta up">Phoenix area, Arizona</p>
-      <h1>Hi, I&rsquo;m <span class="serif">Shashank.</span></h1>
-      <p class="lede">I build full-stack products and agentic systems.</p>
-      <p class="copy">From interfaces and APIs to data pipelines and multi-agent orchestration. Before Anton Intelligence I spent about nine years in enterprise software, growing from UI developer to solution architect.</p>
-      <div class="now" aria-label="Currently">
-        <p><span class="tag">Now</span><span>Senior Tech Lead at <strong>Anton Intelligence</strong>, leading 5 engineers on an AI model in the pharma sector.</span></p>
-        <p><span class="tag">Building</span><span><a href={intermission?.links.live ?? "/apps/intermission/"}>{intermissionIcon ? <img src={intermissionIcon.src} width="18" height="18" alt="" loading="lazy" decoding="async" /> : null}Intermission</a>, an iPhone app for tracking movies and series. In beta on TestFlight.</span></p>
-      </div>
+      <p class="prompt"><span class="u">shashank@anton</span><span class="c">:</span><span class="p">~</span><span class="c">$</span><span class="cmd">whoami</span><i class="caret" aria-hidden="true"></i></p>
+      <p class="who">senior <em class="a">ai babysitter</em></p>
+      <p class="role">officially: senior platform engineer &middot; ai-native full-stack</p>
+      <h1 id="hi" class="display">I let AI agents write the code, and I build the <em class="a">gates</em> that decide what ships.</h1>
+      <p class="lede">From interfaces and APIs to data pipelines and multi-agent orchestration. Before Anton Intelligence I spent about nine years in enterprise software, growing from UI developer to solution architect.</p>
+      <p class="kw" aria-label="Focus areas"><b>[ci/cd]</b><b>[infrastructure as code &middot; azure bicep]</b><b>[release engineering]</b><b>[supply-chain security]</b><b>[react &middot; typescript]</b><b>[mcp]</b><b class="kw-more" aria-hidden="true">+4</b><b class="kw-x">[agent orchestration]</b><b class="kw-x">[llm evals]</b><b class="kw-x">[rag]</b><b class="kw-x">[llmops]</b></p>
+      <p class="strip" role="note"><span class="dot" aria-hidden="true"></span><span>agents: <b>3 supervised</b></span><i aria-hidden="true">&middot;</i><span>qa gate: <b>required</b></span><i aria-hidden="true">&middot;</i><span>humans: <b>1</b></span><span class="smp" title="Illustrative sample, not a metric">[sample]</span></p>
+      <section class="log" aria-labelledby="nowh">
+        <h2 id="nowh">now.log <small>(sample timestamps)</small></h2>
+        <ol>
+          <li><time>[09:41]</time><b class="lv">now</b><span>Senior Tech Lead at Anton Intelligence, leading technical delivery and platform engineering for a healthcare claims and rebate platform.<span class="tags"><b>[platform]</b><b>[ci/cd]</b><b>[azure]</b></span></span></li>
+          <li><time>[09:41]</time><b class="lv">build</b><span><a href={intermission?.links.live ?? "/apps/intermission/"}>{intermissionIcon ? <img src={intermissionIcon.src} width="18" height="18" alt="" loading="lazy" decoding="async" /> : null}Intermission</a>, an iPhone app for tracking movies and series. In beta on TestFlight.</span></li>
+          <li class="ok"><time>[09:42]</time><b class="lv">review</b><span><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>passed qa. Approved by a human.</span></li>
+        </ol>
+      </section>
       <div class="links">
         <a class="btn primary" href="/projects/">See projects <Icon name="arrow-right" size={18} /></a>
         <a class="btn" href="/resume/"><Icon name="file-text" size={18} />Resume</a>
-        <a class="btn" href={GITHUB_URL} rel="noopener noreferrer"><Icon name="github" size={18} />GitHub</a>
+        <a class="btn" href="/apps/"><Icon name="phone" size={18} />Apps</a>
       </div>
     </div>
-    <figure class="plate">
-      <img src="/images/avatar.png" width="600" height="822" alt="Illustration of Shashank Shandilya wearing a cap, sunglasses and a circuit-pattern hoodie" loading="eager" decoding="async" />
-    </figure>
+    <div class="door">
+      <div class="portrait" data-obstacle="circle">
+        <svg class="pring" viewBox="0 0 400 400" aria-hidden="true"><circle class="rl" cx="200" cy="200" r="192" /><g class="rp"><circle cx="200" cy="8" r="5" /><circle cx="392" cy="200" r="5" /><circle cx="200" cy="392" r="5" /><circle cx="8" cy="200" r="5" /></g><g class="rv"><circle cx="335.8" cy="64.2" r="3.2" /><circle cx="335.8" cy="335.8" r="3.2" /><circle cx="64.2" cy="335.8" r="3.2" /><circle cx="64.2" cy="64.2" r="3.2" /></g></svg>
+        <img src="/images/avatar.png" width="600" height="822" alt="Illustration of Shashank Shandilya wearing a cap, sunglasses and a circuit-pattern hoodie" loading="eager" decoding="async" />
+      </div>
+    </div>
   </section>
-  <section class="sec plist sec-top-s5" aria-labelledby="selected-heading">
-    <div class="sec-h"><h2 id="selected-heading">Selected work</h2><a class="meta" href="/projects/">All {PROJECTS.length} projects &rarr;</a></div>
-    <div class="cols" aria-hidden="true"><span></span><span>Project</span><span>What it is</span><span>Year</span><span class="rl">Role</span><span>Stack</span><span></span></div>
-    <ul class="prows prows-no-top">
+  <section class="sec" aria-labelledby="sel">
+    <div class="sec-h"><h2 id="sel">Selected <em class="a">work</em></h2><a class="more" href="/projects/">All {PROJECTS.length} projects &rarr;</a></div>
+    <ol class="ledger stamped" role="list">
       {featured.map((project) => (
-        <li><ProjectRow project={project} /></li>
+        <li><LedgerRow project={project} number={ledgerNo(project.slug) ?? ""} /></li>
       ))}
-    </ul>
+    </ol>
   </section>
-  <div class="pv" aria-hidden="true"></div>
 </Base>

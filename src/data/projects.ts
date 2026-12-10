@@ -110,6 +110,21 @@ export function projectBySlug(slug: string): Project | undefined {
   return PROJECTS.find((project) => project.slug === slug);
 }
 
+const LEDGER_NO = new Map<string, string>();
+{
+  let next = 0;
+  for (const category of CATEGORIES) {
+    for (const project of PROJECTS.filter((entry) => entry.category === category.id)) {
+      next += 1;
+      LEDGER_NO.set(project.slug, String(next).padStart(2, "0"));
+    }
+  }
+}
+
+export function ledgerNo(slug: string): string | undefined {
+  return LEDGER_NO.get(slug);
+}
+
 export function projectsByCategory(): { category: Category; projects: Project[] }[] {
   return CATEGORIES.map((category) => ({
     category,
@@ -134,6 +149,21 @@ export const SELECTED: string[] = [
   "steno",
   "gatekeeper",
 ];
+
+const NO_STAMP_STATUSES = new Set([
+  "Company product",
+  "Internal",
+  "Paused",
+  "Phase 1 prototype",
+  "MVP, not updated since Dec 2025",
+]);
+
+export function showStamp(p: Project): boolean {
+  if (p.companyWork) return false;
+  const status = (p.status ?? "").trim();
+  if (!status || NO_STAMP_STATUSES.has(status)) return false;
+  return /active|beta|live|open source|published|shipped|testflight/i.test(status) || p.publicRepo;
+}
 
 export function typeLabel(p: Project): string {
   if (p.companyWork) return p.org ? `Company work \u00B7 ${p.org}` : "Company work";

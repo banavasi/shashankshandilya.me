@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../layouts/Base.astro";
+import Trace from "../components/Trace.astro";
 import { SKILLS, SPOKEN_LANGUAGES } from "../data/skills";
 import { EDUCATION } from "../data/education";
 import { LOCATION } from "../data/site";
@@ -9,11 +10,13 @@ const entry = entries.find((e) => e.id === "about" || e.id === "about.md");
 if (!entry) throw new Error("Missing about page content");
 const { Content } = await render(entry);
 ---
-<Base title={entry.data.title} description={entry.data.description} art="dots">
+<Base title={entry.data.title} description={entry.data.description}>
   <header class="page-h">
-    <p class="meta up">About</p>
-    <h1>About</h1>
-    <p class="lede">Software engineer in the Phoenix area. I build full-stack products and agentic systems.</p>
+    <div>
+      <p class="prompt"><span class="u">shashank@anton</span><span class="c">:</span><span class="p">~</span><span class="c">$</span><span class="cmd">cat about.md</span><i class="caret" aria-hidden="true"></i></p>
+      <h1 class="display path">About</h1>
+      <p class="lede">Software engineer in the Phoenix area. I build full-stack products and agentic systems.</p>
+    </div>
   </header>
   <div class="about-grid">
     <div class="prose">
@@ -31,6 +34,7 @@ const { Content } = await render(entry);
       </dl>
     </aside>
   </div>
+  <Trace jog={34} />
   <section class="sec" aria-labelledby="skills-heading">
     <div class="sec-h"><h2 id="skills-heading">Skills</h2></div>
     <div>
@@ -40,6 +44,7 @@ const { Content } = await render(entry);
       <div class="skill-row"><h3>Spoken languages</h3><p>{SPOKEN_LANGUAGES.join(", ")}</p></div>
     </div>
   </section>
+  <Trace jog={58} />
   <section class="sec" aria-labelledby="education-heading">
     <div class="sec-h"><h2 id="education-heading">Education</h2></div>
     <ul class="rows">

@@ -1,0 +1,16 @@
+---
+import { CATEGORIES, PROJECTS } from "../data/projects";
+
+const total = PROJECTS.length;
+const counts = CATEGORIES.map((category) => ({
+  category,
+  count: PROJECTS.filter((project) => project.category === category.id).length,
+}));
+---
+
+<div class="bus" role="group" aria-label="Filter by category" hidden>
+  <button type="button" aria-pressed="true" data-cat="all" data-n={total}>All <span>{total}</span></button>
+  {counts.map(({ category, count }) => (
+    <button type="button" aria-pressed="false" data-cat={category.id} data-n={count}>{category.title} <span>{count}</span></button>
+  ))}
+</div>

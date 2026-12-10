@@ -7,7 +7,7 @@ description: "About Shashank Shandilya, software engineer in the Phoenix area, A
 
 I'm Shashank Shandilya, a software engineer in the Phoenix area, Arizona. I build full-stack products and agentic systems, from interfaces and APIs to data pipelines and multi-agent orchestration.
 
-I'm a Senior Tech Lead at Anton Intelligence, where I lead 5 engineers on an AI model in the pharma sector. I started there in about August 2026.
+I'm a Senior Tech Lead at Anton Intelligence, where I lead technical delivery and platform engineering for a healthcare claims and rebate platform: CI/CD, Azure infrastructure and release engineering, with an AI-assisted workflow in which agents implement and independent QA gates verify the work. I started there in about August 2026.
 
 Before that I spent about nine years at OneOrigin (June 2017 to about August 2026), growing from UI developer to Full-Stack & Agentic Systems Solution Architect. There I built enterprise platforms, led distributed teams and architected agentic AI solutions on an agentic AI platform, including a transcript-evaluation co-pilot and a recruitment platform.
 
