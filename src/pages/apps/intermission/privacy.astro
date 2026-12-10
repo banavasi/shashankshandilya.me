@@ -1,9 +1,13 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import { CONTACT_EMAIL } from "../../../data/site";
-const LAST_UPDATED = "December 2026";
+const LAST_UPDATED = "December 10, 2026";
+// Flip to false once the owner has confirmed the open items.
+const IS_DRAFT = false;
+// Flip to true ONLY when the build that sends import text to the AI service (banavasi/personal-vault PR #17) ships.
+const AI_TITLE_MATCHING = false;
 ---
-<Base title={"Intermission Privacy Policy \u00B7 Apps"} description="Draft privacy policy for Intermission, the iPhone app by Shashank Shandilya.">
+<Base title={"Intermission Privacy Policy \u00B7 Apps"} description="Privacy policy for Intermission, the iPhone app by Shashank Shandilya.">
   <header class="page-h">
     <p class="prompt"><span class="u">shashank@anton</span><span class="c">:</span><span class="p">~</span><span class="c">$</span><span class="cmd">cat apps/intermission/privacy</span><i class="caret" aria-hidden="true"></i></p>
     <p class="meta up">Apps / Intermission / Privacy</p>
@@ -25,54 +29,91 @@ const LAST_UPDATED = "December 2026";
       <a href="#contact">Contact</a>
     </nav>
     <div>
-      <div class="todo" role="note"><p><strong>DRAFT</strong></p><p>Draft: needs the owner&rsquo;s review before publishing</p><p>Last updated: {LAST_UPDATED}</p></div>
+      {IS_DRAFT ? (
+        <div class="todo" role="note"><p><strong>DRAFT</strong></p><p>Draft: needs the owner&rsquo;s review before publishing</p><p>Last updated: {LAST_UPDATED}</p></div>
+      ) : (
+        <p class="meta">Last updated: {LAST_UPDATED}</p>
+      )}
       <section id="who" aria-labelledby="who-h">
         <h2 id="who-h">Who we are</h2>
-        <p>Intermission is an iPhone app by Shashank Shandilya.</p>
-        <p>Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+        <p>Intermission is an iPhone app by Shashank Shandilya. It helps you keep track of movies and series you want to watch, have watched, liked or skipped.</p>
+        <p>Contact: <a href={'mailto:' + CONTACT_EMAIL}>{CONTACT_EMAIL}</a></p>
       </section>
       <section id="collect" aria-labelledby="collect-h">
         <h2 id="collect-h">What we collect</h2>
-        <p>We collect your account email address (or the private relay email address if you use Sign in with Apple) and your name.</p>
-        <p>We also store the library and watch data you create, including your watchlist, watched titles, episode progress and imported titles.</p>
-        <p>This data is synced to our server.</p>
-        <p>Intermission also supports guest accounts.</p>
+        <ul>
+          <li><strong>Account details.</strong> Your email address (or the private relay email address if you use Sign in with Apple) and your name, as given to us when you sign up or sign in with email, Apple or Google. If you sign up with an email and password, we also store your password in hashed form (not readable).</li>
+          <li><strong>Your library and watch data.</strong> Your watchlist, liked, skipped and watched titles, your star ratings and watch dates, the series you follow, your episode progress, and titles added by import. For each title we store its TMDB number, type (movie or series), name, year, poster link and genre numbers, plus the time you last changed it. This data is synced to our server.</li>
+          <li><strong>Guest accounts.</strong> If you continue as a guest, the app creates a server account with a random placeholder email address and a random password. Both are kept in your iPhone&rsquo;s Keychain, not shown to you, and are not tied to your real email. If you later sign in, your guest library moves into your account.</li>
+          <li><strong>Sign in with Apple.</strong> If you use it, we also keep the token Apple gives us for your account, only so we can disconnect Intermission from your Apple Account when you delete your account.</li>
+        </ul>
+        <p>Intermission does not ask for your location, contacts, photos, microphone or camera. The app contains no analytics, crash-reporting or advertising tools. If you follow a series and allow notifications, reminders about new episodes are scheduled on your iPhone itself; we do not store a notification address for you.</p>
       </section>
       <section id="stored" aria-labelledby="stored-h">
         <h2 id="stored-h">Where it is stored</h2>
-        <p>This data is synced to our server.</p>
-        <div class="todo" role="note"><p>TODO: add hosting region and backup retention</p></div>
+        <p>Your library is saved on your iPhone and synced to a server we run on Oracle Cloud Infrastructure, in the US West (Phoenix), Arizona, USA region. Oracle encrypts the server&rsquo;s storage volumes at rest. By using Intermission you agree that your data is processed in the United States.</p>
+        <p>We make daily backups, last 7 kept, of the server&rsquo;s database, stored on the same server. We may also make a manual backup before changing the server. Backups can contain a copy of your data until they are replaced or removed. See &ldquo;Account deletion&rdquo; below.</p>
+        <p>Like most servers, ours records technical logs, such as the time of a request and error messages. Our server logs may include IP addresses and are kept for up to 7 days. We use them only to run and secure the service.</p>
       </section>
       <section id="not-do" aria-labelledby="not-do-h">
         <h2 id="not-do-h">What we do NOT do</h2>
         <ul>
           <li>No advertising.</li>
-          <li>No tracking.</li>
+          <li>No tracking. We do not track you across other companies&rsquo; apps and websites, and Intermission does not use the advertising identifier.</li>
           <li>We do not sell your personal data.</li>
+          <li>We do not share your account details or library with advertisers or data brokers.</li>
         </ul>
       </section>
       <section id="third-party" aria-labelledby="third-party-h">
         <h2 id="third-party-h">Third-party content</h2>
-        <p>Movie and series information and artwork come from TMDB (The Movie Database).</p>
-        <p>Trailers are played from YouTube.</p>
+        <p>Intermission contacts the services below directly from your iPhone. Each one can see standard connection details such as your IP address. We do not send them your name, email or account ID.</p>
+        <ul>
+          <li><strong>TMDB (The Movie Database)</strong> provides movie and series information and artwork. The app sends TMDB what you search for and, during an import, the titles, years and IMDb numbers it is trying to match. <a href="https://www.themoviedb.org/privacy-policy" rel="noopener">TMDB privacy policy</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</li>
+          <li><strong>Apple (iTunes)</strong>: to find a movie preview, the app sends the movie&rsquo;s title to Apple&rsquo;s iTunes Search service. <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple privacy policy</a>.</li>
+          <li><strong>YouTube</strong>: when there is no Apple preview, trailers play in YouTube&rsquo;s embedded player inside the app, so YouTube and Google may collect data about that playback. By playing a trailer you are using YouTube API Services, subject to the <a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</li>
+          <li><strong>Apple and Google sign-in</strong>: if you choose them, Apple or Google tells us your name and email as you allow.</li>
+        </ul>
       </section>
       <section id="import" aria-labelledby="import-h">
         <h2 id="import-h">Watch-history import</h2>
-        <p>Intermission includes watch-history import.</p>
-        <div class="todo" role="note"><p>TODO: describe import sources, file handling and any service used to identify titles</p></div>
+        <p>Intermission can import your watch history from a Netflix viewing-activity file, a Letterboxd export, an IMDb ratings or watchlist file, or a list of titles you paste in.</p>
+        <ul>
+          <li><strong>Files stay on your iPhone.</strong> The app reads and parses the file on your device. The file itself and its raw rows are not uploaded to our server, and we do not keep a copy.</li>
+          <li><strong>Matching uses TMDB.</strong> For each title, the app asks TMDB to find the movie or series (see &ldquo;Third-party content&rdquo;). Only titles that match are added to your library, and then they are synced to our server like any other title. You can review titles that did not match, or skip them.</li>
+          <li>One import handles up to 2,000 titles; the rest are skipped.</li>
+        </ul>
+        {AI_TITLE_MATCHING && (
+          <>
+            <h3>AI title reading for pasted lists</h3>
+            <p>Pasted lists, and other free-text items that are not a Netflix, IMDb or Letterboxd file, can be messy. If you allow it, the app sends each line (up to 2,000 characters) and a label saying where it came from, over HTTPS, to our server. Our server passes it to OpenAI&rsquo;s API only to read the movie or series title, year and type, and returns the answer to your iPhone. The text is sent without your name, email or account ID. We do not store this text on our server.</p>
+            <p>OpenAI says that data sent to its API is not used to train its models unless a customer opts in, and that API logs are kept for up to 30 days for abuse monitoring (<a href="https://platform.openai.com/docs/guides/your-data" rel="noopener">OpenAI API data controls</a>). If you do not allow this, the lines are matched with TMDB only.</p>
+          </>
+        )}
       </section>
       <section id="deletion" aria-labelledby="deletion-h">
         <h2 id="deletion-h">Account deletion</h2>
-        <p>You can delete your account from inside the app. Deleting your account removes your account and synced data from our server and includes revoking Sign in with Apple.</p>
-        <div class="todo" role="note"><p>TODO: confirm data retention after deletion</p></div>
+        <p>You can delete your account from inside the app: open About, then Account, and tap Delete account (or Delete my data if you are a guest). You do not need to email us.</p>
+        <ul>
+          <li>Signed-in accounts: deleting removes your library, any saved Apple token and your account record from our live server in one step, and clears the library on your iPhone. If you use Sign in with Apple, we also ask Apple to disconnect Intermission from your Apple Account. If Apple cannot be reached, nothing is deleted and you can try again. If we do not hold an Apple token for you, the app shows how to remove Intermission yourself in Settings, under your Apple Account, Sign in with Apple.</li>
+          <li>Guests: Delete my data removes your guest account and library from the server and clears them from your iPhone.</li>
+        </ul>
+        <p><strong>After deletion.</strong> Your data is gone from the live server immediately. Copies in our server backups can remain until those backups are replaced or removed (the automatic daily backups are replaced as new ones are made; see &ldquo;Where it is stored&rdquo;). We do not restore a deleted account&rsquo;s data. Technical logs may still hold your IP address for a short time. You can also email us at <a href={'mailto:' + CONTACT_EMAIL}>{CONTACT_EMAIL}</a> to ask for your data to be deleted.</p>
       </section>
       <section id="children" aria-labelledby="children-h">
         <h2 id="children-h">Children</h2>
-        <div class="todo" role="note"><p>TODO: state the intended age audience</p></div>
+        <p>Intermission is not for children under 13. We do not knowingly collect personal information from anyone under 13. If you believe a child has given us personal information, email <a href={'mailto:' + CONTACT_EMAIL}>{CONTACT_EMAIL}</a> and we will delete it.</p>
       </section>
       <section id="security" aria-labelledby="security-h">
         <h2 id="security-h">Security</h2>
-        <div class="todo" role="note"><p>TODO: describe security measures</p></div>
+        <ul>
+          <li>The app talks to our server only over HTTPS with a valid certificate; plain HTTP is redirected to HTTPS.</li>
+          <li>Only the web ports (80 and 443) of the server are open to the internet. The server&rsquo;s admin dashboard is not reachable from the internet.</li>
+          <li>Your sign-in token and guest credentials are stored in your iPhone&rsquo;s Keychain. Sign-ins expire after 30 days.</li>
+          <li>Passwords are stored only as hashes. Each account can read and change only its own account record. Sign in with Apple tokens are readable only by the server&rsquo;s administrator.</li>
+          <li>Our AI and other service keys live only on the server, in a file only the administrator can read. They are not in the app.</li>
+          <li>The server&rsquo;s storage volumes are encrypted at rest by Oracle Cloud.</li>
+        </ul>
+        <p>No system is perfectly secure. If you find a security problem, please email <a href={'mailto:' + CONTACT_EMAIL}>{CONTACT_EMAIL}</a>.</p>
       </section>
       <section id="changes" aria-labelledby="changes-h">
         <h2 id="changes-h">Changes to this policy</h2>
@@ -80,7 +121,7 @@ const LAST_UPDATED = "December 2026";
       </section>
       <section id="contact" aria-labelledby="contact-h">
         <h2 id="contact-h">Contact</h2>
-        <p>Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+        <p>Contact: <a href={'mailto:' + CONTACT_EMAIL}>{CONTACT_EMAIL}</a></p>
         <p><a href="/apps/intermission/support/">Support &rarr;</a> &middot; <a href="/apps/intermission/">Back to Intermission &rarr;</a></p>
       </section>
     </div>
