@@ -1,16 +1,17 @@
-/* Orbital B2 header mark: site glue around the approved orbital-b2.js (unchanged).
-   - mounts the mark in the empty .orbital-b2 wrapper in the header brand link
-   - break-out on hover (mouseenter) of the brand link
-   - break-out on click only when already on the home page "/", where the click does not reload the page;
-     on other pages the brand link navigates home as usual
-   - keyboard: the link keeps its normal behaviour; nothing here changes focus or link semantics */
+/* Orbital B2 marks: site glue around the approved orbital-b2.js (unchanged).
+   - mounts EVERY .orbital-b2 element on the page (header brand link, footer, any other placement)
+   - header brand link only: break-out on hover (mouseenter); on click only when already on the home page "/",
+     where the click does not reload the page; on other pages the brand link navigates home as usual
+   - other placements (e.g. the footer) keep the module's own behaviour (break-out on click, automatic break-outs)
+   - keyboard: links keep their normal behaviour; nothing here changes focus or link semantics */
 import { mountOrbital } from "/orbital-b2.js";
 
-const host = document.querySelector(".brand .orbital-b2");
-if (host) {
+const isHome = () => location.pathname === "/" || location.pathname === "/index.html";
+
+document.querySelectorAll(".orbital-b2").forEach((host) => {
   const logo = mountOrbital(host);
-  const brand = host.closest("a.brand") || host;
-  const isHome = () => location.pathname === "/" || location.pathname === "/index.html";
+  const brand = host.closest("a.brand");
+  if (!brand) return;
 
   brand.addEventListener("mouseenter", () => { logo.trigger(); });
 
@@ -24,4 +25,4 @@ if (host) {
     e.preventDefault();
     logo.trigger();
   });
-}
+});
