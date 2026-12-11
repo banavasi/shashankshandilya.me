@@ -40,16 +40,8 @@ em{font-style:normal}
 em.a,.a{color:var(--accent);font-style:normal;font-weight:inherit}
 .display{font-size:var(--dsz);line-height:1.12;overflow-wrap:anywhere;font-family:var(--f-head);font-weight:var(--hw);letter-spacing:var(--hls);font-synthesis:none;font-variant-ligatures:none}
 .display.path{text-transform:lowercase}.display.path::before{content:"~/";color:var(--accent)}
-.mark{color:var(--mark);flex:none}
-.mk-s{fill:none;stroke:#fff;stroke-width:52;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;animation:mk-draw var(--mk-d,.9s) cubic-bezier(.65,0,.35,1) forwards}
-.mk-s2{--mk-d:.45s;animation-delay:.55s}.mk-s3{--mk-d:.7s;animation-delay:.7s}.mk-s4{--mk-d:.4s;animation-delay:1.1s}
-.mk-done{opacity:0;animation:mk-fade .2s 1.45s linear forwards}
-@keyframes mk-draw{to{stroke-dashoffset:0}}@keyframes mk-fade{to{opacity:1}}
-.mark .mk-in{transform-box:view-box;transform-origin:50% 50%;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
-@media (hover:hover){.mark:hover,a:hover>.mark .mk-in{transform:rotate(-6deg) scale(1.03)}}
 .hdr{display:flex;align-items:center;gap:var(--s5);padding:22px 0 18px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;min-height:40px}
-.brand .mark{width:30px;height:30px;color:var(--ink)}
 .brand-name{font:600 14px/1 var(--f-ui);letter-spacing:0;text-transform:lowercase;color:var(--ink)}
 .nav{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
 .nav a{position:relative;text-decoration:none;font:500 13.5px/1.4 var(--f-ui);letter-spacing:var(--uil);text-transform:lowercase;color:var(--muted);padding:6px 0}
@@ -105,7 +97,6 @@ kbd{display:inline-block;min-width:1.7em;padding:1px 6px 2px;border:1px solid va
 .pring .rp circle{fill:var(--paper);stroke:var(--accent);stroke-width:1.6}.pring .rv circle{fill:var(--accent);fill-opacity:.85}
 .plate{position:relative;aspect-ratio:300/380;border-radius:999px 999px var(--r-md) var(--r-md);background:var(--plate);overflow:hidden;border:1px solid var(--line-strong);margin:0}
 .plate img{position:absolute;inset:auto 0 0 0;width:100%;height:auto;mix-blend-mode:multiply}
-.hero .mark{width:44px;height:44px}
 /* now.log */
 .log{margin:0 0 var(--s6);max-width:640px}
 .log h2{font:500 12.5px/1.4 var(--f-ui);color:var(--muted);letter-spacing:var(--uil);margin:0 0 6px}.log h2::before{content:"// ";color:var(--accent)}
@@ -225,7 +216,7 @@ figure.fig img{display:block;width:100%;height:auto}figure.fig figcaption{margin
 .apps-more p{margin:0;font:600 16px/1.5 var(--f-ui)}
 .ftr{padding:var(--s6) 0 var(--s7);margin-top:var(--s7)}
 .ftr .row{display:flex;align-items:center;gap:var(--s5);flex-wrap:wrap;margin-top:var(--s4)}
-.ftr .mark{width:26px;height:26px}.ftr small{color:var(--muted);font:500 12px/1.4 var(--f-ui);margin-right:auto}
+.ftr .orbital-b2{--orbital-size:26px}.ftr small{color:var(--muted);font:500 12px/1.4 var(--f-ui);margin-right:auto}
 .ftr nav{display:flex;gap:var(--s5);flex-wrap:wrap}.ftr nav a{display:flex;align-items:center;gap:6px;font:500 12px/1.4 var(--f-ui);text-decoration:none;color:var(--ink);min-height:40px}.ftr nav a:hover{color:var(--accent)}
 .ftr .keys{display:flex;flex-wrap:wrap;gap:6px 18px;margin:var(--s4) 0 0;font:400 12.5px/1.6 var(--f-ui);color:var(--muted)}.ftr .keys span{display:inline-flex;align-items:center;gap:5px}
 /* intermission feature and link rows */
@@ -262,7 +253,7 @@ figure{margin:0}figcaption{font:400 12.5px/1.5 var(--f-ui);color:var(--muted);ma
 /* responsive */
 @media (max-width:900px){.hero{grid-template-columns:1fr;gap:var(--s5);padding-top:var(--s5)}.door{justify-self:center;max-width:270px;order:-1}.page-h{grid-template-columns:1fr}.lrow{grid-template-columns:44px minmax(0,1fr) 32px;gap:var(--s3)}.lrow .st,.lrow .yr{display:none}.lrow .nm{font-size:17px}.cat-h{grid-template-columns:1fr auto}.cat-h .n,.cat-h p{display:none}.pp-hero,.article,.body{grid-template-columns:1fr;gap:var(--s5)}.toc{display:none}.sg{grid-template-columns:1fr 1fr!important;column-gap:var(--s4);padding:0}.shelf-web .sg{grid-template-columns:1fr!important}.browser{width:min(440px,100%)}.ledge{display:none}.item{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3);padding-bottom:var(--s5);border-bottom:1px solid var(--line)}.item .card{width:100%}.small .term{width:100%}.apps-more{flex-direction:column;align-items:flex-start}.about-grid{grid-template-columns:1fr}}
 @media (max-width:640px){.pn{grid-template-columns:minmax(0,1fr)}.pn a:last-child{text-align:left}.wrap{width:calc(100% - 36px)}.brand-name{display:none}.hdr{gap:12px}.nav{order:3;flex-basis:100%;gap:16px}.nav a{font-size:13px}.display{font-size:var(--dsz)}.prompt{font-size:13px}.kw b{font-size:12px}.strip{max-width:none}.log li{grid-template-columns:auto 1fr}.log li>span:last-child{grid-column:1/-1}.sg{grid-template-columns:1fr!important}.phone{width:min(150px,100%)}.browser{width:min(300px,100%)}.term{width:min(240px,100%)}.rrow,.skill-row{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}::view-transition-old(root),::view-transition-new(root){animation:none!important}.mk-s{stroke-dashoffset:0}.mk-done{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}::view-transition-old(root),::view-transition-new(root){animation:none!important}}
 /* v3 polish: 320px fit and 40px targets */
 html,body{max-width:100%;overflow-x:clip}
 main,.wrap,.hero>*,.pp-hero>*,.article>*,.body>*,.about-grid>*{min-width:0}
@@ -282,5 +273,7 @@ main,.wrap,.hero>*,.pp-hero>*,.article>*,.body>*,.about-grid>*{min-width:0}
 figure.fig{max-width:100%;overflow:hidden}
 @media (max-width:640px){.kw b{white-space:normal;overflow-wrap:anywhere}.featrow{flex-wrap:wrap}.featrow .ds{margin-left:32px;text-align:left}.stamp{margin-left:6px}.log li{grid-template-columns:auto auto 1fr;row-gap:0}.browser{width:min(300px,calc(100vw - 36px))}.term{width:min(240px,calc(100vw - 36px))}.phone{width:min(150px,calc(100vw - 36px))}}
 @media print{.hdr,.ftr,.toggle,.skip,.no-print{display:none!important}body::before,body::after{display:none!important}body{background:#fff;color:#000}.prose a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em}}
+.brand .orbital-b2{--orbital-size:24px}
+.brand,.hdr{overflow:visible}
 
 

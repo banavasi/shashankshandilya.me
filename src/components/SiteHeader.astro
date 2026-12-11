@@ -1,5 +1,4 @@
 ---
-import Mark from "./Mark.astro";
 import { GITHUB_URL, NAV } from "../data/site";
 const pathname = Astro.url.pathname;
 function isCurrent(href: string): boolean {
@@ -9,7 +8,7 @@ function isCurrent(href: string): boolean {
 <div class="wrap">
   <header class="hdr">
     <a class="brand" href="/" aria-label="Shashank Shandilya, home">
-      <Mark id="mk-hdr" animated={true} />
+      <span class="orbital-b2" aria-hidden="true"></span>
       <span class="brand-name">shashank shandilya</span>
     </a>
     <nav class="nav" aria-label="Primary">

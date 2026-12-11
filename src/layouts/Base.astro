@@ -47,9 +47,11 @@ const personLd = PERSON_LD;
     <meta name="twitter:image:alt" content={ogImageAlt} />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/geist-normal.woff2" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/jetbrains-mono-vf.woff2" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon-180.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/orbital-b2.css" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(personLd)} />
   </head>
@@ -64,7 +66,7 @@ const personLd = PERSON_LD;
     <SiteFooter />
     <script is:inline src="/js/sky.js?v=3d091209" defer></script>
     <script is:inline src="/js/traces-grow.js?v=3d091209" defer></script>
-    <script is:inline src="/js/mark.js?v=3d091209" defer></script>
     {extraScripts.map((name) => <script is:inline src={`/js/${name}?v=3d091209`} defer></script>)}
+    <script is:inline type="module" src="/js/orbital-mount.js"></script>
   </body>
 </html>

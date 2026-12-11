@@ -1,0 +1,5 @@
+/* Orbital mark, B2. Size with --orbital-size on the wrapper; the SVG is padded so break-outs never clip. */
+.orbital-b2{--_ink:var(--orbital-ink,var(--ink,#F0E6D6));--_acc:var(--orbital-accent,var(--accent,#EE7F5B));display:inline-block;position:relative;flex:none;width:var(--orbital-size,24px);height:var(--orbital-size,24px);color:var(--_ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.orbital-b2 svg{position:absolute;left:-21.875%;top:-21.875%;width:143.75%;height:143.75%;overflow:visible;display:block;fill:currentColor}
+.orbital-b2 .a{fill:var(--_acc)}
+:root[data-theme="light"] .orbital-b2,[data-theme="light"] .orbital-b2{--_ink:var(--orbital-ink,#1F1A15);--_acc:var(--orbital-accent,#B4391C)}
