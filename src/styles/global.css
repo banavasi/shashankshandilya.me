@@ -282,5 +282,7 @@ main,.wrap,.hero>*,.pp-hero>*,.article>*,.body>*,.about-grid>*{min-width:0}
 figure.fig{max-width:100%;overflow:hidden}
 @media (max-width:640px){.kw b{white-space:normal;overflow-wrap:anywhere}.featrow{flex-wrap:wrap}.featrow .ds{margin-left:32px;text-align:left}.stamp{margin-left:6px}.log li{grid-template-columns:auto auto 1fr;row-gap:0}.browser{width:min(300px,calc(100vw - 36px))}.term{width:min(240px,calc(100vw - 36px))}.phone{width:min(150px,calc(100vw - 36px))}}
 @media print{.hdr,.ftr,.toggle,.skip,.no-print{display:none!important}body::before,body::after{display:none!important}body{background:#fff;color:#000}.prose a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em}}
+.brand .orbital-b2{--orbital-size:24px}
+.brand,.hdr{overflow:visible}
 
 
