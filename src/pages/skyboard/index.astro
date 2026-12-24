@@ -1,0 +1,71 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import type { IconKey } from "../../data/icons";
+import { CONTACT_EMAIL } from "../../data/site";
+
+const features: { label: string; icon: IconKey }[] = [
+  { label: "Family calendars, reminders, and shared shopping lists", icon: "phone" },
+  { label: "Event & trip groups (camping, parties) with one-tap Archive", icon: "route" },
+  { label: "Chained nighttime potty-training alarms via AlarmKit", icon: "sparkle" },
+  { label: "One-way calendar sync to Apple & Google Calendar", icon: "chart" },
+  { label: "Private iCloud sync with Apple CloudKit — no third-party servers", icon: "shield" },
+];
+---
+<Base title={"Skyboard \u00B7 Shared Plans for Home"} description="Skyboard is a family planner, shared list, and chained-reminder app for iPhone and iPad by Shashank Shandilya.">
+  <p class="prompt"><span class="u">shashank@anton</span><span class="c">:</span><span class="p">~</span><span class="c">$</span><span class="cmd">ls skyboard/</span><i class="caret" aria-hidden="true"></i></p>
+  <p class="crumbs"><a href="/">Home</a> / Skyboard</p>
+  <section class="im-hero" aria-labelledby="sb-h">
+    <div>
+      <img class="app" src="/images/skyboard/skyboard-icon.png" width="96" height="96" alt="Skyboard app icon" />
+      <h1 id="sb-h">Skyboard</h1>
+      <p class="lede">Shared plans, shopping lists, event groups, and chained nighttime reminders for your home — on iPhone and iPad.</p>
+      <dl class="facts im-facts">
+        <dt>Status</dt><dd>In development (TestFlight v1.0)</dd>
+        <dt>Requires</dt><dd>iPhone &amp; iPad &middot; iOS / iPadOS 17+ (AlarmKit requires iOS 26+)</dd>
+      </dl>
+      <div class="links">
+        <a class="btn" href="/skyboard/privacy/">Privacy policy</a>
+        <a class="btn" href="/skyboard/support/">Support &amp; FAQ</a>
+        <a class="btn" href={`mailto:${CONTACT_EMAIL}?subject=Skyboard%20Support`}>Contact us</a>
+      </div>
+    </div>
+  </section>
+  <div class="body im-body">
+    <nav class="toc" aria-label="On this page">
+      <a class="cur" href="#features">Features</a>
+      <a href="#help">Policies &amp; contact</a>
+    </nav>
+    <div>
+      <section id="features" aria-labelledby="features-h">
+        <h2 id="features-h"><span class="n">01</span>Features</h2>
+        <ul class="featrows">
+          {features.map((feature) => (
+            <li class="featrow"><span class="ic" aria-hidden="true"><Icon name={feature.icon} /></span><span class="nm">{feature.label}</span></li>
+          ))}
+        </ul>
+      </section>
+      <section id="help" aria-labelledby="help-h">
+        <h2 id="help-h"><span class="n">02</span>Policies and contact</h2>
+        <ul class="featrows">
+          <li>
+            <a class="featrow" href="/skyboard/privacy/">
+              <span class="ic" aria-hidden="true"><Icon name="shield" /></span>
+              <span class="nm"><span class="t">Privacy policy</span></span>
+              <span class="ds">Your data stays on your device and in your iCloud account</span>
+              <svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+            </a>
+          </li>
+          <li>
+            <a class="featrow" href="/skyboard/support/">
+              <span class="ic" aria-hidden="true"><Icon name="mail" /></span>
+              <span class="nm"><span class="t">Support and FAQ</span></span>
+              <span class="ds">Contact: {CONTACT_EMAIL}</span>
+              <svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</Base>

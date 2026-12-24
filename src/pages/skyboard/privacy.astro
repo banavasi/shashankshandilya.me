@@ -1,0 +1,100 @@
+---
+import Base from "../../layouts/Base.astro";
+import { CONTACT_EMAIL } from "../../data/site";
+const LAST_UPDATED = "December 24, 2026";
+---
+<Base title={"Skyboard Privacy Policy \u00B7 Skyboard"} description="Plain-language privacy policy for Skyboard, the iPhone and iPad family planning app by Shashank Shandilya.">
+  <header class="page-h">
+    <p class="prompt"><span class="u">shashank@anton</span><span class="c">:</span><span class="p">~</span><span class="c">$</span><span class="cmd">cat skyboard/privacy</span><i class="caret" aria-hidden="true"></i></p>
+    <p class="meta up"><a href="/skyboard/">Skyboard</a> / Privacy</p>
+    <h1>Skyboard Privacy Policy</h1>
+    <p class="lede">Plain-language privacy policy for the Skyboard iPhone and iPad app. Last updated {LAST_UPDATED}.</p>
+  </header>
+  <div class="body">
+    <nav class="toc" aria-label="On this page">
+      <a class="cur" href="#who">Who we are</a>
+      <a href="#data">What data Skyboard stores</a>
+      <a href="#where">Where your data lives</a>
+      <a href="#sharing">Family &amp; group sharing</a>
+      <a href="#calendars">Calendar &amp; alarm permissions</a>
+      <a href="#not-do">What we do NOT do</a>
+      <a href="#deletion">Deleting your data</a>
+      <a href="#children">Children&rsquo;s privacy</a>
+      <a href="#changes">Changes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div>
+      <section id="who" aria-labelledby="who-h">
+        <h2 id="who-h">Who we are</h2>
+        <p>Skyboard (&ldquo;Skyboard &mdash; Shared Plans for Home&rdquo;) is an iPhone and iPad app developed and published by Shashank Shandilya.</p>
+        <p>Contact: <a href={`mailto:${CONTACT_EMAIL}?subject=Skyboard%20Privacy`}>{CONTACT_EMAIL}</a></p>
+      </section>
+
+      <section id="data" aria-labelledby="data-h">
+        <h2 id="data-h">What data Skyboard stores</h2>
+        <p>Skyboard stores only the household planning data you choose to enter in the app:</p>
+        <ul>
+          <li>Family member display names and color/icon preferences.</li>
+          <li>Calendars, reminders, shopping lists, and event or trip groups (such as camping or party checklists).</li>
+          <li>Nighttime routine schedules and check-in logs (such as potty-training alarm times and dry/wet/skip outcomes).</li>
+          <li>App preferences saved locally via Apple&rsquo;s <code>UserDefaults</code>.</li>
+        </ul>
+        <p>Skyboard does not require a separate Skyboard account and does not collect your name, email address, phone number, or location on our own servers.</p>
+      </section>
+
+      <section id="where" aria-labelledby="where-h">
+        <h2 id="where-h">Where your data lives</h2>
+        <p>Your data is stored locally on your iPhone and iPad using Apple Core Data and synced privately through your personal Apple iCloud account using Apple CloudKit (container <code>iCloud.me.shashankshandilya.skyboard</code>).</p>
+        <p>We do not operate a custom backend server for Skyboard and cannot read, access, or export your iCloud data.</p>
+      </section>
+
+      <section id="sharing" aria-labelledby="sharing-h">
+        <h2 id="sharing-h">Family &amp; group sharing</h2>
+        <p>When you invite a family member or friend to a shared household or event group, sharing is handled directly by Apple iCloud Sharing (<code>CKShare</code>). Only the people you explicitly invite can view or edit that shared space, and you can revoke access or archive a group at any time.</p>
+      </section>
+
+      <section id="calendars" aria-labelledby="calendars-h">
+        <h2 id="calendars-h">Calendar &amp; alarm permissions</h2>
+        <ul>
+          <li><strong>Calendars (EventKit):</strong> Optional. If you enable calendar sync, Skyboard writes your chosen Skyboard events to a calendar you select in Apple&rsquo;s Calendar app (including Apple iCloud Calendars or Google Calendars you have added in iOS Settings). Calendar access happens strictly on-device.</li>
+          <li><strong>Alarms &amp; Notifications (AlarmKit / UserNotifications):</strong> Optional. Used solely on-device to schedule and ring your reminders and chained nighttime alarms.</li>
+        </ul>
+      </section>
+
+      <section id="not-do" aria-labelledby="not-do-h">
+        <h2 id="not-do-h">What we do NOT do</h2>
+        <ul>
+          <li>No advertising or ad networks.</li>
+          <li>No third-party analytics, crash-reporting trackers, or behavioral profiling.</li>
+          <li>No cross-app tracking (<code>NSPrivacyTracking = false</code>).</li>
+          <li>We never sell, rent, or share your personal data with third parties.</li>
+        </ul>
+      </section>
+
+      <section id="deletion" aria-labelledby="deletion-h">
+        <h2 id="deletion-h">Deleting your data</h2>
+        <p>You control all of your data directly:</p>
+        <ul>
+          <li>Delete individual items, lists, or groups inside Skyboard at any time.</li>
+          <li>Delete the app from your device to remove local data, and manage or delete synced iCloud data from iOS <strong>Settings &rarr; Apple Account &rarr; iCloud &rarr; Storage &rarr; Skyboard</strong>.</li>
+        </ul>
+      </section>
+
+      <section id="children" aria-labelledby="children-h">
+        <h2 id="children-h">Children&rsquo;s privacy</h2>
+        <p>Skyboard is designed for parents and adult household organizers to manage family schedules, lists, and routines (including kids&rsquo; routines such as potty training). Skyboard does not knowingly collect personal information from children on any developer server; all household notes remain solely in the parent&rsquo;s device and personal iCloud account.</p>
+      </section>
+
+      <section id="changes" aria-labelledby="changes-h">
+        <h2 id="changes-h">Changes to this policy</h2>
+        <p>If this policy changes, we will update this page and revise the &ldquo;Last updated&rdquo; date at the top.</p>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-h">
+        <h2 id="contact-h">Contact</h2>
+        <p>Questions about privacy? Email <a href={`mailto:${CONTACT_EMAIL}?subject=Skyboard%20Privacy`}>{CONTACT_EMAIL}</a>.</p>
+        <p><a href="/skyboard/support/">Support &amp; FAQ &rarr;</a> &middot; <a href="/skyboard/">Back to Skyboard &rarr;</a></p>
+      </section>
+    </div>
+  </div>
+</Base>
