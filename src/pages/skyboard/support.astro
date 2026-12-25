@@ -1,0 +1,62 @@
+---
+import Base from "../../layouts/Base.astro";
+import { CONTACT_EMAIL } from "../../data/site";
+
+const faqs: { q: string; a: string }[] = [
+  {
+    q: "Which devices are supported?",
+    a: "Skyboard runs natively on iPhone and iPad with iOS / iPadOS 17 or later. Chained nighttime alarms via Apple AlarmKit require iOS / iPadOS 26 or later.",
+  },
+  {
+    q: "How do I share plans with my family or a trip group?",
+    a: "Open Family or any Group and tap Share. Skyboard uses Apple iCloud Sharing (CKShare) so invited people see updates automatically on their own iPhone or iPad.",
+  },
+  {
+    q: "What happens when a party or trip is over?",
+    a: "Open the group and tap Archive Group. It leaves your active list and keeps a read-only copy in Archived Groups so you can reference or restore it later.",
+  },
+  {
+    q: "How do I sync Skyboard with Apple Calendar or Google Calendar?",
+    a: "Make sure your Apple or Google account is added in iOS Settings → Apps → Calendar → Calendar Accounts, then enable one-way calendar push in Skyboard Settings and pick your destination calendar.",
+  },
+  {
+    q: "How do chained nighttime potty-training alarms work?",
+    a: "Start a Night Schedule, pick how many alarms you want, and set each interval relative to the previous alarm. When you check in early or late (Potty, Dry, Wet, or Skip), Skyboard shifts the remaining alarms automatically.",
+  },
+  {
+    q: "How do I delete my data?",
+    a: "Delete items or groups directly in the app. To remove all synced data, delete Skyboard from iOS Settings → Apple Account → iCloud → Storage → Skyboard.",
+  },
+];
+---
+<Base title={"Skyboard Support \u00B7 Skyboard"} description="Support, FAQ, and contact details for Skyboard — Shared Plans for Home.">
+  <header class="page-h">
+    <p class="prompt"><span class="u">shashank@anton</span><span class="c">:</span><span class="p">~</span><span class="c">$</span><span class="cmd">cat skyboard/support</span><i class="caret" aria-hidden="true"></i></p>
+    <p class="meta up"><a href="/skyboard/">Skyboard</a> / Support</p>
+    <h1>Skyboard Support</h1>
+    <p class="lede">Help, answers, and contact details for Skyboard on iPhone and iPad.</p>
+  </header>
+  <div class="body">
+    <nav class="toc" aria-label="On this page">
+      <a class="cur" href="#faq">Frequently asked questions</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div>
+      <section id="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        {faqs.map((f) => (
+          <details class="faq">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </section>
+      <section id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact</h2>
+        <p>Need help, found a bug, or have feedback? Email <a href={`mailto:${CONTACT_EMAIL}?subject=Skyboard%20Support`}>{CONTACT_EMAIL}</a>.</p>
+        <p>For privacy details, see the <a href="/skyboard/privacy/">Skyboard privacy policy</a>.</p>
+        <p><a href="/skyboard/">Back to Skyboard &rarr;</a></p>
+      </section>
+    </div>
+  </div>
+</Base>
