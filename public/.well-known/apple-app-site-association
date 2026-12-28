@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["A6G8F5XQRS.me.shashankshandilya.skyboard"],
+        "components": [
+          {
+            "/": "/skyboard/invite/*",
+            "comment": "Skyboard household invite Universal Links"
+          }
+        ]
+      }
+    ]
+  }
+}
