@@ -1,0 +1,43 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base title={"You\u2019re invited \u00B7 Skyboard"} description="You've been invited to a Skyboard family. Open your invite in the Skyboard app for iPhone and iPad.">
+  <header class="page-h">
+    <p class="prompt"><span class="u">shashank@anton</span><span class="c">:</span><span class="p">~</span><span class="c">$</span><span class="cmd">open skyboard/invite</span><i class="caret" aria-hidden="true"></i></p>
+    <p class="meta up"><a href="/skyboard/">Skyboard</a> / Invite</p>
+    <img class="app" src="/images/skyboard/skyboard-icon.png" width="96" height="96" alt="Skyboard app icon" />
+    <h1>You&rsquo;ve been invited to a Skyboard family</h1>
+    <p class="lede">Open this invite in the Skyboard app on your iPhone or iPad to join. If Skyboard isn&rsquo;t installed yet, install it from TestFlight, then come back to this link.</p>
+  </header>
+  <div class="body">
+    <nav class="toc" aria-label="On this page">
+      <a class="cur" href="#join">Join</a>
+      <a href="#help">Need help?</a>
+    </nav>
+    <div>
+      <section id="join" aria-labelledby="join-h">
+        <h2 id="join-h">Join the family</h2>
+        <div id="invite-code-block" hidden>
+          <p>Your invite code:</p>
+          <p><code id="invite-code"></code></p>
+          <div class="links">
+            <button class="btn" type="button" id="copy-invite">Copy invite code</button>
+          </div>
+          <p class="meta" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+        <p id="invite-no-code" hidden>No invite code was found in this link. Open the invite link from your invitation email, or copy the code from that email and paste it in Skyboard.</p>
+        <div class="links">
+          <a class="btn primary" id="open-skyboard" href="skyboard://">Open in Skyboard</a>
+          <a class="btn" href="/skyboard/">About Skyboard</a>
+          <a class="btn" href="/skyboard/support/">Support &amp; FAQ</a>
+        </div>
+      </section>
+      <section id="help" aria-labelledby="help-h">
+        <h2 id="help-h">Need help?</h2>
+        <p>If the button doesn&rsquo;t open Skyboard, open the app yourself and enter the invite code from your invitation. For anything else, see <a href="/skyboard/support/">Skyboard Support</a> or read the <a href="/skyboard/privacy/">privacy policy</a>.</p>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script is:inline src="/js/skyboard-invite.js" defer></script>
